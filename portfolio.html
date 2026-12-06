@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+<meta name="description" content="مجموعه نمونه‌کارهای محمد حسین ترکان؛ طراحی و توسعه وب‌سایت‌های اختصاصی، فروشگاهی و سه‌بعدی.">
+<title>نمونه‌کارها | Torkan.Studio</title>
+<link rel="icon" type="image/png" href="images/Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script type="importmap">{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<style>
+:root{--bg:#080b14;--bg2:#0d1422;--surface:#121b2c;--purple:#9673ff;--cyan:#62e2e4;--text:#f4f5fb;--muted:#a3aec2;--line:rgba(170,190,230,.13);--container:1160px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px;max-width:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Vazirmatn",sans-serif;font-size:15px;line-height:1.9;overflow-x:clip;max-width:100%}
+body.menu-open{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+img{max-width:100%}
+::selection{background:var(--purple);color:white}
+.container{width:min(var(--container),calc(100% - 64px));margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--cyan);font-size:12px;font-weight:600;letter-spacing:.5px}
+.eyebrow:before{content:"";width:25px;height:1px;background:var(--cyan)}
+.site-header{position:fixed;z-index:100;top:0;right:0;left:0;height:82px;border-bottom:1px solid transparent;transition:.3s}
+.site-header.scrolled{background:rgba(8,11,20,.9);backdrop-filter:blur(20px);border-color:var(--line)}
+.header-inner{width:min(var(--container),calc(100% - 64px));height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between;direction:ltr}
+.brand{display:inline-flex;align-items:center;gap:11px;direction:ltr;white-space:nowrap}
+.brand img{width:42px;height:42px;object-fit:contain}
+.brand-name{font:700 17px Inter,sans-serif;letter-spacing:-.7px}
+.brand-name span{color:var(--purple)}
+.main-nav{display:flex;align-items:center;gap:30px;direction:rtl;height:100%}
+.main-nav a{font-size:13px;color:#aab4c7;position:relative;transition:.25s}
+.main-nav a:after{content:"";position:absolute;right:0;bottom:-9px;width:0;height:2px;background:var(--cyan);transition:width .25s}
+.main-nav a:hover,.main-nav a.active{color:#fff}
+.main-nav a:hover:after,.main-nav a.active:after{width:100%}
+.header-contact{height:42px;padding:0 18px;border:1px solid rgba(150,115,255,.6);border-radius:30px;display:inline-flex;align-items:center;gap:9px;font-size:12px;transition:.3s;direction:rtl}
+.header-contact:hover{background:var(--purple);border-color:var(--purple);transform:translateY(-2px)}
+.menu-toggle{display:none;background:none;border:0;font-size:21px;cursor:pointer}
+.ambient-background{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ambient-orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.12;will-change:transform}
+.orb-one{width:430px;height:430px;background:#7045f5;top:8%;right:-200px;animation:orbFloatOne 19s ease-in-out infinite alternate}
+.orb-two{width:380px;height:380px;background:#159ba9;bottom:5%;left:-190px;animation:orbFloatTwo 23s ease-in-out infinite alternate}
+.orb-three{width:270px;height:270px;background:#6c4ac9;top:48%;left:35%;opacity:.08;animation:orbFloatThree 17s ease-in-out infinite alternate}
+@keyframes orbFloatOne{to{transform:translate(-170px,190px)}}
+@keyframes orbFloatTwo{to{transform:translate(170px,-180px)}}
+@keyframes orbFloatThree{to{transform:translate(120px,-130px) scale(1.3)}}
+main,.site-footer{position:relative;z-index:1}
+.page-hero{position:relative;min-height:440px;padding:155px 0 75px;overflow:hidden;background:radial-gradient(ellipse at 75% 45%,rgba(75,65,150,.2),transparent 40%),radial-gradient(ellipse at 15% 90%,rgba(20,120,145,.08),transparent 40%),var(--bg)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(150,115,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(150,115,255,.035) 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(to bottom,transparent,black 20%,black 80%,transparent);pointer-events:none}
+.page-hero-inner{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:40px}
+.hero-copy{max-width:700px}
+.breadcrumb{display:flex;align-items:center;gap:11px;color:#7f8ba1;font-size:11px;margin-bottom:24px}
+.breadcrumb a{transition:.25s}
+.breadcrumb a:hover{color:var(--cyan)}
+.breadcrumb i{font-size:9px;color:var(--purple)}
+.hero-title{font-size:clamp(38px,5.5vw,65px);line-height:1.4;font-weight:900;letter-spacing:-2px;margin:12px 0 17px}
+.hero-title span{display:block;color:transparent;background:linear-gradient(90deg,#a58aff 10%,#70c8ff 55%,#6be4db);background-clip:text;-webkit-background-clip:text}
+.hero-description{font-size:14px;line-height:2.2;color:#aeb9ce;max-width:610px;margin:0}
+.hero-visual{width:300px;height:230px;position:relative;flex:0 0 auto;display:grid;place-items:center}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-visual-icon{position:relative;z-index:1;width:115px;height:115px;border:1px solid rgba(171,148,255,.4);border-radius:35px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(150,115,255,.2),rgba(98,226,228,.08));box-shadow:0 20px 70px rgba(112,69,245,.2);font-size:48px;color:#c4b5ff;transform:rotate(-9deg)}
+.hero-visual:before,.hero-visual:after{content:"";position:absolute;border:1px solid rgba(150,115,255,.17);border-radius:50%;width:195px;height:195px}
+.hero-visual:after{width:245px;height:245px;border-color:rgba(98,226,228,.1)}
+.section{position:relative;padding:85px 0}
+.portfolio-section{background:rgba(8,11,20,.94);border-top:1px solid var(--line);min-height:500px}
+.portfolio-top{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:40px}
+.section-heading{max-width:650px}
+.section-heading h2{font-size:clamp(27px,4vw,39px);line-height:1.5;margin:12px 0;font-weight:800;letter-spacing:-1px}
+.section-heading p{color:var(--muted);margin:0;font-size:13px}
+.portfolio-count{display:flex;align-items:center;gap:13px;color:#8e9bb0;font-size:12px;white-space:nowrap}
+.portfolio-count strong{font:600 27px Inter,sans-serif;color:var(--cyan)}
+.portfolio-filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:35px}
+.filter-btn{height:42px;padding:0 19px;border:1px solid var(--line);border-radius:30px;background:rgba(255,255,255,.02);color:#9eabc0;font-size:12px;cursor:pointer;transition:.3s}
+.filter-btn:hover,.filter-btn.active{background:linear-gradient(110deg,#7958ee,#9a76ff);border-color:transparent;color:#fff;box-shadow:0 8px 25px rgba(112,69,245,.2)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.portfolio-card{min-width:0;position:relative;display:flex;flex-direction:column;transition:opacity .3s,transform .3s}
+.portfolio-card.hidden{display:none}
+.portfolio-image{height:390px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:21px;background:linear-gradient(145deg,#17243b,#0d1422);isolation:isolate}
+.portfolio-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,9,18,.65),transparent 55%);pointer-events:none;z-index:1}
+.portfolio-art{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.portfolio-card:hover .portfolio-art{transform:scale(1.055)}
+.portfolio-index{position:absolute;z-index:3;top:19px;left:20px;font:11px Inter,sans-serif;color:rgba(255,255,255,.8);letter-spacing:1px}
+.portfolio-category{position:absolute;z-index:3;right:19px;top:17px;padding:6px 13px;border:1px solid rgba(255,255,255,.18);border-radius:30px;background:rgba(8,11,20,.7);backdrop-filter:blur(12px);color:#d2c8ff;font-size:10px}
+.portfolio-overlay{position:absolute;z-index:2;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:25px;opacity:0;transition:.4s}
+.portfolio-card:hover .portfolio-overlay{opacity:1}
+.portfolio-overlay span{font-size:12px;color:#fff}
+.portfolio-overlay i{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:var(--purple);color:#fff}
+.portfolio-info{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 4px 0}
+.portfolio-info h3{font-size:19px;font-weight:700;margin:0 0 7px}
+.portfolio-info p{color:#929fb4;font-size:12px;line-height:2;margin:0;max-width:420px}
+.portfolio-arrow{width:46px;height:46px;flex:0 0 46px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--cyan);transition:.3s}
+.portfolio-card:hover .portfolio-arrow{background:var(--purple);border-color:var(--purple);color:white;transform:rotate(45deg)}
+.portfolio-tags{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.portfolio-tags span{font-size:10px;color:#a7b3c8;padding:5px 11px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.02)}
+.empty-state{display:none;text-align:center;padding:65px 20px;border:1px solid var(--line);border-radius:18px;color:#929fb4}
+.empty-state i{font-size:30px;color:var(--purple);margin-bottom:13px}
+.empty-state p{font-size:13px}
+.portfolio-note{margin-top:42px;padding:18px 22px;border:1px solid var(--line);border-radius:14px;background:rgba(18,27,44,.55);display:flex;align-items:center;gap:13px;color:#929fb4;font-size:12px;line-height:2}
+.portfolio-note i{color:var(--cyan);font-size:19px;flex:0 0 auto}
+.back-home-wrap{display:flex;justify-content:center;margin-top:35px}
+.btn{min-height:49px;padding:0 22px;border-radius:30px;display:inline-flex;align-items:center;justify-content:center;gap:11px;font-size:13px;font-weight:600;transition:.3s;cursor:pointer}
+.btn:hover{transform:translateY(-4px)}
+.btn-primary{background:linear-gradient(110deg,#7958ee,#9a76ff);color:white;box-shadow:0 12px 35px rgba(112,69,245,.22)}
+.btn-primary:hover{box-shadow:0 15px 40px rgba(112,69,245,.38)}
+.btn-home{border:1px solid rgba(150,115,255,.55);background:rgba(150,115,255,.08);color:#d8ceff}
+.btn-home:hover{background:var(--purple);border-color:var(--purple);color:white;box-shadow:0 12px 30px rgba(112,69,245,.2)}
+.cta-section{background:radial-gradient(ellipse at 20% 50%,rgba(105,80,200,.12),transparent 45%),rgba(11,16,29,.95);border-top:1px solid var(--line)}
+.contact-panel{padding:48px 55px;border:1px solid rgba(150,115,255,.22);border-radius:25px;background:linear-gradient(120deg,rgba(23,31,53,.95),rgba(13,20,34,.95));display:flex;align-items:center;justify-content:space-between;gap:30px;position:relative;overflow:hidden}
+.contact-panel:before{content:"";position:absolute;width:320px;height:320px;border:1px solid rgba(150,115,255,.1);border-radius:50%;left:-90px;top:-150px}
+.contact-panel-content{position:relative;z-index:1}
+.contact-panel h2{font-size:clamp(24px,3vw,35px);line-height:1.6;margin:0 0 10px}
+.contact-panel p{color:#9eabc0;margin:0;font-size:13px}
+.contact-start-button{position:relative;z-index:2;flex:0 0 auto;border:0;appearance:none;-webkit-appearance:none;font-family:"Vazirmatn",sans-serif;line-height:1.5;text-decoration:none;white-space:nowrap;isolation:isolate}
+.contact-start-button i{font-size:15px;pointer-events:none}
+.contact-start-button span{pointer-events:none}
+.site-footer{background:#060912;border-top:1px solid var(--line);padding:60px 0 0}
+.footer-grid{display:grid;grid-template-columns:1.4fr .8fr 1fr;gap:55px;padding-bottom:45px}
+.footer-col h3{font-size:14px;margin:0 0 20px}
+.footer-brand{display:inline-flex;align-items:center;gap:11px;direction:ltr;margin-bottom:17px}
+.footer-brand img{width:42px;height:42px;object-fit:contain}
+.footer-brand strong{font:700 17px Inter,sans-serif}
+.footer-brand strong span{color:var(--purple)}
+.footer-desc{color:#8794aa;font-size:12px;line-height:2;max-width:300px;margin:0}
+.footer-links,.contact-list{display:grid;gap:11px}
+.footer-links a,.contact-list a{color:#9ca8bc;font-size:12px;transition:.2s}
+.footer-links a:hover,.contact-list a:hover{color:var(--cyan);padding-right:4px}
+.footer-social{display:flex;gap:17px;margin-top:22px;direction:ltr}
+.footer-social a{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:#aab6c9;font-size:13px;transition:.25s}
+.footer-social a:hover{color:white;background:var(--purple);border-color:var(--purple);transform:translateY(-3px)}
+.enamad{margin-top:22px;display:flex;align-items:center;gap:13px}
+.enamad h3{margin:0;font-size:12px;color:#9ca8bc}
+.enamad img{width:75px;height:auto;max-height:85px;object-fit:contain}
+.footer-bottom{min-height:65px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:15px}
+.copyright{color:#758198;font-size:11px}
+.footer-credit{font:10px Inter,sans-serif;color:#66748b;direction:ltr}
+.back-top{position:fixed;z-index:50;left:25px;bottom:25px;width:43px;height:43px;border-radius:50%;border:1px solid rgba(150,115,255,.4);background:rgba(16,22,38,.85);backdrop-filter:blur(12px);display:grid;place-items:center;color:var(--purple);opacity:0;visibility:hidden;transform:translateY(12px);transition:.3s;cursor:pointer}
+.back-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
+.back-top:hover{background:var(--purple);color:white}
+.custom-cursor{position:fixed;z-index:9999;top:0;left:0;width:12px;height:12px;border:0;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);background:white;mix-blend-mode:difference;transition:width .25s,height .25s,opacity .25s;opacity:0}
+.custom-cursor.visible{opacity:1}
+.custom-cursor.hovering{width:30px;height:30px}
+.custom-cursor.clicking{width:9px;height:9px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+@media(hover:hover) and (pointer:fine){*,*::before,*::after{cursor:none!important}}
+@media(hover:none),(pointer:coarse){.custom-cursor{display:none}}
+@media(max-width:1000px){.container,.header-inner{width:calc(100% - 48px)}.main-nav{gap:17px}.portfolio-image{height:320px}.page-hero{min-height:390px}.hero-visual{width:240px}.section{padding:75px 0}.footer-grid{gap:35px}}
+@media(max-width:760px){
+html{scroll-padding-top:75px}
+body{font-size:16px}
+.container,.header-inner{width:calc(100% - 36px);max-width:100%}
+.site-header{height:70px}
+.header-inner{width:calc(100% - 36px)}
+.menu-toggle{display:block;order:3}
+.brand{order:1}
+.brand img{width:36px;height:36px}
+.header-contact{order:2;margin-right:auto;margin-left:17px;height:42px;padding:0 13px;font-size:16px}
+.main-nav{display:none;position:fixed;top:70px;right:0;left:0;height:auto;max-height:calc(100svh - 70px);overflow-y:auto;background:rgba(9,14,25,.98);backdrop-filter:blur(20px);padding:15px 25px 25px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}
+.main-nav.open{display:flex}
+.main-nav a{padding:12px 0;font-size:16px}
+.main-nav a:after{display:none}
+.page-hero{padding:125px 0 65px;min-height:100svh;display:flex;align-items:center}
+.page-hero-inner{display:block;width:100%}
+.hero-visual{position:absolute;left:0;top:40px;width:190px;height:180px;opacity:.5}
+.hero-visual-icon{width:80px;height:80px;font-size:32px;border-radius:25px}
+.hero-visual:before{width:140px;height:140px}
+.hero-visual:after{width:180px;height:180px}
+.hero-copy{position:relative;z-index:3;min-width:0}
+.hero-title{font-size:clamp(37px,7vw,52px);letter-spacing:-1px}
+.hero-description{max-width:540px;font-size:16px}
+.portfolio-section{min-height:100svh}
+.portfolio-grid{gap:23px}
+.portfolio-image{height:270px}
+.portfolio-top{align-items:flex-start}
+.contact-panel{padding:38px 30px}
+.footer-grid{grid-template-columns:1fr 1fr;gap:35px}
+.footer-col:first-child{grid-column:1/-1}
+.ambient-orb{filter:blur(85px);opacity:.055}
+.orb-three{opacity:.035}
+.hero-visual-icon{box-shadow:0 10px 35px rgba(112,69,245,.12)}
+}
+@media(max-width:520px){
+.container{width:calc(100% - 36px)}
+.page-hero{padding-top:120px;padding-bottom:55px}
+.hero-visual{left:-45px;top:35px;opacity:.35}
+.hero-title{font-size:37px;letter-spacing:-1px}
+.hero-description{font-size:16px}
+.breadcrumb{font-size:16px;flex-wrap:wrap}
+.eyebrow{font-size:16px}
+.section{padding:65px 0}
+.portfolio-top{display:block;margin-bottom:30px}
+.portfolio-top .section-heading h2{font-size:29px}
+.section-heading p{font-size:16px}
+.portfolio-count{margin-top:18px;font-size:16px}
+.portfolio-filters{gap:8px;margin-bottom:25px}
+.filter-btn{height:44px;padding:0 14px;font-size:16px}
+.portfolio-grid{grid-template-columns:1fr;gap:35px}
+.portfolio-image{height:260px}
+.portfolio-index{font-size:16px}
+.portfolio-category{font-size:16px}
+.portfolio-overlay span{font-size:16px}
+.portfolio-info{gap:12px}
+.portfolio-info h3{font-size:17px}
+.portfolio-info p{font-size:16px}
+.portfolio-arrow{width:40px;height:40px;flex-basis:40px}
+.portfolio-tags span{font-size:16px}
+.empty-state p{font-size:16px}
+.portfolio-note{align-items:flex-start;padding:15px;font-size:16px}
+.back-home-wrap{margin-top:28px}
+.btn-home{width:100%}
+.btn{font-size:16px;min-height:52px}
+.cta-section{min-height:100svh;display:flex;align-items:center}
+.contact-panel{display:flex;flex-direction:column;align-items:stretch;padding:31px 23px}
+.contact-panel h2{font-size:26px}
+.contact-panel p{font-size:16px}
+.contact-start-button{margin-top:23px;width:100%;min-height:54px}
+.footer-grid{grid-template-columns:1fr;gap:30px}
+.footer-col:first-child{grid-column:auto}
+.footer-col h3{font-size:16px}
+.footer-desc{font-size:16px}
+.footer-links a,.contact-list a{font-size:16px}
+.enamad h3{font-size:16px}
+.footer-bottom{flex-direction:column;justify-content:center;padding:17px 0;text-align:center}
+.copyright{font-size:16px}
+.footer-credit{font-size:12px}
+.back-top{left:15px;bottom:15px;width:43px;height:43px}
+.ambient-orb{filter:blur(65px);opacity:.045}
+}
+@media(max-width:760px) and (hover:none),(max-width:760px) and (pointer:coarse){
+.custom-cursor{display:none!important}
+.portfolio-card:hover .portfolio-art{transform:none}
+.portfolio-card:hover .portfolio-overlay{opacity:0}
+.portfolio-card:hover .portfolio-arrow{background:transparent;border-color:var(--line);color:var(--cyan);transform:none}
+.header-contact:hover,.filter-btn:hover,.btn:hover,.btn-primary:hover,.btn-home:hover,.footer-social a:hover,.back-top:hover{transform:none;box-shadow:none}
+.main-nav a:hover,.footer-links a:hover,.contact-list a:hover{padding-right:0}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto!important}
+*,*:before,*:after{animation-duration:8s!important;animation-iteration-count:1!important;transition-duration:.2s!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="ambient-background" aria-hidden="true">
+<div class="ambient-orb orb-one"></div>
+<div class="ambient-orb orb-two"></div>
+<div class="ambient-orb orb-three"></div>
+</div>
+
+<div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="index.html" aria-label="Torkan Studio">
+<img src="images/Logo.png" alt="لوگوی Torkan Studio">
+<span class="brand-name">Torkan<span>.Studio</span></span>
+</a>
+<nav class="main-nav" id="mainNav" aria-label="منوی اصلی">
+<a href="index.html">خانه</a>
+<a href="index.html#about">درباره من</a>
+<a class="active" href="#portfolio">نمونه کارها</a>
+<a href="index.html#process">مراحل طراحی سایت</a>
+<a href="index.html#experience">تجربیات</a>
+<a href="index.html#blog">آموزش و بلاگ</a>
+<a href="index.html#faq">سوالات متداول</a>
+<a href="#contact">تماس با من</a>
+</nav>
+<a class="header-contact" href="#contact"><i class="fa-regular fa-paper-plane"></i> شروع همکاری</a>
+<button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+</div>
+</header>
+
+<main>
+<section class="page-hero">
+<div class="hero-grid"></div>
+<div class="container page-hero-inner">
+<div class="hero-copy">
+<div class="breadcrumb">
+<a href="index.html">خانه</a>
+<i class="fa-solid fa-chevron-left"></i>
+<span>نمونه‌کارها</span>
+</div>
+<div class="eyebrow">MY PORTFOLIO</div>
+<h1 class="hero-title">دنیایی از ایده‌ها، <span>تبدیل‌شده به واقعیت</span></h1>
+<p class="hero-description">در این صفحه مجموعه‌ای از پروژه‌های طراحی و توسعه وب را مشاهده می‌کنید. هر پروژه با توجه به نیازها و اهداف خود، مسیر متفاوتی از ایده تا اجرا را طی کرده است.</p>
+</div>
+<div class="hero-visual">
+<canvas id="heroCanvas"></canvas>
+<div class="hero-visual-icon"><i class="fa-solid fa-cubes-stacked"></i></div>
+</div>
+</div>
+</section>
+
+<section class="portfolio-section section" id="portfolio">
+<div class="container">
+<div class="portfolio-top">
+<div class="section-heading">
+<div class="eyebrow">SELECTED PROJECTS</div>
+<h2>منتخبی از پروژه‌های من</h2>
+<p>برای مشاهده جزئیات هر پروژه، روی کارت آن کلیک کنید.</p>
+</div>
+<div class="portfolio-count"><strong>05</strong> پروژه در این مجموعه</div>
+</div>
+
+<div class="portfolio-filters" aria-label="دسته‌بندی نمونه‌کارها">
+<button class="filter-btn active" data-filter="all">همه پروژه‌ها</button>
+<button class="filter-btn" data-filter="shop">فروشگاهی</button>
+<button class="filter-btn" data-filter="3d">سه‌بعدی و تعاملی</button>
+</div>
+
+<div class="portfolio-grid" id="portfolioGrid">
+
+<a class="portfolio-card" href="https://offer.torkanstudio.ir" data-category="shop">
+<div class="portfolio-image">
+<img class="portfolio-art" src="images/portfolio03.png" alt="پیش‌نمایش سایت فروشگاهی لباس برند Offer" loading="lazy">
+<span class="portfolio-index">PROJECT / 01</span>
+<span class="portfolio-category">طراحی فروشگاهی</span>
+<div class="portfolio-overlay">
+<span>مشاهده جزئیات پروژه</span>
+<i class="fa-solid fa-arrow-up"></i>
+</div>
+</div>
+<div class="portfolio-info">
+<div>
+<h3>سایت فروشگاهی لباس</h3>
+<p>طراحی اختصاصی و کدنویسی شده سایت فروشگاهی برند Offer</p>
+<div class="portfolio-tags">
+<span>فروشگاهی</span>
+<span>طراحی اختصاصی</span>
+<span>توسعه فرانت‌اند</span>
+</div>
+</div>
+<span class="portfolio-arrow"><i class="fa-solid fa-arrow-up"></i></span>
+</div>
+</a>
+
+<a class="portfolio-card" href="portfolio/portfolio05.html" data-category="3d">
+<div class="portfolio-image">
+<img class="portfolio-art" src="images/portfolio05.png" alt="پیش‌نمایش پروژه طراحی سایت سه‌بعدی" loading="lazy">
+<span class="portfolio-index">PROJECT / 02</span>
+<span class="portfolio-category">طراحی سه‌بعدی</span>
+<div class="portfolio-overlay">
+<span>مشاهده جزئیات پروژه</span>
+<i class="fa-solid fa-arrow-up"></i>
+</div>
+</div>
+<div class="portfolio-info">
+<div>
+<h3>سایت سه‌بعدی</h3>
+<p>طراحی و دیزاین اختصاصی سایت‌های سه‌بعدی مرتبط با کسب‌وکار شما</p>
+<div class="portfolio-tags">
+<span>سه‌بعدی</span>
+<span>طراحی تعاملی</span>
+<span>تجربه دیجیتال</span>
+</div>
+</div>
+<span class="portfolio-arrow"><i class="fa-solid fa-arrow-up"></i></span>
+</div>
+</a>
+
+<a class="portfolio-card" href="portfolio/portfolio01.html" data-category="shop">
+<div class="portfolio-image">
+<img class="portfolio-art" src="images/portfolio01.png" alt="پیش‌نمایش سایت خرید و فروش خودرو" loading="lazy">
+<span class="portfolio-index">PROJECT / 03</span>
+<span class="portfolio-category">طراحی فروشگاهی</span>
+<div class="portfolio-overlay">
+<span>مشاهده جزئیات پروژه</span>
+<i class="fa-solid fa-arrow-up"></i>
+</div>
+</div>
+<div class="portfolio-info">
+<div>
+<h3>سایت خرید و فروش خودرو</h3>
+<p>طراحی سایت خرید و فروش و معاملات خودرو سلطانی با ظاهری مدرن و لوکس</p>
+<div class="portfolio-tags">
+<span>خودرو</span>
+<span>طراحی اختصاصی</span>
+<span>توسعه وب</span>
+</div>
+</div>
+<span class="portfolio-arrow"><i class="fa-solid fa-arrow-up"></i></span>
+</div>
+</a>
+
+<a class="portfolio-card" href="portfolio/portfolio02.html" data-category="shop">
+<div class="portfolio-image">
+<img class="portfolio-art" src="images/portfolio02.png" alt="پیش‌نمایش سایت گالری طلای زرین" loading="lazy">
+<span class="portfolio-index">PROJECT / 04</span>
+<span class="portfolio-category">طراحی فروشگاهی</span>
+<div class="portfolio-overlay">
+<span>مشاهده جزئیات پروژه</span>
+<i class="fa-solid fa-arrow-up"></i>
+</div>
+</div>
+<div class="portfolio-info">
+<div>
+<h3>سایت گالری طلای زرین</h3>
+<p>طراحی سایت گالری طلای زرین با رابط کاربری نرم و سریع</p>
+<div class="portfolio-tags">
+<span>طلا و جواهر</span>
+<span>طراحی اختصاصی</span>
+<span>رابط کاربری</span>
+</div>
+</div>
+<span class="portfolio-arrow"><i class="fa-solid fa-arrow-up"></i></span>
+</div>
+</a>
+
+<a class="portfolio-card" href="portfolio/portfolio04.html" data-category="shop">
+<div class="portfolio-image">
+<img class="portfolio-art" src="images/portfolio04.png" alt="پیش‌نمایش سایت فروش ابزار" loading="lazy">
+<span class="portfolio-index">PROJECT / 05</span>
+<span class="portfolio-category">طراحی فروشگاهی</span>
+<div class="portfolio-overlay">
+<span>مشاهده جزئیات پروژه</span>
+<i class="fa-solid fa-arrow-up"></i>
+</div>
+</div>
+<div class="portfolio-info">
+<div>
+<h3>سایت فروش ابزار</h3>
+<p>طراحی بک اند قوی و سریع فروشگاه و برند های معتبر همچون صنعت کار</p>
+<div class="portfolio-tags">
+<span>فروشگاهی</span>
+<span>توسعه بک‌اند</span>
+<span>ابزار و تجهیزات</span>
+</div>
+</div>
+<span class="portfolio-arrow"><i class="fa-solid fa-arrow-up"></i></span>
+</div>
+</a>
+
+</div>
+
+<div class="empty-state" id="emptyState">
+<i class="fa-regular fa-folder-open"></i>
+<p>در این دسته‌بندی هنوز پروژه‌ای ثبت نشده است.</p>
+</div>
+
+<div class="portfolio-note">
+<i class="fa-solid fa-sparkles"></i>
+<span>هر پروژه فرصتی برای خلق یک تجربه دیجیتال متفاوت است. برای مشاهده جزئیات، تصاویر و اطلاعات بیشتر هر نمونه‌کار، وارد صفحه اختصاصی آن شوید.</span>
+</div>
+
+<div class="back-home-wrap">
+<a class="btn btn-home" href="index.html"><i class="fa-solid fa-house"></i> بازگشت به صفحه اصلی</a>
+</div>
+</div>
+</section>
+
+<section class="cta-section section" id="contact">
+<div class="container">
+<div class="contact-panel">
+<div class="contact-panel-content">
+<div class="eyebrow">LET'S CREATE SOMETHING</div>
+<h2>پروژه بعدی می‌تواند متعلق به شما باشد!</h2>
+<p>اگر ایده‌ای برای طراحی یک وب‌سایت اختصاصی دارید، خوشحال می‌شوم درباره آن گفت‌وگو کنیم.</p>
+</div>
+<a class="btn btn-primary contact-start-button" href="mailto:torkanstudio@gmail.com">
+<span>شروع گفت‌وگو</span>
+<i class="fa-regular fa-paper-plane"></i>
+</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-col">
+<a class="footer-brand" href="index.html">
+<img src="images/Logo.png" alt="لوگوی Torkan Studio">
+<strong>Torkan<span>.Studio</span></strong>
+</a>
+<p class="footer-desc">طراحی و توسعه تجربه‌های دیجیتال با تمرکز بر زیبایی، عملکرد و تجربه کاربری.</p>
+<div class="footer-social">
+<a href="https://t.me/MohammadMMrx" target="_blank" rel="noopener noreferrer" aria-label="تلگرام"><i class="fa-brands fa-telegram"></i></a>
+<a href="mailto:torkanstudio@gmail.com" aria-label="ایمیل"><i class="fa-regular fa-envelope"></i></a>
+<a href="tel:+989134476554" aria-label="تماس تلفنی"><i class="fa-solid fa-phone"></i></a>
+</div>
+<div class="enamad">
+<a referrerpolicy="origin" target="_blank" rel="noopener noreferrer" href="https://trustseal.enamad.ir/?id=9059723&amp;Code=YPljSUAUXuxu26RaejhfRq7vpzj7s6bW">
+<img referrerpolicy="origin" src="https://trustseal.enamad.ir/logo.aspx?id=9059723&amp;Code=YPljSUAUXuxu26RaejhfRq7vpzj7s6bW" alt="نماد اعتماد الکترونیکی">
+</a>
+</div>
+</div>
+
+<div class="footer-col">
+<h3>دسترسی سریع</h3>
+<nav class="footer-links" aria-label="دسترسی سریع">
+<a href="index.html">خانه</a>
+<a href="index.html#about">درباره من</a>
+<a href="#portfolio">نمونه کارها</a>
+<a href="index.html#process">مراحل طراحی سایت</a>
+<a href="index.html#experience">تجربیات</a>
+<a href="index.html#blog">آموزش و بلاگ</a>
+<a href="index.html#faq">سوالات متداول</a>
+<a href="#contact">تماس با من</a>
+</nav>
+</div>
+
+<div class="footer-col">
+<h3>راه‌های ارتباطی</h3>
+<div class="contact-list">
+<a href="mailto:torkanstudio@gmail.com"><bdi dir="ltr">torkanstudio@gmail.com</bdi></a>
+<a href="https://t.me/MohammadMMrx" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">@MohammadMMrx</bdi></a>
+<a href="tel:+989134476554"><bdi dir="ltr">+989134476554</bdi></a>
+</div>
+</div>
+</div>
+
+<div class="footer-bottom">
+<small class="copyright">© ۱۴۰۵ تمامی حقوق محفوظ است.</small>
+<span class="footer-credit">DESIGNED WITH PURPOSE · TORKAN.STUDIO</span>
+</div>
+</div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="بازگشت به بالای صفحه"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script type="module">
+import * as THREE from "three";
+
+const header=document.querySelector(".site-header");
+const menuToggle=document.getElementById("menuToggle");
+const mainNav=document.getElementById("mainNav");
+const backTop=document.getElementById("backTop");
+const cursor=document.getElementById("customCursor");
+const canvas=document.getElementById("heroCanvas");
+const visual=document.querySelector(".hero-visual");
+const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mobile=window.matchMedia("(max-width: 760px)").matches;
+const finePointer=window.matchMedia("(hover:hover) and (pointer:fine)").matches&&!mobile;
+
+function closeMenu(){
+mainNav.classList.remove("open");
+menuToggle.setAttribute("aria-expanded","false");
+menuToggle.setAttribute("aria-label","باز کردن منو");
+menuToggle.innerHTML='<i class="fa-solid fa-bars"></i>';
+document.body.classList.remove("menu-open");
+}
+
+menuToggle.addEventListener("click",()=>{
+const open=mainNav.classList.toggle("open");
+menuToggle.setAttribute("aria-expanded",String(open));
+menuToggle.setAttribute("aria-label",open?"بستن منو":"باز کردن منو");
+menuToggle.innerHTML=open?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>';
+document.body.classList.toggle("menu-open",open);
+});
+
+mainNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMenu()});
+window.addEventListener("resize",()=>{if(window.innerWidth>760)closeMenu()});
+
+function updateScrollUI(){
+const y=window.scrollY;
+header.classList.toggle("scrolled",y>30);
+backTop.classList.toggle("visible",y>500);
+}
+window.addEventListener("scroll",updateScrollUI,{passive:true});
+updateScrollUI();
+
+backTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:reducedMotion?"auto":"smooth"}));
+
+const filterButtons=[...document.querySelectorAll(".filter-btn")];
+const portfolioCards=[...document.querySelectorAll(".portfolio-card")];
+const emptyState=document.getElementById("emptyState");
+
+filterButtons.forEach(button=>{
+button.addEventListener("click",()=>{
+const filter=button.dataset.filter;
+filterButtons.forEach(item=>item.classList.toggle("active",item===button));
+let visibleCount=0;
+
+portfolioCards.forEach(card=>{
+const visible=filter==="all"||card.dataset.category===filter;
+card.classList.toggle("hidden",!visible);
+if(visible)visibleCount++;
+});
+
+emptyState.style.display=visibleCount===0?"block":"none";
+
+if(window.gsap&&!reducedMotion&&visibleCount){
+gsap.fromTo(portfolioCards.filter(card=>!card.classList.contains("hidden")),{opacity:0,y:18},{opacity:1,y:0,duration:.45,stagger:.08,ease:"power2.out"});
+}
+});
+});
+
+if(finePointer&&cursor){
+let mouseX=0,mouseY=0,cursorX=0,cursorY=0,cursorFrame;
+
+function moveCursor(){
+cursorX+=(mouseX-cursorX)*.22;
+cursorY+=(mouseY-cursorY)*.22;
+cursor.style.left=cursorX+"px";
+cursor.style.top=cursorY+"px";
+cursorFrame=requestAnimationFrame(moveCursor);
+}
+
+document.addEventListener("pointermove",event=>{
+mouseX=event.clientX;
+mouseY=event.clientY;
+cursor.classList.add("visible");
+},{passive:true});
+
+document.addEventListener("pointerdown",()=>cursor.classList.add("clicking"));
+document.addEventListener("pointerup",()=>cursor.classList.remove("clicking"));
+
+document.querySelectorAll("a,button").forEach(element=>{
+element.addEventListener("pointerenter",()=>cursor.classList.add("hovering"));
+element.addEventListener("pointerleave",()=>cursor.classList.remove("hovering"));
+});
+
+document.addEventListener("pointerleave",()=>cursor.classList.remove("visible"));
+document.addEventListener("pointerenter",()=>cursor.classList.add("visible"));
+moveCursor();
+
+window.addEventListener("pagehide",()=>cancelAnimationFrame(cursorFrame));
+}
+
+let renderer,scene,camera,group,frameId,disposed=false,resizeObserver;
+let particles,particleGeometry,light1,light2;
+let adaptiveQuality=0;
+let frameSamples=0;
+let sampleStart=0;
+let lastFrameTime=0;
+let currentParticleCount=mobile?65:130;
+
+try{
+renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:!mobile,powerPreference:"low-power"});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,mobile?1.5:2));
+renderer.setSize(visual.clientWidth,visual.clientHeight);
+renderer.setClearColor(0x000000,0);
+
+scene=new THREE.Scene();
+camera=new THREE.PerspectiveCamera(40,visual.clientWidth/visual.clientHeight,.1,100);
+camera.position.z=7;
+
+scene.add(new THREE.AmbientLight(0xffffff,1.5));
+
+light1=new THREE.PointLight(0x9470ff,mobile?14:25,12);
+light1.position.set(2,2,3);
+scene.add(light1);
+
+light2=new THREE.PointLight(0x5ce8e2,mobile?9:16,12);
+light2.position.set(-3,-2,2);
+scene.add(light2);
+
+group=new THREE.Group();
+scene.add(group);
+
+const core=new THREE.Mesh(
+new THREE.IcosahedronGeometry(1.15,2),
+new THREE.MeshPhysicalMaterial({
+color:0x6650b9,
+metalness:.75,
+roughness:.2,
+transparent:true,
+opacity:.9,
+clearcoat:1
+})
+);
+group.add(core);
+
+const wire=new THREE.Mesh(
+new THREE.IcosahedronGeometry(1.19,1),
+new THREE.MeshBasicMaterial({color:0x9b83ff,wireframe:true,transparent:true,opacity:mobile?.18:.3})
+);
+group.add(wire);
+
+const ring1=new THREE.Mesh(
+new THREE.TorusGeometry(1.65,.008,8,150),
+new THREE.MeshBasicMaterial({color:0x65dedf,transparent:true,opacity:mobile?.4:.7})
+);
+ring1.rotation.set(.8,.3,.2);
+group.add(ring1);
+
+const ring2=new THREE.Mesh(
+new THREE.TorusGeometry(1.9,.006,8,150),
+new THREE.MeshBasicMaterial({color:0x9673ff,transparent:true,opacity:mobile?.3:.5})
+);
+ring2.rotation.set(1.2,.7,.8);
+group.add(ring2);
+
+const positions=new Float32Array(currentParticleCount*3);
+
+for(let i=0;i<currentParticleCount;i++){
+const radius=2+Math.random()*1.3;
+const theta=Math.random()*Math.PI*2;
+const phi=Math.acos(2*Math.random()-1);
+positions[i*3]=radius*Math.sin(phi)*Math.cos(theta);
+positions[i*3+1]=radius*Math.sin(phi)*Math.sin(theta);
+positions[i*3+2]=radius*Math.cos(phi);
+}
+
+particleGeometry=new THREE.BufferGeometry();
+particleGeometry.setAttribute("position",new THREE.BufferAttribute(positions,3));
+
+particles=new THREE.Points(
+particleGeometry,
+new THREE.PointsMaterial({color:0xa99aff,size:mobile?.02:.025,transparent:true,opacity:mobile?.55:.8})
+);
+group.add(particles);
+
+const clock=new THREE.Clock();
+
+function reduceEffects(){
+if(adaptiveQuality>=2)return;
+adaptiveQuality++;
+
+if(particles){
+particles.geometry.setDrawRange(0,Math.floor(currentParticleCount/(adaptiveQuality===1?2:4)));
+particles.material.opacity=adaptiveQuality===1?.35:.15;
+}
+
+if(light1)light1.intensity*=.65;
+if(light2)light2.intensity*=.65;
+
+if(renderer&&adaptiveQuality===2){
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,1));
+renderer.setSize(visual.clientWidth,visual.clientHeight);
+}
+
+if(ring1)ring1.material.opacity*=.7;
+if(ring2)ring2.material.opacity*=.7;
+if(wire)wire.material.opacity*=.7;
+}
+
+function render(timestamp=0){
+if(disposed||document.hidden)return;
+frameId=requestAnimationFrame(render);
+
+if(!reducedMotion){
+if(lastFrameTime){
+const delta=timestamp-lastFrameTime;
+if(delta>0&&delta<100){
+frameSamples++;
+if(timestamp-sampleStart>4000){
+const fps=frameSamples/((timestamp-sampleStart)/1000);
+if(fps<38)reduceEffects();
+frameSamples=0;
+sampleStart=timestamp;
+}
+}
+}else{
+sampleStart=timestamp;
+}
+lastFrameTime=timestamp;
+}
+
+const elapsed=clock.getElapsedTime();
+
+if(!reducedMotion){
+group.rotation.y=elapsed*(mobile?.075:.12);
+group.rotation.x=Math.sin(elapsed*.3)*.1;
+core.rotation.y=elapsed*.13;
+core.rotation.x=elapsed*.07;
+ring1.rotation.z=elapsed*.08;
+ring2.rotation.x=1.2+Math.sin(elapsed*.2)*.08;
+particles.rotation.y=-elapsed*.025;
+}else{
+group.rotation.set(.12,.3,0);
+}
+
+renderer.render(scene,camera);
+}
+render();
+
+resizeObserver=new ResizeObserver(()=>{
+if(!renderer||!camera)return;
+const width=visual.clientWidth;
+const height=visual.clientHeight;
+if(!width||!height)return;
+camera.aspect=width/height;
+camera.updateProjectionMatrix();
+renderer.setSize(width,height);
+});
+resizeObserver.observe(visual);
+
+document.addEventListener("visibilitychange",()=>{
+if(document.hidden){
+cancelAnimationFrame(frameId);
+}else if(!disposed){
+lastFrameTime=0;
+frameSamples=0;
+sampleStart=0;
+render();
+}
+});
+
+}catch(error){
+canvas.style.display="none";
+}
+
+if(window.gsap&&!reducedMotion){
+gsap.registerPlugin(ScrollTrigger);
+gsap.from(".hero-copy > *",{y:25,opacity:0,duration:.85,stagger:.13,ease:"power3.out",delay:.15});
+gsap.from(".hero-visual-icon",{y:20,opacity:0,scale:.8,duration:1,ease:"power3.out",delay:.3});
+
+gsap.utils.toArray(".section-heading,.portfolio-card,.portfolio-note,.contact-panel").forEach(element=>{
+gsap.from(element,{
+y:30,
+opacity:0,
+duration:.8,
+ease:"power3.out",
+scrollTrigger:{
+trigger:element,
+start:"top 88%",
+once:true
+}
+});
+});
+}
+
+window.addEventListener("pagehide",()=>{
+disposed=true;
+cancelAnimationFrame(frameId);
+if(resizeObserver)resizeObserver.disconnect();
+
+if(renderer){
+scene.traverse(object=>{
+if(object.geometry)object.geometry.dispose();
+if(object.material){
+if(Array.isArray(object.material))object.material.forEach(material=>material.dispose());
+else object.material.dispose();
+}
+});
+renderer.dispose();
+}
+});
+</script>
+</body>
+</html>

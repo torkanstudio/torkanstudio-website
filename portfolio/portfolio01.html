@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0b">
+  <title>سلطانی | نمایشگاه خودرو</title>
+  <meta name="description" content="نمایشگاه خودرو سلطانی؛ انتخاب خودروهای تمیز و کم‌کار، کارشناسی، معاوضه و مشاوره خرید در گز اصفهان.">
+  <meta property="og:title" content="سلطانی | تجربه‌ای مطمئن در خرید خودرو">
+  <meta property="og:description" content="خودروهای تمیز و کم‌کار، کارشناسی و مشاوره خرید.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1200">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { ink:'#0b0b0b', panel:'#141414', gold:'#c9a44c', cream:'#f5f1e8', muted:'#aaa49a' }, fontFamily: { sans:['Vazirmatn','Inter','sans-serif'], latin:['Inter','sans-serif'] } } } };
+  </script>
+  <style>
+    :root{--gold:#c9a44c;--bg:#0b0b0b;--panel:#141414;--cream:#f5f1e8;--muted:#aaa49a}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--cream);font-family:Vazirmatn,Inter,sans-serif}
+    ::selection{background:var(--gold);color:#111}.latin{font-family:Inter,sans-serif;direction:ltr;unicode-bidi:embed}
+    .gold-text{background:linear-gradient(110deg,#8c6b28,#f4d98a 45%,#b28b36 75%,#f0d58b);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .gold-btn{background:linear-gradient(115deg,#9c772e,#e2c16d 52%,#b38b38);color:#14110a;box-shadow:0 10px 35px #c9a44c25}
+    .gold-btn:hover{filter:brightness(1.09);transform:translateY(-2px);box-shadow:0 14px 40px #c9a44c38}
+    .outline-btn{border:1px solid #c9a44c80;background:#ffffff08}.outline-btn:hover{background:#c9a44c18;border-color:var(--gold)}
+    .glass{background:#101010b8;backdrop-filter:blur(18px);border:1px solid #ffffff18}
+    .section-kicker{color:var(--gold);font-size:.75rem;letter-spacing:.18em;font-weight:700}
+    .section-title{font-size:clamp(1.8rem,4vw,3.2rem);font-weight:800;line-height:1.35}
+    .muted{color:var(--muted)}.gold-line{height:1px;background:linear-gradient(90deg,transparent,#c9a44c80,transparent)}
+    .hero{min-height: min(850px, calc(100svh - 35px));background-image:linear-gradient(90deg,#090909d9 0%,#09090973 45%,#09090910 100%),linear-gradient(0deg,#0b0b0b 0%,transparent 42%),url('https://images.unsplash.com/photo-1555215695-3004980ad54e?w=2000&q=85');background-size:cover;background-position:center 58%;animation:heroScale 1.2s ease both}
+    @keyframes heroScale{from{background-size:110%}to{background-size:cover}}
+    @keyframes shimmer{0%{transform:translateX(-150%)}100%{transform:translateX(250%)}}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 #c9a44c66}50%{box-shadow:0 0 0 9px #c9a44c00}}
+    .shimmer{position:relative;overflow:hidden}.shimmer:after{content:"";position:absolute;inset:0 auto 0 -30%;width:25%;background:linear-gradient(90deg,transparent,#fff8,transparent);transform:skewX(-20deg);animation:shimmer 4s infinite}
+    .dot{width:7px;height:7px;border-radius:50%;background:#79c88a;display:inline-block;animation:pulse 2s infinite}
+    .vehicle-card{background:linear-gradient(145deg,#191919,#101010);border:1px solid #ffffff12;transition:transform .35s,border-color .35s,box-shadow .35s}
+    .vehicle-card:hover{transform:translateY(-7px);border-color:#c9a44c70;box-shadow:0 24px 60px #0009}
+    .vehicle-card img{transition:transform .6s}.vehicle-card:hover img{transform:scale(1.055)}
+    .chip{border:1px solid #ffffff18;background:#ffffff08;color:#d4d0c8}
+    .field{width:100%;min-height:50px;background:#0b0b0b;border:1px solid #ffffff24;border-radius:12px;padding:12px 14px;color:var(--cream);outline:none}
+    .field:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c9a44c20}
+    input[type=range]{accent-color:var(--gold);width:100%;min-height:28px}
+    .swatch{width:27px;height:27px;border-radius:50%;border:2px solid #ffffff45;cursor:pointer}.swatch[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:3px}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+    .nav-link{color:#d8d2c5;transition:color .2s}.nav-link:hover{color:var(--gold)}
+    .mobile-bar{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+    .hide-scroll::-webkit-scrollbar{display:none}.hide-scroll{scrollbar-width:none}
+    .faq-answer{max-height:0;overflow:hidden;transition:max-height .35s ease}.faq-item.open .faq-answer{max-height:180px}
+    .compare-check:checked{accent-color:var(--gold)}
+    @media(min-width:768px){.hero-copy{max-width:680px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"AutoDealer","name":"نمایشگاه خودرو سلطانی","alternateName":"Soltani","telephone":"+989134476554","email":"torkanstudio@gmail.com","address":{"@type":"PostalAddress","streetAddress":"گز، جنب اتو گالری عارف","addressLocality":"گز","addressRegion":"اصفهان","addressCountry":"IR"}}
+  </script>
+</head>
+<body class="antialiased">
+  <div class="bg-[#17130b] border-b border-gold/20 text-center text-xs sm:text-sm py-2 px-4 text-[#e9d8aa]">
+    <span class="text-gold">✦</span> خودروهای تمیز و کم‌کار، با امکان کارشناسی و معاوضه
+    <span class="hidden sm:inline mx-2 text-gold/50">|</span><a href="#tradein" class="underline underline-offset-4 hover:text-white">ارزیابی رایگان خودروی شما</a>
+  </div>
+
+  <header id="top" class="sticky top-0 z-50 bg-[#0b0b0b]/90 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[76px] flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 shrink-0" aria-label="سلطانی، صفحه اصلی">
+        <div class="w-11 h-11 border border-gold/70 rounded-xl grid place-items-center gold-text text-2xl font-black">S</div>
+        <div><div class="font-extrabold text-lg leading-tight">سلطانی</div><div class="latin text-[9px] tracking-[.34em] text-gold">SOLTANI AUTO</div></div>
+      </a>
+      <nav class="hidden lg:flex items-center gap-7 text-sm">
+        <a class="nav-link" href="#inventory">موجودی خودرو</a><a class="nav-link" href="#finance">خرید اقساطی</a><a class="nav-link" href="#tradein">معاوضه خودرو</a><a class="nav-link" href="#service">خدمات</a><a class="nav-link" href="#about">درباره ما</a><a class="nav-link" href="#contact">تماس</a>
+      </nav>
+      <div class="hidden lg:flex items-center gap-3">
+        <a href="tel:09134476554" class="latin text-sm text-gold hover:text-white transition">0913 447 6554</a>
+        <a href="#testdrive" class="gold-btn shimmer rounded-full px-5 py-3 text-sm font-bold transition-all">رزرو تست درایو</a>
+      </div>
+      <button id="menuBtn" class="lg:hidden w-12 h-12 rounded-xl outline-btn grid place-items-center" aria-label="باز کردن منو" aria-expanded="false"><span class="text-2xl">☰</span></button>
+    </div>
+    <div class="lg:hidden border-t border-white/10 overflow-x-auto hide-scroll px-3 py-2 flex gap-2">
+      <a class="chip rounded-full px-4 py-2 text-xs whitespace-nowrap" href="#inventory">خودروها</a><a class="chip rounded-full px-4 py-2 text-xs whitespace-nowrap" href="#finance">محاسبه اقساط</a><a class="chip rounded-full px-4 py-2 text-xs whitespace-nowrap" href="#tradein">معاوضه</a><a class="chip rounded-full px-4 py-2 text-xs whitespace-nowrap" href="#testdrive">تست درایو</a>
+    </div>
+  </header>
+
+  <div id="mobileMenu" class="fixed inset-0 z-[60] bg-[#080808] hidden lg:hidden">
+    <div class="absolute inset-0 opacity-20 bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=1200')"></div>
+    <div class="relative p-6 min-h-full flex flex-col">
+      <div class="flex justify-between items-center"><span class="text-2xl font-black">سلطانی <span class="gold-text">.</span></span><button id="closeMenu" class="w-12 h-12 outline-btn rounded-full text-2xl" aria-label="بستن منو">×</button></div>
+      <nav class="flex flex-col gap-6 text-2xl font-bold mt-16"><a href="#inventory">موجودی خودرو</a><a href="#testdrive">رزرو تست درایو</a><a href="#finance">شرایط خرید</a><a href="#tradein">معاوضه خودرو</a><a href="#service">خدمات</a><a href="#contact">تماس با ما</a></nav>
+      <div class="mt-auto glass rounded-2xl p-5"><p class="text-gold text-sm mb-2">برای مشاوره خرید تماس بگیرید</p><a class="latin text-2xl font-bold" href="tel:09134476554">0913 447 6554</a></div>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero relative flex items-center">
+      <div class="max-w-7xl mx-auto w-full px-5 sm:px-8 py-24 md:py-32">
+        <div class="hero-copy reveal visible">
+          <div class="inline-flex items-center gap-2 border border-gold/40 bg-black/35 rounded-full px-4 py-2 text-xs sm:text-sm mb-7"><span class="dot"></span><span class="text-gold">انتخاب مطمئن، رانندگی لذت‌بخش</span><span class="text-white/60">| از سال ۱۴۰۳</span></div>
+          <p class="section-kicker mb-4">SOLTANI AUTO GALLERY · ISFAHAN</p>
+          <h1 class="text-5xl sm:text-6xl md:text-8xl font-black leading-[1.2] tracking-tight">ماشین خوب،<br><span class="gold-text">انتخاب درست.</span></h1>
+          <p class="text-white/75 text-base sm:text-lg leading-8 mt-6 max-w-xl">در نمایشگاه سلطانی، خودروهای تمیز و کم‌کار را با امکان کارشناسی، بررسی سوابق و مشاوره خرید پیدا کنید. با خیال آسوده‌تر انتخاب کنید.</p>
+          <div class="flex flex-col sm:flex-row gap-3 mt-9 max-w-lg">
+            <a href="#inventory" class="gold-btn shimmer rounded-xl min-h-[54px] px-7 flex items-center justify-center font-bold transition-all">مشاهده خودروها <span class="mr-2">←</span></a>
+            <a href="#testdrive" class="outline-btn rounded-xl min-h-[54px] px-7 flex items-center justify-center font-semibold transition-all">رزرو بازدید و تست درایو</a>
+          </div>
+          <div class="flex flex-wrap gap-x-7 gap-y-3 mt-10 text-sm text-white/75">
+            <span>✓ کارشناسی خودرو</span><span>✓ بررسی سوابق تصادف</span><span>✓ معاوضه و خرید اقساطی</span>
+          </div>
+        </div>
+      </div>
+      <div class="absolute bottom-7 left-6 hidden md:flex items-center gap-3 text-xs text-white/55"><span class="w-12 h-px bg-gold"></span> SCROLL TO DISCOVER</div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-7 relative z-10">
+      <div class="grid grid-cols-2 md:grid-cols-4 glass rounded-2xl overflow-hidden">
+        <div class="p-5 sm:p-7 border-l border-b md:border-b-0 border-white/10"><div class="text-2xl sm:text-3xl font-black gold-text">۱۴۰۳</div><p class="text-xs sm:text-sm muted mt-2">سال آغاز فعالیت</p></div>
+        <div class="p-5 sm:p-7 border-b md:border-b-0 md:border-l border-white/10"><div class="text-2xl sm:text-3xl font-black">۲ نفر</div><p class="text-xs sm:text-sm muted mt-2">کارشناس فروش</p></div>
+        <div class="p-5 sm:p-7 border-l border-white/10"><div class="text-2xl sm:text-3xl font-black gold-text">۱۴۰ هزار</div><p class="text-xs sm:text-sm muted mt-2">حداکثر کارکرد اعلامی پذیرش</p></div>
+        <div class="p-5 sm:p-7"><div class="text-2xl sm:text-3xl font-black">۲۴/۷</div><p class="text-xs sm:text-sm muted mt-2">پاسخ‌گویی اعلام‌شده</p></div>
+      </div>
+      <p class="text-[11px] text-muted mt-3">اطلاعات و آمار بالا بر اساس اطلاعات اولیه ارائه‌شده توسط نمایندگی است.</p>
+    </section>
+
+    <section id="inventory" class="py-24 sm:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-9 reveal">
+          <div><p class="section-kicker mb-3">THE COLLECTION</p><h2 class="section-title">خودروی بعدی شما، <span class="gold-text">اینجاست.</span></h2><p class="muted mt-3">برای شروع، خودروهای نمونه را ببینید یا با ما موجودی روز را بررسی کنید.</p></div>
+          <a href="tel:09134476554" class="outline-btn rounded-xl px-5 py-3 text-sm min-h-[48px] inline-flex items-center justify-center">استعلام موجودی روز <span class="latin mr-2">↗</span></a>
+        </div>
+        <div class="flex gap-2 overflow-x-auto hide-scroll pb-3 mb-5" id="categoryTabs" aria-label="دسته‌بندی خودرو">
+          <button class="category-btn gold-btn rounded-full px-5 py-3 text-sm whitespace-nowrap" data-category="all" aria-pressed="true">همه خودروها</button>
+          <button class="category-btn chip rounded-full px-5 py-3 text-sm whitespace-nowrap" data-category="used" aria-pressed="false">کارکرده</button>
+          <button class="category-btn chip rounded-full px-5 py-3 text-sm whitespace-nowrap" data-category="sedan" aria-pressed="false">سدان</button>
+          <button class="category-btn chip rounded-full px-5 py-3 text-sm whitespace-nowrap" data-category="suv" aria-pressed="false">شاسی‌بلند</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="vehicleGrid">
+          <article class="vehicle-card rounded-2xl overflow-hidden" data-type="used" data-name="پژو ۲۰۷ پانوراما" data-price="850000000" data-year="1402" data-mileage="42000">
+            <div class="relative overflow-hidden"><img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=900&q=80" alt="نمای جانبی خودروی سواری در فضای باز" class="w-full aspect-[16/10] object-cover" loading="lazy"><span class="absolute top-4 right-4 bg-black/75 border border-gold/50 text-gold text-xs rounded-full px-3 py-1.5">کارکرده</span><button class="favorite absolute top-4 left-4 w-10 h-10 rounded-full glass text-xl" aria-label="افزودن به علاقه‌مندی‌ها" aria-pressed="false">♡</button></div>
+            <div class="p-5"><div class="flex justify-between gap-2"><h3 class="font-bold text-lg">پژو ۲۰۷ پانوراما</h3><span class="text-xs muted">۱۴۰۲</span></div><div class="flex flex-wrap gap-2 mt-3"><span class="chip rounded-lg px-2.5 py-1 text-xs">اتوماتیک</span><span class="chip rounded-lg px-2.5 py-1 text-xs">۴۲,۰۰۰ کیلومتر</span><span class="chip rounded-lg px-2.5 py-1 text-xs">کارکرده</span></div><div class="gold-line my-4"></div><div class="flex items-end justify-between"><div><p class="text-xs muted">قیمت نمونه</p><p class="font-black text-xl gold-text">۸۵۰ میلیون تومان</p></div><span class="text-xs text-green-300"><span class="dot ml-1"></span> استعلام شود</span></div><div class="grid grid-cols-2 gap-2 mt-4"><a href="tel:09134476554" class="gold-btn rounded-xl py-3 text-center text-sm font-bold">استعلام خودرو</a><label class="outline-btn rounded-xl py-3 text-center text-sm cursor-pointer"><input class="compare-check ml-1" type="checkbox" value="پژو ۲۰۷ پانوراما"> مقایسه</label></div></div>
+          </article>
+          <article class="vehicle-card rounded-2xl overflow-hidden" data-type="used sedan" data-name="دنا پلاس توربو" data-price="1150000000" data-year="1401" data-mileage="68000">
+            <div class="relative overflow-hidden"><img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=900&q=80" alt="خودروی لوکس با نمای سه‌ربع جلو" class="w-full aspect-[16/10] object-cover" loading="lazy"><span class="absolute top-4 right-4 bg-black/75 border border-gold/50 text-gold text-xs rounded-full px-3 py-1.5">کارکرده</span><button class="favorite absolute top-4 left-4 w-10 h-10 rounded-full glass text-xl" aria-label="افزودن به علاقه‌مندی‌ها" aria-pressed="false">♡</button></div>
+            <div class="p-5"><div class="flex justify-between gap-2"><h3 class="font-bold text-lg">دنا پلاس توربو</h3><span class="text-xs muted">۱۴۰۱</span></div><div class="flex flex-wrap gap-2 mt-3"><span class="chip rounded-lg px-2.5 py-1 text-xs">دنده‌ای</span><span class="chip rounded-lg px-2.5 py-1 text-xs">۶۸,۰۰۰ کیلومتر</span><span class="chip rounded-lg px-2.5 py-1 text-xs">کارکرده</span></div><div class="gold-line my-4"></div><div class="flex items-end justify-between"><div><p class="text-xs muted">قیمت نمونه</p><p class="font-black text-xl gold-text">۱,۱۵۰ میلیون تومان</p></div><span class="text-xs text-green-300"><span class="dot ml-1"></span> استعلام شود</span></div><div class="grid grid-cols-2 gap-2 mt-4"><a href="tel:09134476554" class="gold-btn rounded-xl py-3 text-center text-sm font-bold">استعلام خودرو</a><label class="outline-btn rounded-xl py-3 text-center text-sm cursor-pointer"><input class="compare-check ml-1" type="checkbox" value="دنا پلاس توربو"> مقایسه</label></div></div>
+          </article>
+          <article class="vehicle-card rounded-2xl overflow-hidden" data-type="used suv" data-name="هایما S7" data-price="1750000000" data-year="1400" data-mileage="95000">
+            <div class="relative overflow-hidden"><img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=900&q=80" alt="خودروی شاسی‌بلند با نورپردازی سینمایی" class="w-full aspect-[16/10] object-cover" loading="lazy"><span class="absolute top-4 right-4 bg-black/75 border border-gold/50 text-gold text-xs rounded-full px-3 py-1.5">کارکرده</span><button class="favorite absolute top-4 left-4 w-10 h-10 rounded-full glass text-xl" aria-label="افزودن به علاقه‌مندی‌ها" aria-pressed="false">♡</button></div>
+            <div class="p-5"><div class="flex justify-between gap-2"><h3 class="font-bold text-lg">هایما S7</h3><span class="text-xs muted">۱۴۰۰</span></div><div class="flex flex-wrap gap-2 mt-3"><span class="chip rounded-lg px-2.5 py-1 text-xs">اتوماتیک</span><span class="chip rounded-lg px-2.5 py-1 text-xs">۹۵,۰۰۰ کیلومتر</span><span class="chip rounded-lg px-2.5 py-1 text-xs">شاسی‌بلند</span></div><div class="gold-line my-4"></div><div class="flex items-end justify-between"><div><p class="text-xs muted">قیمت نمونه</p><p class="font-black text-xl gold-text">۱,۷۵۰ میلیون تومان</p></div><span class="text-xs text-green-300"><span class="dot ml-1"></span> استعلام شود</span></div><div class="grid grid-cols-2 gap-2 mt-4"><a href="tel:09134476554" class="gold-btn rounded-xl py-3 text-center text-sm font-bold">استعلام خودرو</a><label class="outline-btn rounded-xl py-3 text-center text-sm cursor-pointer"><input class="compare-check ml-1" type="checkbox" value="هایما S7"> مقایسه</label></div></div>
+          </article>
+        </div>
+        <div id="emptyInventory" class="hidden text-center py-10 muted">در این دسته نمونه‌ای برای نمایش وجود ندارد. برای موجودی واقعی تماس بگیرید.</div>
+        <p class="text-xs muted mt-5 leading-6">توجه: تصاویر و مشخصات/قیمت‌های بالا صرفاً نمونه نمایشی برای پیش‌نمایش طراحی هستند و موجودی واقعی نمایشگاه محسوب نمی‌شوند. پیش از انتشار، با خودروهای واقعی، تصاویر اختصاصی و قیمت روز جایگزین شوند.</p>
+        <div id="compareTray" class="hidden mt-6 glass rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3"><div><b>مقایسه خودروها</b><p id="compareNames" class="text-sm muted mt-1"></p></div><button id="compareBtn" class="gold-btn rounded-xl px-5 py-3 font-bold">مقایسه انتخاب‌ها</button></div>
+      </div>
+    </section>
+
+    <section class="py-20 bg-[#111] border-y border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 items-center">
+        <div class="reveal">
+          <div class="rounded-3xl overflow-hidden relative"><img id="featureImage" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=85" alt="خودروی اسپرت در نمای سه‌ربع" class="w-full aspect-[4/3] object-cover"><div class="absolute bottom-4 right-4 glass rounded-xl px-4 py-3 text-xs">گالری منتخب · تصاویر نمونه</div></div>
+          <div class="flex gap-3 mt-3 overflow-x-auto hide-scroll"><button class="feature-thumb rounded-xl overflow-hidden border-2 border-gold" data-src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=85"><img class="w-24 h-16 object-cover" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=240" alt="نمای جلو خودرو"></button><button class="feature-thumb rounded-xl overflow-hidden border-2 border-transparent" data-src="https://images.unsplash.com/photo-1542362567-b07e54358753?w=1200&q=85"><img class="w-24 h-16 object-cover" src="https://images.unsplash.com/photo-1542362567-b07e54358753?w=240" alt="نمای داخلی خودرو"></button><button class="feature-thumb rounded-xl overflow-hidden border-2 border-transparent" data-src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1200&q=85"><img class="w-24 h-16 object-cover" src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=240" alt="نمای کناری خودرو"></button></div>
+        </div>
+        <div class="reveal"><p class="section-kicker mb-3">THE SOLTANI STANDARD</p><h2 class="section-title">فقط ظاهر خودرو مهم نیست؛<br><span class="gold-text">جزئیات مهم‌اند.</span></h2><p class="muted leading-8 mt-5">یک انتخاب خوب از بررسی دقیق شروع می‌شود. در فرآیند خرید، امکان کارشناسی خودرو و بررسی سوابق تصادف فراهم است تا با اطلاعات روشن‌تری تصمیم بگیرید.</p>
+          <div class="grid grid-cols-2 gap-3 mt-7"><div class="glass rounded-2xl p-4"><div class="text-gold text-2xl mb-2">⌕</div><b>کارشناسی خودرو</b><p class="muted text-xs mt-2 leading-6">بررسی وضعیت فنی و بدنه پیش از خرید</p></div><div class="glass rounded-2xl p-4"><div class="text-gold text-2xl mb-2">✓</div><b>بررسی سوابق</b><p class="muted text-xs mt-2 leading-6">توجه به سابقه تصادف و اطلاعات خودرو</p></div><div class="glass rounded-2xl p-4"><div class="text-gold text-2xl mb-2">↔</div><b>معاوضه خودرو</b><p class="muted text-xs mt-2 leading-6">ارزیابی رایگان برای تعویض خودرو</p></div><div class="glass rounded-2xl p-4"><div class="text-gold text-2xl mb-2">₮</div><b>گزینه‌های مالی</b><p class="muted text-xs mt-2 leading-6">نقدی، اقساطی و معرفی تسهیلات</p></div></div>
+          <a href="#testdrive" class="gold-btn inline-flex rounded-xl px-6 py-4 mt-7 font-bold">برای بازدید هماهنگ کنید ←</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="finance" class="py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal"><p class="section-kicker mb-3">FINANCE YOUR DRIVE</p><h2 class="section-title">برنامه خریدتان را <span class="gold-text">محاسبه کنید.</span></h2><p class="muted mt-3 leading-7">مبلغ خودرو، پیش‌پرداخت، مدت و نرخ سود را تغییر دهید تا برآورد اقساط را ببینید.</p></div>
+        <div class="grid lg:grid-cols-5 gap-6">
+          <div class="lg:col-span-3 glass rounded-3xl p-5 sm:p-8">
+            <div class="grid sm:grid-cols-2 gap-6">
+              <label class="block"><span class="text-sm font-semibold">قیمت خودرو (تومان)</span><input id="carPrice" class="field mt-2 latin" type="number" min="100000000" step="10000000" value="1000000000"></label>
+              <label class="block"><span class="text-sm font-semibold">پیش‌پرداخت (تومان)</span><input id="downPayment" class="field mt-2 latin" type="number" min="0" step="10000000" value="400000000"></label>
+              <label class="block sm:col-span-2"><span class="flex justify-between text-sm font-semibold"><span>درصد پیش‌پرداخت</span><b id="downPercent" class="text-gold latin">40%</b></span><input id="downRange" class="mt-3" type="range" min="10" max="80" value="40"></label>
+              <label class="block"><span class="text-sm font-semibold">مدت بازپرداخت</span><select id="loanTerm" class="field mt-2"><option value="12">۱۲ ماه</option><option value="24">۲۴ ماه</option><option value="36" selected>۳۶ ماه</option><option value="48">۴۸ ماه</option><option value="60">۶۰ ماه</option></select></label>
+              <label class="block"><span class="text-sm font-semibold">نرخ سود سالانه (%)</span><input id="interestRate" class="field mt-2 latin" type="number" min="0" max="60" step="0.5" value="23"></label>
+            </div>
+            <p class="text-xs muted leading-6 mt-5">این محاسبه‌گر صرفاً ابزار برآورد با فرمول اقساط مساوی است؛ نرخ، کارمزد، شرایط تأیید و مبلغ نهایی باید از مجموعه مالی/لیزینگ استعلام شود.</p>
+          </div>
+          <div class="lg:col-span-2 rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#332714] to-[#17130d] border border-gold/30 flex flex-col justify-between">
+            <div><p class="text-sm text-[#e9d8aa]">برآورد قسط ماهانه</p><div id="monthlyPayment" class="latin text-3xl sm:text-4xl font-extrabold gold-text mt-3">—</div><p class="text-xs muted mt-2">تومان در ماه</p></div>
+            <div class="gold-line my-7"></div><div class="space-y-4 text-sm"><div class="flex justify-between"><span class="text-white/65">مبلغ تسهیلات</span><b id="loanAmount" class="latin">—</b></div><div class="flex justify-between"><span class="text-white/65">مجموع سود</span><b id="totalInterest" class="latin">—</b></div><div class="flex justify-between"><span class="text-white/65">مجموع بازپرداخت</span><b id="totalRepayment" class="latin">—</b></div></div>
+            <a href="tel:09134476554" class="gold-btn rounded-xl text-center py-4 font-bold mt-8">دریافت شرایط واقعی اقساط</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tradein" class="py-24 bg-[#111] border-y border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal"><p class="section-kicker mb-3">TRADE IN</p><h2 class="section-title">خودروی فعلی‌تان چقدر <span class="gold-text">می‌ارزد؟</span></h2><p class="muted leading-8 mt-4">مشخصات خودرو را ثبت کنید تا کارشناسان برای ارزیابی و معاوضه با شما تماس بگیرند. ارزیابی نهایی پس از بررسی خودرو انجام می‌شود.</p><div class="flex flex-wrap gap-3 mt-7"><span class="chip rounded-full px-4 py-2 text-sm">✓ ارزیابی رایگان</span><span class="chip rounded-full px-4 py-2 text-sm">✓ امکان ارسال عکس</span><span class="chip rounded-full px-4 py-2 text-sm">✓ معاوضه با خودروی موجود</span></div></div>
+        <form id="tradeForm" class="glass rounded-3xl p-5 sm:p-8 space-y-4 reveal">
+          <div class="flex items-center justify-between"><h3 class="text-xl font-bold">درخواست ارزیابی خودرو</h3><span id="tradeStep" class="text-xs text-gold">مرحله ۱ از ۲</span></div>
+          <div id="tradeStep1" class="space-y-4"><label class="block text-sm">برند و مدل<input class="field mt-2" name="model" placeholder="مثلاً پژو ۲۰۷" required></label><div class="grid grid-cols-2 gap-3"><label class="block text-sm">سال ساخت<input class="field mt-2 latin" name="year" type="number" min="1370" max="1405" placeholder="۱۴۰۱" required></label><label class="block text-sm">کارکرد (کیلومتر)<input class="field mt-2 latin" name="mileage" type="number" min="0" placeholder="۸۰۰۰۰" required></label></div><label class="block text-sm">وضعیت بدنه<select class="field mt-2" name="condition"><option>سالم</option><option>دارای رنگ‌شدگی</option><option>نیازمند بررسی</option></select></label></div>
+          <div id="tradeStep2" class="space-y-4 hidden"><label class="block text-sm">نام و نام خانوادگی<input class="field mt-2" name="customer" required placeholder="نام شما"></label><label class="block text-sm">شماره موبایل<input class="field mt-2 latin" name="phone" type="tel" pattern="09[0-9]{9}" required placeholder="09123456789"></label><label class="block text-sm">توضیحات (اختیاری)<textarea class="field mt-2" name="notes" rows="2" placeholder="سابقه سرویس، تصادف یا توضیحات دیگر"></textarea></label></div>
+          <div class="flex gap-3"><button type="button" id="tradeNext" class="gold-btn rounded-xl min-h-[52px] flex-1 font-bold">مرحله بعد</button><button type="button" id="tradeBack" class="outline-btn rounded-xl min-h-[52px] px-5 hidden">بازگشت</button></div>
+          <p class="text-[11px] muted leading-5">با ثبت درخواست، اطلاعات در همین صفحه ارسال نمی‌شود؛ دکمه نهایی، پیام آماده واتساپ را باز می‌کند تا خودتان ارسال کنید.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="testdrive" class="py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="rounded-[2rem] overflow-hidden relative border border-gold/20">
+          <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1500')"></div><div class="absolute inset-0 bg-gradient-to-l from-[#0b0b0b] via-[#0b0b0b]/90 to-[#0b0b0b]/45"></div>
+          <div class="relative grid lg:grid-cols-2 gap-10 p-5 sm:p-10 lg:p-14 items-center">
+            <div><p class="section-kicker mb-3">BOOK YOUR VISIT</p><h2 class="section-title">پشت فرمان بنشینید؛<br><span class="gold-text">انتخاب را تجربه کنید.</span></h2><p class="muted leading-8 mt-5">برای بازدید یا هماهنگی تست درایو، فرم کوتاه را تکمیل کنید. امکان هماهنگی تست در محل مشتری نیز طبق اعلام نمایندگی وجود دارد.</p><div class="mt-7 flex items-center gap-3"><div class="w-12 h-12 rounded-full bg-gold/15 grid place-items-center text-gold text-xl">☎</div><div><p class="text-xs muted">تماس مستقیم</p><a href="tel:09134476554" class="latin text-xl font-bold">0913 447 6554</a></div></div></div>
+            <form id="testForm" class="glass rounded-2xl p-5 sm:p-7 space-y-4">
+              <h3 class="font-bold text-xl">رزرو بازدید و تست درایو</h3>
+              <label class="block text-sm">نام و نام خانوادگی<input class="field mt-2" name="name" required placeholder="نام شما"></label>
+              <label class="block text-sm">شماره موبایل<input class="field mt-2 latin" name="phone" type="tel" pattern="09[0-9]{9}" required placeholder="09123456789"></label>
+              <label class="block text-sm">خودروی موردنظر<select class="field mt-2" name="vehicle"><option>هنوز انتخاب نکرده‌ام</option><option>پژو ۲۰۷ پانوراما</option><option>دنا پلاس توربو</option><option>هایما S7</option><option>سایر / مشاوره خرید</option></select></label>
+              <div class="grid grid-cols-2 gap-3"><label class="block text-sm">تاریخ پیشنهادی<input class="field mt-2" name="date" type="date" required></label><label class="block text-sm">زمان پیشنهادی<select class="field mt-2" name="time"><option>صبح</option><option>ظهر</option><option>عصر</option></select></label></div>
+              <button class="gold-btn shimmer rounded-xl min-h-[54px] w-full font-bold" type="submit">ثبت درخواست هماهنگی ←</button>
+              <p class="text-[11px] muted text-center">ثبت نهایی پس از تأیید تلفنی نمایندگی انجام می‌شود.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="service" class="py-20 bg-[#111] border-y border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
+          <div class="reveal"><p class="section-kicker mb-3">AFTER-SALES CARE</p><h2 class="section-title">همراه شما، <span class="gold-text">بعد از خرید.</span></h2><p class="muted leading-8 mt-4">طبق اطلاعات ارائه‌شده، خدمات سرویس اختصاصی، قطعات اصلی، سرویس در محل و فعالیت شبانه‌روزی در نظر گرفته شده است. جزئیات دقیق خدمات و ظرفیت مرکز پیش از انتشار نهایی تأیید شود.</p><a href="tel:09134476554" class="outline-btn inline-flex rounded-xl px-6 py-4 mt-6 font-bold">هماهنگی خدمات و سرویس</a></div>
+          <div class="grid grid-cols-2 gap-3 reveal"><div class="rounded-2xl overflow-hidden"><img class="w-full h-48 object-cover" src="https://images.unsplash.com/photo-1486006920555-c77dcf18193c?w=700" alt="تعمیرکار در حال بررسی خودرو" loading="lazy"></div><div class="rounded-2xl overflow-hidden mt-8"><img class="w-full h-48 object-cover" src="https://images.unsplash.com/photo-1632823471565-1ecdf5c6e4b5?w=700" alt="خودرو در مرکز سرویس" loading="lazy"></div><div class="col-span-2 glass rounded-2xl p-5 flex items-center justify-between"><div><b class="text-2xl gold-text">۱۰۰</b><p class="text-xs muted mt-1">تکنسین مجرب (طبق اعلام مجموعه)</p></div><div class="text-left"><b class="text-xl">۲۴ ساعته</b><p class="text-xs muted mt-1">ساعات اعلام‌شده تعمیرگاه</p></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto reveal"><p class="section-kicker mb-3">ABOUT SOLTANI</p><h2 class="section-title">اعتماد، از <span class="gold-text">شفافیت</span> شروع می‌شود.</h2><p class="muted leading-8 mt-4">نمایشگاه خودرو سلطانی با تمرکز بر عرضه خودروهای تمیز و کم‌کار، کارشناسی و همراهی در مسیر انتخاب و خرید خودرو فعالیت می‌کند.</p></div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+          <div class="glass rounded-2xl p-6 reveal"><span class="text-gold text-2xl">01</span><h3 class="font-bold mt-4">انتخاب دقیق</h3><p class="muted text-sm leading-7 mt-2">تمرکز بر خودروهای تمیز و کم‌کار.</p></div>
+          <div class="glass rounded-2xl p-6 reveal"><span class="text-gold text-2xl">02</span><h3 class="font-bold mt-4">بررسی پیش از خرید</h3><p class="muted text-sm leading-7 mt-2">امکان کارشناسی و بررسی سابقه تصادف.</p></div>
+          <div class="glass rounded-2xl p-6 reveal"><span class="text-gold text-2xl">03</span><h3 class="font-bold mt-4">راهکارهای مالی</h3><p class="muted text-sm leading-7 mt-2">امکان خرید نقدی، اقساطی و لیزینگ طبق شرایط روز.</p></div>
+          <div class="glass rounded-2xl p-6 reveal"><span class="text-gold text-2xl">04</span><h3 class="font-bold mt-4">همراهی تا انتخاب</h3><p class="muted text-sm leading-7 mt-2">مشاوره و هماهنگی بازدید متناسب با نیاز شما.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 bg-[#111] border-y border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4"><div><p class="section-kicker mb-3">YOUR QUESTIONS</p><h2 class="section-title">سؤالات <span class="gold-text">پرتکرار</span></h2></div><p class="muted text-sm">پاسخ‌های شفاف برای تصمیمی مطمئن‌تر</p></div>
+        <div class="max-w-3xl mt-8 space-y-3">
+          <div class="faq-item glass rounded-xl p-5"><button class="faq-toggle w-full flex justify-between text-right font-semibold" aria-expanded="false">آیا خودروها کارشناسی می‌شوند؟<span class="text-gold text-xl">+</span></button><div class="faq-answer"><p class="muted text-sm leading-7 pt-4">بله، طبق اعلام نمایندگی امکان کارشناسی خودرو و بررسی سابقه تصادف وجود دارد. جزئیات گزارش را هنگام بازدید استعلام کنید.</p></div></div>
+          <div class="faq-item glass rounded-xl p-5"><button class="faq-toggle w-full flex justify-between text-right font-semibold" aria-expanded="false">آیا خودروی من را معاوضه می‌کنید؟<span class="text-gold text-xl">+</span></button><div class="faq-answer"><p class="muted text-sm leading-7 pt-4">بله، امکان ارزیابی رایگان و ثبت درخواست آنلاین وجود دارد. ارزش نهایی پس از بررسی خودرو مشخص می‌شود.</p></div></div>
+          <div class="faq-item glass rounded-xl p-5"><button class="faq-toggle w-full flex justify-between text-right font-semibold" aria-expanded="false">آیا خرید اقساطی امکان‌پذیر است؟<span class="text-gold text-xl">+</span></button><div class="faq-answer"><p class="muted text-sm leading-7 pt-4">طبق اطلاعات اولیه، گزینه‌های خرید اقساطی، لیزینگ و معرفی تسهیلات قابل پیگیری است. پیش‌پرداخت، نرخ و مدت اقساط بر اساس شرایط روز استعلام می‌شود.</p></div></div>
+          <div class="faq-item glass rounded-xl p-5"><button class="faq-toggle w-full flex justify-between text-right font-semibold" aria-expanded="false">نمایشگاه کجا قرار دارد؟<span class="text-gold text-xl">+</span></button><div class="faq-answer"><p class="muted text-sm leading-7 pt-4">اصفهان، گز، جنب اتو گالری عارف. برای دریافت راهنمای مسیر می‌توانید با شماره نمایشگاه تماس بگیرید.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10">
+        <div><p class="section-kicker mb-3">VISIT OUR SHOWROOM</p><h2 class="section-title">از نزدیک <span class="gold-text">ببینید.</span></h2><p class="muted leading-8 mt-4">برای مشاهده خودروها و دریافت مشاوره، به نمایشگاه سلطانی سر بزنید یا پیش از مراجعه تماس بگیرید.</p>
+          <div class="glass rounded-2xl p-5 mt-7 space-y-5"><div class="flex gap-4"><span class="text-gold text-xl">⌖</span><div><b>نشانی نمایشگاه</b><p class="muted text-sm mt-1">اصفهان، گز، جنب اتو گالری عارف</p></div></div><div class="flex gap-4"><span class="text-gold text-xl">☎</span><div><b>تلفن تماس</b><a href="tel:09134476554" class="latin block text-gold mt-1">0913 447 6554</a></div></div><div class="flex gap-4"><span class="text-gold text-xl">✉</span><div><b>ایمیل</b><a href="mailto:torkanstudio@gmail.com" class="latin block text-gold mt-1 text-sm">torkanstudio@gmail.com</a></div></div><div class="flex gap-4"><span class="text-gold text-xl">◎</span><div><b>شبکه اجتماعی</b><a href="https://instagram.com/mohammad.mrx" target="_blank" rel="noopener" class="latin block text-gold mt-1">@mohammad.mrx</a></div></div></div>
+          <div class="flex flex-wrap gap-3 mt-5"><a href="tel:09134476554" class="gold-btn rounded-xl px-6 py-4 font-bold">تماس با نمایشگاه</a><a href="https://www.google.com/maps/search/?api=1&query=گز+اصفهان+جنب+اتو+گالری+عارف" target="_blank" rel="noopener" class="outline-btn rounded-xl px-6 py-4 font-bold">مسیریابی در نقشه ↗</a></div>
+        </div>
+        <div class="rounded-3xl overflow-hidden min-h-[350px] border border-white/10 relative">
+          <iframe title="نقشه محدوده نمایشگاه سلطانی در گز اصفهان" class="w-full h-full min-h-[350px] grayscale invert opacity-80" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=گز%20اصفهان&output=embed"></iframe>
+          <div class="absolute bottom-4 right-4 glass rounded-xl px-4 py-3 text-sm">گز، اصفهان <span class="text-gold">•</span> موقعیت تقریبی</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-gold/20 bg-[#080808] pt-14 pb-28 md:pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-9">
+        <div><div class="text-2xl font-black">سلطانی <span class="gold-text">.</span></div><p class="latin text-[10px] tracking-[.35em] text-gold mt-1">SOLTANI AUTO GALLERY</p><p class="muted text-sm leading-7 mt-4">خودروهای تمیز و کم‌کار؛ انتخابی آگاهانه‌تر برای مسیر پیش رو.</p></div>
+        <div><h3 class="font-bold mb-4">دسترسی سریع</h3><div class="flex flex-col gap-3 text-sm muted"><a href="#inventory" class="hover:text-gold">موجودی خودرو</a><a href="#finance" class="hover:text-gold">محاسبه اقساط</a><a href="#tradein" class="hover:text-gold">معاوضه خودرو</a><a href="#testdrive" class="hover:text-gold">رزرو تست درایو</a></div></div>
+        <div><h3 class="font-bold mb-4">اطلاعات تماس</h3><div class="flex flex-col gap-3 text-sm muted"><a href="tel:09134476554" class="latin hover:text-gold">0913 447 6554</a><a href="mailto:torkanstudio@gmail.com" class="latin hover:text-gold">torkanstudio@gmail.com</a><span>گز، اصفهان</span></div></div>
+        <div><h3 class="font-bold mb-4">با ما در ارتباط باشید</h3><p class="muted text-sm leading-7">برای اطلاع از خودروهای تازه‌وارد و شرایط فروش با ما تماس بگیرید.</p><a href="https://instagram.com/mohammad.mrx" target="_blank" rel="noopener" class="inline-flex mt-3 text-gold latin">@mohammad.mrx ↗</a></div>
+      </div>
+      <div class="gold-line my-9"></div><div class="flex flex-col sm:flex-row justify-between gap-3 text-xs muted"><span>© ۱۴۰۳–۱۴۰۵ نمایشگاه خودرو سلطانی. تمامی حقوق محفوظ است.</span><span>طراحی تجربه دیجیتال نمایشگاه سلطانی</span></div>
+    </div>
+  </footer>
+
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 mobile-bar bg-[#090909]/95 backdrop-blur-xl border-t border-gold/25 px-3 pt-2">
+    <div class="grid grid-cols-3 gap-2 max-w-lg mx-auto"><a href="tel:09134476554" class="outline-btn rounded-xl min-h-[50px] flex flex-col items-center justify-center text-[11px]"><span class="text-lg">☎</span>تماس</a><a href="#testdrive" class="gold-btn rounded-xl min-h-[50px] flex flex-col items-center justify-center text-[11px] font-bold"><span class="text-lg">▣</span>رزرو بازدید</a><a href="https://wa.me/989134476554" target="_blank" rel="noopener" class="outline-btn rounded-xl min-h-[50px] flex flex-col items-center justify-center text-[11px]"><span class="text-lg">◉</span>واتساپ</a></div>
+  </div>
+
+  <div id="toast" class="fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 z-[80] bg-[#f5f1e8] text-[#111] rounded-xl px-5 py-3 text-sm font-semibold shadow-xl hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    const $ = (s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
+    const toast=(msg)=>{const t=$('#toast');t.textContent=msg;t.classList.remove('hidden');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.add('hidden'),3500)};
+    // Mobile navigation
+    const menu=$('#mobileMenu'), menuBtn=$('#menuBtn');
+    function closeMenu(){menu.classList.add('hidden');menuBtn.setAttribute('aria-expanded','false');document.body.style.overflow=''}
+    menuBtn.addEventListener('click',()=>{menu.classList.remove('hidden');menuBtn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'});
+    $('#closeMenu').addEventListener('click',closeMenu);$$('#mobileMenu a').forEach(a=>a.addEventListener('click',closeMenu));
+    // Category filters
+    $$('.category-btn').forEach(btn=>btn.addEventListener('click',()=>{
+      $$('.category-btn').forEach(b=>{b.classList.remove('gold-btn');b.classList.add('chip');b.setAttribute('aria-pressed','false')});
+      btn.classList.add('gold-btn');btn.classList.remove('chip');btn.setAttribute('aria-pressed','true');
+      let shown=0;$$('.vehicle-card').forEach(card=>{const ok=btn.dataset.category==='all'||card.dataset.type.split(' ').includes(btn.dataset.category);card.classList.toggle('hidden',!ok);if(ok)shown++});
+      $('#emptyInventory').classList.toggle('hidden',shown!==0);
+    }));
+    // Favorites with localStorage
+    let favorites=[];try{favorites=JSON.parse(localStorage.getItem('soltani-favorites')||'[]')}catch(e){}
+    $$('.vehicle-card').forEach(card=>{const name=card.dataset.name,button=$('.favorite',card);if(favorites.includes(name)){button.textContent='♥';button.classList.add('text-gold');button.setAttribute('aria-pressed','true')}
+      button.addEventListener('click',()=>{if(favorites.includes(name)){favorites=favorites.filter(x=>x!==name);button.textContent='♡';button.classList.remove('text-gold');button.setAttribute('aria-pressed','false')}else{favorites.push(name);button.textContent='♥';button.classList.add('text-gold');button.setAttribute('aria-pressed','true')}try{localStorage.setItem('soltani-favorites',JSON.stringify(favorites))}catch(e){}});
+    });
+    // Finance calculator
+    const money=n=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(Math.max(0,Math.round(n)));
+    function calcFinance(){
+      const price=Math.max(0,Number($('#carPrice').value)||0),down=Math.min(price,Math.max(0,Number($('#downPayment').value)||0)),principal=Math.max(0,price-down),months=Number($('#loanTerm').value),rate=Math.max(0,Math.min(60,Number($('#interestRate').value)||0))/1200;
+      const payment=rate===0?principal/months:principal*rate/(1-Math.pow(1+rate,-months)),total=payment*months;
+      $('#downPercent').textContent=price?Math.round(down/price*100)+'%':'۰%';$('#loanAmount').textContent=money(principal)+' تومان';$('#monthlyPayment').textContent=money(payment);$('#totalInterest').textContent=money(total-principal)+' تومان';$('#totalRepayment').textContent=money(total)+' تومان';
+      $('#downRange').value=price?Math.min(80,Math.max(10,Math.round(down/price*100))):10;
+    }
+    ['carPrice','downPayment','loanTerm','interestRate'].forEach(id=>$('#'+id).addEventListener('input',calcFinance));
+    $('#downRange').addEventListener('input',e=>{$('#downPayment').value=Math.round((Number($('#carPrice').value)||0)*Number(e.target.value)/100);calcFinance()});calcFinance();
+    // Trade-in wizard -> user-controlled WhatsApp handoff
+    let tradeStage=1;const tradeForm=$('#tradeForm');
+    function showTradeStage(){tradeStage=tradeStage===1?2:1;$('#tradeStep1').classList.toggle('hidden',tradeStage!==1);$('#tradeStep2').classList.toggle('hidden',tradeStage!==2);$('#tradeBack').classList.toggle('hidden',tradeStage===1);$('#tradeNext').textContent=tradeStage===1?'مرحله بعد':'ارسال درخواست در واتساپ';$('#tradeStep').textContent=`مرحله ${tradeStage} از ۲`;}
+    $('#tradeNext').addEventListener('click',()=>{
+      if(tradeStage===1){const fields=$$('#tradeStep1 [required]');if(!fields.every(f=>f.reportValidity()))return;showTradeStage();return}
+      const fields=$$('#tradeStep2 [required]');if(!fields.every(f=>f.reportValidity()))return;
+      const d=new FormData(tradeForm),msg=`درخواست ارزیابی و معاوضه خودرو\nخودرو: ${d.get('model')}\nسال: ${d.get('year')}\nکارکرد: ${d.get('mileage')}\nوضعیت: ${d.get('condition')}\nنام: ${d.get('customer')}\nتلفن: ${d.get('phone')}\nتوضیحات: ${d.get('notes')||'-'}`;
+      window.open('https://wa.me/989134476554?text='+encodeURIComponent(msg),'_blank','noopener');
+    });
+    $('#tradeBack').addEventListener('click',showTradeStage);
+    // Test drive request via WhatsApp; no server submission
+    $('#testForm').addEventListener('submit',e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;const d=new FormData(e.currentTarget);const msg=`درخواست رزرو بازدید/تست درایو\nنام: ${d.get('name')}\nموبایل: ${d.get('phone')}\nخودرو: ${d.get('vehicle')}\nتاریخ: ${d.get('date')}\nزمان: ${d.get('time')}`;window.open('https://wa.me/989134476554?text='+encodeURIComponent(msg),'_blank','noopener')});
+    // Gallery thumbnails
+    $$('.feature-thumb').forEach(btn=>btn.addEventListener('click',()=>{$('#featureImage').src=btn.dataset.src;$$('.feature-thumb').forEach(b=>b.classList.replace('border-gold','border-transparent'));btn.classList.replace('border-transparent','border-gold')}));
+    // Compare up to 3
+    function updateCompare(){const checked=$$('.compare-check:checked');if(checked.length>3){checked[checked.length-1].checked=false;toast('حداکثر سه خودرو را می‌توانید انتخاب کنید.')}const selected=$$('.compare-check:checked').map(x=>x.value);$('#compareTray').classList.toggle('hidden',!selected.length);$('#compareNames').textContent=selected.join('، ')}
+    $$('.compare-check').forEach(c=>c.addEventListener('change',updateCompare));
+    $('#compareBtn').addEventListener('click',()=>{const selected=$$('.compare-check:checked').map(x=>x.closest('.vehicle-card'));if(!selected.length)return;const rows=selected.map(c=>`${c.dataset.name} | سال ${c.dataset.year} | کارکرد ${Number(c.dataset.mileage).toLocaleString('fa-IR')} کیلومتر | قیمت نمونه ${money(c.dataset.price)} تومان`);toast(rows.join(' — '))});
+    // FAQ
+    $$('.faq-toggle').forEach(btn=>btn.addEventListener('click',()=>{const item=btn.closest('.faq-item');item.classList.toggle('open');btn.setAttribute('aria-expanded',item.classList.contains('open'));$('.text-gold',btn).textContent=item.classList.contains('open')?'−':'+'}));
+    // Reveal on scroll
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+    $$('.reveal').forEach(el=>observer.observe(el));
+    // Date picker: prevent past dates
+    const dateInput=$('#testForm input[type=date]');const today=new Date();dateInput.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  </script>
+</body>
+</html>

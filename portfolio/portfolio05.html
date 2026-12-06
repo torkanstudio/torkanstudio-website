@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#111713">
+<meta name="color-scheme" content="light">
+<meta name="description" content="استودیو ترکان با مدیریت محمد حسین ترکان؛ طراحی و توسعه وب‌سایت‌های اختصاصی، طراحی رابط و تجربه کاربری، سئو و بهینه‌سازی با تمرکز بر خلاقیت، تکنولوژی و تجربه‌های دیجیتال متفاوت.">
+<title>استودیو ترکان | طراحی و توسعه تجربه‌های دیجیتال</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2317211B'/%3E%3Cpath d='M16 19h32v7H35v23h-7V26H16z' fill='%2391B49B'/%3E%3Ccircle cx='48' cy='46' r='5' fill='%23B8D2BE'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<style>
+:root{
+--bg:#F3F0E9;
+--paper:#FAF8F3;
+--dark:#17211B;
+--dark2:#202D25;
+--green:#91B49B;
+--green2:#B8D2BE;
+--muted:#7D867D;
+--line:rgba(35,51,40,.13);
+--serif:Vazirmatn,sans-serif;
+--ease:cubic-bezier(.22,1,.36,1);
+--container:1220px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px;width:100%;max-width:100%;overflow-x:clip}
+body{width:100%;max-width:100%;font-family:var(--serif);background:var(--bg);color:var(--dark);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.menu-open{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{color:inherit}
+::selection{background:#B8D2BE;color:#17211B}
+img,svg,video,canvas{max-width:100%}
+.container{width:min(var(--container),calc(100% - 100px));margin-inline:auto}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.site{position:relative;z-index:1;min-width:0;width:100%;overflow:clip}
+.noise{position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.progress{position:fixed;top:0;right:0;width:100%;height:2px;z-index:500;background:rgba(23,33,27,.08)}
+.progress span{display:block;width:100%;height:100%;background:var(--green);transform:scaleX(0);transform-origin:right}
+.loader{position:fixed;inset:0;background:#111713;color:#F3F0E9;z-index:1000;display:grid;place-items:center}
+.loader-inner{width:min(390px,calc(100% - 50px))}
+.loader-brand{font-size:38px;font-weight:900;letter-spacing:-2px;margin-bottom:50px}
+.loader-brand span{color:var(--green)}
+.loader-line{height:2px;background:#ffffff20;overflow:hidden}
+.loader-line span{display:block;height:100%;width:0;background:var(--green)}
+.loader-meta{display:flex;justify-content:space-between;margin-top:16px;font-size:11px;color:#ffffff80}
+.loader-meta strong{color:white;font-size:13px;font-variant-numeric:tabular-nums}
+header{
+  height:94px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  position:fixed;
+  top:0;
+  right:50%;
+  transform:translateX(50%);
+  z-index:40;
+  width:min(var(--container),calc(100% - 100px));
+  background:rgba(243,240,233,.92);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  transition:background .3s,border-color .3s
+}
+.site>.container:first-child{
+  height:94px
+}
+.logo{font-size:26px;font-weight:950;letter-spacing:-1.5px;display:flex;align-items:center;gap:8px;transition:color .3s}
+.logo-mark{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 18px #91B49B90}
+.logo span{color:#86A98F;transition:color .3s}
+.nav-wrap{display:flex;align-items:center;gap:38px}
+nav{display:flex;align-items:center;gap:32px}
+nav a{font-size:12px;color:#68736B;transition:color .3s;position:relative}
+nav a:after{content:"";position:absolute;right:0;bottom:-9px;width:0;height:1px;background:var(--green);transition:width .35s var(--ease)}
+nav a:hover{color:var(--dark)}
+nav a:hover:after{width:100%}
+.nav-cta,.primary-btn{display:inline-flex;align-items:center;justify-content:center;gap:15px;background:var(--dark);color:white;border-radius:100px;padding:15px 25px;font-size:12px;font-weight:700;transition:background .3s,color .3s;min-height:49px}
+.nav-cta:hover,.primary-btn:hover{background:#435D49}
+.btn-arrow{font-size:17px;transition:transform .35s var(--ease)}
+.nav-cta:hover .btn-arrow,.primary-btn:hover .btn-arrow{transform:translate(-4px,-3px)}
+.menu-toggle{display:none;width:45px;height:45px;border:1px solid var(--line);border-radius:50%;background:transparent;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.menu-toggle span{width:17px;height:1px;background:var(--dark);transition:.3s}
+.mobile-menu{display:none}
+body.menu-open header{background:#17211B;border-color:#ffffff20}
+body.menu-open .logo{color:#F4F1EA}
+body.menu-open .logo span{color:#91B49B}
+.hero{min-height:810px;min-height:100svh;display:flex;align-items:center;position:relative}
+.hero-content{width:58%;position:relative;z-index:3;padding:110px 0 130px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;color:#6D8F77;font-weight:800;margin-bottom:32px;letter-spacing:.1px}
+.eyebrow:before{content:"";width:34px;height:1px;background:#83A68D}
+.hero h1{font-size:clamp(57px,7.3vw,100px);font-weight:950;line-height:1.35;letter-spacing:-4px;max-width:760px}
+.hero h1 .accent{color:#85A990}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:1px #6C8C74}
+.hero-description{font-size:15px;line-height:2.6;color:var(--muted);max-width:470px;margin:26px 0 34px}
+.hero-actions{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.text-link{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;transition:gap .3s}
+.text-link:hover{gap:17px}
+.hero-note{display:flex;align-items:center;gap:13px;margin-top:58px;color:#8B928B;font-size:10px}
+.hero-note:before{content:"";width:35px;height:1px;background:#9CB9A2}
+.hero-visual{position:absolute;width:60%;height:690px;left:-9%;top:50%;transform:translateY(-50%);z-index:1;pointer-events:none}
+.hero-visual:after{content:"";position:absolute;width:65%;height:65%;border-radius:50%;background:radial-gradient(circle,#B6D1BE35,transparent 70%);left:15%;top:17%;filter:blur(40px)}
+.visual-caption{position:absolute;bottom:40px;left:5%;direction:ltr;font-size:10px;letter-spacing:3px;color:#89928A}
+.visual-index{position:absolute;right:7%;top:22%;writing-mode:vertical-rl;font-size:9px;letter-spacing:3px;color:#8A968C;direction:ltr}
+.scroll-cue{position:absolute;bottom:32px;right:0;display:flex;align-items:center;gap:15px;font-size:10px;color:#89928A}
+.scroll-cue span:last-child{width:42px;height:1px;background:#A9B8AB;position:relative;overflow:hidden}
+.scroll-cue span:last-child:after{content:"";position:absolute;inset:0;background:var(--dark);animation:scrollline 2s infinite}
+@keyframes scrollline{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+.section{padding:145px 0;position:relative}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:40px;padding-bottom:35px;border-bottom:1px solid var(--line);margin-bottom:65px;position:relative}
+.section-head:after{content:"";position:absolute;bottom:-1px;right:0;width:75px;height:2px;background:#8FAF96}
+.section-index{font-size:10px;font-weight:800;color:#85A48C;letter-spacing:.4px;margin-bottom:17px;display:flex;align-items:center;gap:12px}
+.section-index:after{content:"";width:29px;height:1px;background:#91B49B}
+h2{font-size:clamp(38px,5vw,65px);font-weight:950;line-height:1.5;letter-spacing:-2.5px}
+.section-subtitle{font-size:13px;line-height:2.5;color:var(--muted);max-width:380px}
+.services{position:relative}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.service-card{min-height:330px;padding:29px 24px;background:rgba(255,255,255,.38);border:1px solid rgba(255,255,255,.8);border-radius:5px;position:relative;overflow:hidden;transition:transform .6s var(--ease),background .4s,border-color .4s;display:flex;flex-direction:column}
+.service-card:nth-child(even){transform:translateY(25px)}
+.service-card:hover{transform:translateY(-8px);background:#FAF8F3;border-color:#A9C6AF}
+.card-top{display:flex;align-items:center;justify-content:space-between}
+.card-number{font-size:10px;direction:ltr;color:#89968B;letter-spacing:1px}
+.card-symbol{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#E5EDE5;color:#587C60;font-size:23px}
+.service-card:nth-child(2) .card-symbol{background:#ECE5F0;color:#8C709E}
+.service-card:nth-child(3) .card-symbol{background:#F1E5DC;color:#B08063}
+.service-card:nth-child(4) .card-symbol{background:#EAE9DF;color:#89865F}
+.service-card h3{font-size:17px;font-weight:850;margin:38px 0 13px}
+.service-card p{font-size:11px;line-height:2.5;color:var(--muted)}
+.card-bottom{margin-top:auto;padding-top:24px;display:flex;justify-content:space-between;align-items:center;color:#8A988D;font-size:10px}
+.card-bottom span:last-child{font-size:17px}
+.manifesto{background:#17211B;color:#F4F1EA;position:relative;overflow:hidden;padding:140px 0}
+.manifesto:before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;border:1px solid #ffffff0c;top:-320px;left:-100px;box-shadow:0 0 0 80px #ffffff04,0 0 0 160px #ffffff03}
+.manifesto-inner{display:grid;grid-template-columns:1fr .8fr;gap:100px;align-items:center;position:relative}
+.manifesto h2{font-size:clamp(40px,5.4vw,73px);line-height:1.6}
+.manifesto h2 span{color:#9BC0A3}
+.manifesto-copy{padding-top:25px}
+.manifesto-copy .section-index{color:#A4C7AA}
+.manifesto-copy p{font-size:13px;line-height:2.8;color:#B6C0B8;margin:27px 0 35px}
+.manifesto-link{color:#C1D7C5;border-bottom:1px solid #91B49B;padding-bottom:10px;font-size:12px;font-weight:700}
+.manifesto-art{position:absolute;left:3%;bottom:-100px;width:300px;height:300px;border:1px solid #ffffff13;border-radius:50%;pointer-events:none}
+.manifesto-art:before,.manifesto-art:after{content:"";position:absolute;inset:35px;border:1px solid #ffffff16;border-radius:50%;transform:rotateX(65deg) rotateZ(25deg)}
+.manifesto-art:after{inset:65px;transform:rotateX(65deg) rotateZ(-35deg)}
+.approach-layout{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
+.approach-visual{height:550px;position:relative;background:linear-gradient(145deg,#E7EDE5,#E6DFE9 55%,#EADFD5);overflow:hidden;display:grid;place-items:center;border-radius:4px}
+.approach-visual:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#ffffffa0,transparent 60%)}
+.approach-orbit{position:absolute;width:320px;height:320px;border:1px solid #ffffffb0;border-radius:50%;transform:rotateX(68deg) rotateZ(-25deg)}
+.approach-orbit.two{width:420px;height:420px;transform:rotateX(68deg) rotateZ(35deg)}
+.approach-orbit.three{width:245px;height:245px;transform:rotateX(68deg) rotateZ(75deg)}
+.approach-core{width:130px;height:130px;background:linear-gradient(145deg,#D9E7D8,#A8C6AE 55%,#E1D2E9);border-radius:36% 64% 57% 43%;box-shadow:inset -18px -18px 35px #718F7840,20px 30px 60px #617A6830;animation:corefloat 6s ease-in-out infinite;position:relative;z-index:2}
+@keyframes corefloat{50%{transform:translateY(-15px) rotate(12deg)}}
+.approach-dot{position:absolute;width:17px;height:17px;border-radius:50%;background:#F4D5C2;box-shadow:0 0 25px #F4D5C280;top:26%;right:25%}
+.approach-dot.two{width:11px;height:11px;background:#B6A2D3;top:auto;right:auto;bottom:23%;left:25%}
+.approach-label{position:absolute;bottom:25px;left:28px;direction:ltr;letter-spacing:2px;font-size:9px;color:#728177}
+.approach-copy h2{margin-bottom:25px}
+.approach-copy>p{font-size:13px;line-height:2.8;color:var(--muted);margin-bottom:35px}
+.steps{display:grid;gap:0}
+.step{display:grid;grid-template-columns:42px 1fr 22px;align-items:center;gap:15px;padding:19px 0;border-bottom:1px solid var(--line)}
+.step-number{width:33px;height:33px;border:1px solid #B8CDBA;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#78947E}
+.step p{font-size:12px;color:#657067}
+.step-arrow{font-size:16px;color:#93AA98}
+.portfolio{background:#EAE8E0;overflow:hidden}
+.portfolio-intro{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:50px}
+.portfolio-intro h2{font-size:clamp(38px,5vw,64px)}
+.portfolio-intro p{max-width:380px;color:var(--muted);font-size:12px;line-height:2.5}
+.portfolio-honest{border:1px solid #CBD2C8;background:#F3F1EA;display:grid;grid-template-columns:1fr 1fr;min-height:350px;overflow:hidden}
+.portfolio-art{background:#18231D;position:relative;display:grid;place-items:center;min-height:350px;overflow:hidden}
+.portfolio-art:before{content:"";position:absolute;width:250px;height:250px;border:1px solid #B9D2BE55;border-radius:50%;box-shadow:0 0 0 40px #B9D2BE0B,0 0 0 80px #B9D2BE08}
+.portfolio-art:after{content:"";position:absolute;width:160px;height:160px;background:radial-gradient(circle at 35% 30%,#E4E9DD,#9AB99F 40%,#4D6B55 80%);border-radius:39% 61% 65% 35%;transform:rotate(-25deg);box-shadow:inset -20px -20px 35px #17251E70,20px 30px 70px #0005}
+.portfolio-art-label{position:absolute;bottom:22px;left:24px;color:#C2D3C5;font-size:9px;letter-spacing:2px;direction:ltr}
+.portfolio-content{padding:50px;display:flex;flex-direction:column;justify-content:center}
+.portfolio-tag{font-size:10px;color:#78967F;font-weight:800;margin-bottom:20px}
+.portfolio-content h3{font-size:30px;font-weight:900;margin-bottom:18px}
+.portfolio-content p{font-size:12px;line-height:2.6;color:var(--muted);max-width:420px}
+.portfolio-note{margin-top:27px;padding-top:20px;border-top:1px solid var(--line);font-size:10px;color:#829086;line-height:2.2}
+.portfolio-footnote{font-size:10px;color:#858E85;margin-top:18px}
+.about-layout{display:grid;grid-template-columns:1fr .8fr;gap:110px;align-items:center}
+.about-copy h2{margin-bottom:28px}
+.about-copy p{font-size:13px;line-height:2.8;color:var(--muted);margin-bottom:18px}
+.about-visual{height:460px;position:relative;background:#E5E6DC;display:grid;place-items:center;overflow:hidden}
+.about-visual:before{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffffb0;border-radius:50%;transform:rotateX(65deg) rotateZ(-35deg);box-shadow:0 0 0 55px #ffffff18,0 0 0 110px #ffffff12}
+.about-visual:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffffbd;border-radius:50%;transform:rotateX(65deg) rotateZ(35deg)}
+.about-shape{width:145px;height:145px;background:linear-gradient(145deg,#F0E5DC,#C6D9C6 50%,#DCC9E5);border-radius:34% 66% 60% 40%;box-shadow:inset -18px -18px 35px #849D8A50,20px 25px 65px #71857740;animation:corefloat 7s ease-in-out infinite;z-index:2}
+.about-caption{position:absolute;bottom:23px;right:24px;font-size:10px;color:#778477}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:60px}
+.value{background:var(--bg);padding:26px 25px}
+.value strong{font-size:14px;display:block;margin-bottom:9px}
+.value p{font-size:11px;line-height:2.4;color:var(--muted)}
+.contact{padding:90px 0 110px}
+.contact-panel{background:#17211B;color:#F5F1E9;padding:95px 40px;text-align:center;position:relative;overflow:hidden}
+.contact-panel:before{content:"";position:absolute;width:400px;height:400px;border:1px solid #ffffff12;border-radius:50%;top:-280px;right:-100px;box-shadow:0 0 0 70px #ffffff05,0 0 0 140px #ffffff03}
+.contact-panel:after{content:"";position:absolute;width:350px;height:350px;border:1px solid #ffffff10;border-radius:50%;bottom:-280px;left:-80px}
+.contact-panel .section-index{justify-content:center;color:#A7C9AD}
+.contact-panel h2{font-size:clamp(43px,6vw,78px);line-height:1.45;margin:22px 0}
+.contact-panel>p{font-size:13px;line-height:2.7;color:#B8C1B8;max-width:460px;margin:0 auto 34px}
+.contact-actions{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.contact-panel .primary-btn{background:#B7D0BC;color:#17211B}
+.contact-panel .primary-btn:hover{background:#D0E2D3}
+.contact-secondary{border:1px solid #ffffff35;border-radius:100px;padding:14px 24px;font-size:12px;transition:background .3s}
+.contact-secondary:hover{background:#ffffff12}
+.phone-link{display:block;direction:ltr;font-size:clamp(21px,4vw,30px);font-weight:800;letter-spacing:1px;margin:30px 0 0;color:#D2E0D3}
+footer{padding:34px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--line)}
+.footer-brand{font-size:20px;font-weight:900}
+.footer-brand span{color:#85A990}
+footer p{font-size:10px;color:var(--muted)}
+.footer-links{display:flex;gap:20px;font-size:11px;color:#69756B}
+.footer-links a:hover{color:#41644A}
+.reveal{opacity:0;transform:translateY(35px)}
+.reveal.visible{opacity:1;transform:none}
+.cursor{position:fixed;top:0;left:0;width:9px;height:9px;border-radius:50%;background:#FFFFFF;z-index:1001;pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:width .3s,height .3s,background .3s,opacity .2s;mix-blend-mode:difference}
+.cursor.active{width:38px;height:38px;background:#FFFFFF;border:1px solid #FFFFFF}
+@media(hover:hover) and (pointer:fine){body,a,button{cursor:none}}
+@media(max-width:1000px){
+.container{width:calc(100% - 64px)}
+header{
+  width:calc(100% - 64px)
+}
+nav{gap:20px}
+.nav-wrap{gap:22px}
+.hero h1{font-size:clamp(55px,8vw,82px)}
+.services-grid{grid-template-columns:repeat(2,1fr)}
+.service-card:nth-child(even){transform:none}
+.manifesto-inner{gap:50px}
+.approach-layout{gap:55px}
+.about-layout{gap:60px}
+}
+@media(max-width:760px){
+html{scroll-padding-top:86px}
+.container{width:calc(100% - 42px);max-width:100%}
+header{
+  height:76px;
+  width:calc(100% - 42px)
+}
+.site>.container:first-child{
+  height:76px
+}
+.logo{font-size:23px}
+.nav-wrap{display:none}
+.menu-toggle{display:flex}
+.mobile-menu{position:fixed;display:flex;inset:0;z-index:25;background:#17211B;color:#F4F1EA;padding:115px 32px 40px;flex-direction:column;justify-content:center;gap:0;visibility:hidden;opacity:0;transform:translateY(-15px);transition:opacity .4s,visibility .4s,transform .4s;overflow-y:auto;overscroll-behavior:contain}
+.mobile-menu.open{visibility:visible;opacity:1;transform:none}
+.mobile-menu a{font-size:27px;font-weight:800;padding:18px 0;border-bottom:1px solid #ffffff19}
+.mobile-menu .mobile-small{font-size:16px;color:#A8C6AD;margin-top:35px;border:0}
+.menu-toggle.open{position:relative;z-index:45;border-color:#ffffff60}
+.menu-toggle.open span{background:white}
+.menu-toggle.open span:first-child{transform:translateY(3px) rotate(45deg)}
+.menu-toggle.open span:last-child{transform:translateY(-3px) rotate(-45deg)}
+.hero{min-height:100svh;align-items:flex-start}
+.hero-content{width:100%;padding-top:95px;padding-bottom:130px}
+.hero h1{font-size:clamp(54px,11vw,82px);letter-spacing:-2.5px;line-height:1.45}
+.hero-description{font-size:16px;max-width:390px;margin:20px 0 27px;line-height:2.2}
+.hero-actions{gap:18px;flex-wrap:wrap}
+.hero-visual{width:100%;height:390px;left:0;top:auto;bottom:0;transform:none;opacity:.85}
+.visual-caption{bottom:15px;left:5%;font-size:9px}
+.visual-index{right:4%;top:20%;font-size:9px}
+.hero-note{margin-top:33px;font-size:16px}
+.scroll-cue{bottom:20px;font-size:16px}
+.section{padding:95px 0}
+.section-head{display:block;margin-bottom:42px}
+.section-subtitle{margin-top:20px;font-size:16px}
+.section-index{font-size:16px}
+.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.service-card:nth-child(even){transform:none}
+.service-card{min-width:0}
+.service-card h3{font-size:17px}
+.service-card p{font-size:16px;line-height:2.2}
+.card-number,.card-bottom,.card-bottom span{font-size:16px}
+.manifesto{padding:100px 0}
+.manifesto-inner{grid-template-columns:1fr;gap:25px}
+.manifesto-copy{padding:0}
+.manifesto-copy p{font-size:16px;line-height:2.4}
+.manifesto-link{font-size:16px}
+.manifesto-art{opacity:.5;width:200px;height:200px;bottom:-70px}
+.approach-layout,.about-layout{grid-template-columns:1fr;gap:40px}
+.approach-visual{height:390px;grid-row:2;max-width:100%}
+.approach-copy{grid-row:1}
+.approach-copy>p,.about-copy p{font-size:16px;line-height:2.4}
+.approach-visual .approach-orbit.two{width:min(330px,90%);height:auto;aspect-ratio:1}
+.approach-visual .approach-orbit{width:min(260px,75%);height:auto;aspect-ratio:1}
+.approach-visual .approach-orbit.three{width:min(205px,60%);height:auto;aspect-ratio:1}
+.approach-label{font-size:12px}
+.step{grid-template-columns:42px minmax(0,1fr) 22px;gap:10px}
+.step p{font-size:16px;line-height:1.8}
+.step-number{font-size:16px}
+.portfolio-intro{display:block}
+.portfolio-intro p{margin-top:15px;font-size:16px;line-height:2.3}
+.portfolio-honest{grid-template-columns:1fr}
+.portfolio-art{min-height:280px}
+.portfolio-content{padding:32px 25px}
+.portfolio-tag{font-size:16px}
+.portfolio-content h3{font-size:27px}
+.portfolio-content p{font-size:16px;line-height:2.3}
+.portfolio-note{font-size:16px;line-height:2.2}
+.portfolio-footnote{font-size:16px;line-height:2}
+.about-visual{height:350px;grid-row:1}
+.about-copy{grid-row:2}
+.about-caption{font-size:12px}
+.values{grid-template-columns:1fr}
+.value{padding:22px}
+.value strong{font-size:17px}
+.value p{font-size:16px;line-height:2.2}
+.contact{padding:65px 0 75px}
+.contact-panel{padding:75px 22px}
+.contact-panel h2{font-size:clamp(36px,8vw,54px)}
+.contact-panel>p{font-size:16px;line-height:2.4}
+.contact-panel .section-index{font-size:16px}
+.contact-secondary{font-size:16px}
+footer{flex-direction:column;text-align:center}
+footer p{font-size:16px;line-height:2}
+.footer-links{flex-wrap:wrap;justify-content:center;font-size:16px}
+.text-link,.manifesto-link{font-size:16px}
+.nav-cta,.primary-btn{font-size:16px}
+.loader-meta{font-size:16px}
+.loader-meta strong{font-size:16px}
+.cursor{display:none!important}
+}
+@media(max-width:480px){
+.container{width:calc(100% - 34px)}
+header{
+  width:calc(100% - 34px)
+}
+.hero{min-height:100svh}
+.hero-content{padding-top:75px}
+.hero h1{font-size:clamp(48px,12vw,65px);letter-spacing:-2px}
+.hero-description{font-size:16px;line-height:2.2}
+.hero-actions{gap:18px}
+.primary-btn{padding:14px 20px;font-size:16px}
+.hero-visual{height:330px}
+.services-grid{grid-template-columns:1fr}
+.service-card{min-height:255px;padding:25px}
+.service-card h3{margin-top:28px}
+.section{padding:75px 0}
+h2{font-size:39px}
+.manifesto h2{font-size:40px}
+.approach-visual{height:310px}
+.portfolio-art{min-height:240px}
+.portfolio-content h3{font-size:25px}
+.about-visual{height:290px}
+.contact-panel{padding:60px 17px}
+.contact-panel h2{font-size:43px}
+.contact-actions{flex-direction:column}
+.contact-actions>*{width:100%}
+.phone-link{font-size:23px}
+.footer-links{flex-wrap:wrap;justify-content:center}
+}
+@media(hover:none),(pointer:coarse){
+.cursor{display:none!important}
+.service-card:hover{transform:none;background:rgba(255,255,255,.38);border-color:rgba(255,255,255,.8)}
+.nav-cta:hover,.primary-btn:hover{background:var(--dark);color:white}
+.nav-cta:hover .btn-arrow,.primary-btn:hover .btn-arrow{transform:none}
+.text-link:hover{gap:10px}
+.manifesto-link:hover{color:#C1D7C5}
+.contact-secondary:hover{background:transparent}
+.footer-links a:hover{color:#69756B}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto!important}
+*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+.reveal{opacity:1;transform:none}
+.cursor{display:none!important}
+}
+</style>
+</head>
+<body>
+<div class="loader" id="loader">
+<div class="loader-inner">
+<div class="loader-brand">ترکان<span>.</span></div>
+<div class="loader-line"><span id="loader-progress"></span></div>
+<div class="loader-meta"><span>در حال خلق یک تجربه متفاوت</span><strong id="loader-number">۰٪</strong></div>
+</div>
+</div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="noise"></div>
+<div class="progress"><span id="progress-fill"></span></div>
+<div class="cursor" id="cursor"></div>
+<div class="site">
+<div class="container">
+<header>
+<a href="#home" class="logo"><span class="logo-mark"></span>ترکان<span>.</span></a>
+<div class="nav-wrap">
+<nav aria-label="منوی اصلی">
+<a href="#services">خدمات</a>
+<a href="#approach">رویکرد</a>
+<a href="#portfolio">پروژه‌ها</a>
+<a href="#about">درباره من</a>
+</nav>
+<a href="#contact" class="nav-cta magnetic">شروع همکاری <span class="btn-arrow">↖</span></a>
+</div>
+<button class="menu-toggle" id="menu-toggle" aria-label="باز کردن منو" aria-expanded="false">
+<span></span><span></span>
+</button>
+</header>
+</div>
+<nav class="mobile-menu" id="mobile-menu" aria-label="منوی موبایل">
+<a href="#home">خانه</a>
+<a href="#services">خدمات</a>
+<a href="#approach">رویکرد ما</a>
+<a href="#portfolio">پروژه‌ها</a>
+<a href="#about">درباره من</a>
+<a href="#contact">شروع همکاری</a>
+<a href="tel:+989134476554" class="mobile-small" dir="ltr">+98 913 447 6554</a>
+</nav>
+<main>
+<section class="hero container" id="home">
+<div class="hero-content">
+<div class="eyebrow reveal">استودیو مستقل طراحی و توسعه دیجیتال</div>
+<h1 class="reveal">ایده‌های شما،<br><span class="accent">دنیای دیجیتال</span><br><span class="outline">ما</span></h1>
+<p class="hero-description reveal">هر ایده شایسته حضوری متفاوت است. ما با ترکیب طراحی خلاقانه، تکنولوژی و توجه به جزئیات، تجربه‌های دیجیتالی خلق می‌کنیم که فراتر از یک وب‌سایت معمولی هستند.</p>
+<div class="hero-actions reveal">
+<a href="#contact" class="primary-btn magnetic">بیایید شروع کنیم <span class="btn-arrow">↖</span></a>
+<a href="#services" class="text-link">کشف توانایی‌ها <span>↓</span></a>
+</div>
+<div class="hero-note reveal">از اولین ایده تا آخرین جزئیات، با تمرکز بر کیفیت</div>
+</div>
+<div class="hero-visual">
+<div class="visual-index">CREATIVE TECHNOLOGY / 2026</div>
+<div class="visual-caption">DESIGN · DEVELOPMENT · EXPERIENCE</div>
+</div>
+<div class="scroll-cue"><span>برای کشف بیشتر اسکرول کنید</span><span></span></div>
+</section>
+<section class="section container services" id="services">
+<div class="section-head reveal">
+<div><div class="section-index">۰۱ / خدمات</div><h2>از ایده تا<br>تجربه دیجیتال</h2></div>
+<p class="section-subtitle">راهکارهای طراحی و توسعه متناسب با نیاز واقعی کسب‌وکار شما؛ با توجه هم‌زمان به زیبایی، عملکرد و تجربه کاربران.</p>
+</div>
+<div class="services-grid">
+<article class="service-card reveal">
+<div class="card-top"><span class="card-number">01 / DESIGN</span><span class="card-symbol">✳</span></div>
+<h3>طراحی و توسعه وب‌سایت</h3>
+<p>طراحی و ساخت وب‌سایت اختصاصی با هویت بصری متمایز، ساختار اصولی و تجربه‌ای روان در تمام اندازه‌های صفحه.</p>
+<div class="card-bottom"><span>طراحی تا اجرا</span><span>↙</span></div>
+</article>
+<article class="service-card reveal">
+<div class="card-top"><span class="card-number">02 / EXPERIENCE</span><span class="card-symbol">◈</span></div>
+<h3>طراحی تجربه کاربری</h3>
+<p>طراحی مسیرهای تعاملی ساده و هدفمند برای اینکه کاربران راحت‌تر به خواسته خود برسند و تجربه بهتری داشته باشند.</p>
+<div class="card-bottom"><span>UX / UI</span><span>↙</span></div>
+</article>
+<article class="service-card reveal">
+<div class="card-top"><span class="card-number">03 / OPTIMIZATION</span><span class="card-symbol">⌕</span></div>
+<h3>سئو و بهینه‌سازی</h3>
+<p>بهبود ساختار فنی، سرعت و اصول سئوی داخلی برای فراهم کردن زیرساخت مناسب جهت دیده‌شدن بهتر در جست‌وجو.</p>
+<div class="card-bottom"><span>Technical SEO</span><span>↙</span></div>
+</article>
+<article class="service-card reveal">
+<div class="card-top"><span class="card-number">04 / DEVELOPMENT</span><span class="card-symbol">◇</span></div>
+<h3>توسعه و امنیت</h3>
+<p>توجه به کیفیت کدنویسی، ساختار فنی، نگهداری و ملاحظات امنیتی برای ساخت تجربه‌ای پایدار و قابل اتکا.</p>
+<div class="card-bottom"><span>Quality & Security</span><span>↙</span></div>
+</article>
+</div>
+</section>
+<section class="manifesto">
+<div class="container manifesto-inner">
+<div class="reveal">
+<div class="section-index">نگاه ما به طراحی</div>
+<h2>زیبایی کافی نیست؛<br><span>هر جزئیات باید</span><br>دلیلی برای بودن داشته باشد.</h2>
+</div>
+<div class="manifesto-copy reveal">
+<p>یک وب‌سایت موفق فقط مجموعه‌ای از رنگ‌ها، تصاویر و انیمیشن‌ها نیست. باید بتواند هویت یک برند را منتقل کند، نیاز کاربر را درک کند و مسیر رسیدن به هدف را ساده‌تر سازد.</p>
+<p>به همین دلیل در هر پروژه، طراحی بصری را در کنار کاربردپذیری، عملکرد و جزئیات فنی قرار می‌دهیم.</p>
+<a href="#approach" class="manifesto-link">با رویکرد ما آشنا شوید ↗</a>
+</div>
+<div class="manifesto-art"></div>
+</div>
+</section>
+<section class="section container" id="approach">
+<div class="approach-layout">
+<div class="approach-visual reveal">
+<div class="approach-orbit"></div>
+<div class="approach-orbit two"></div>
+<div class="approach-orbit three"></div>
+<div class="approach-core"></div>
+<div class="approach-dot"></div>
+<div class="approach-dot two"></div>
+<div class="approach-label">A THOUGHTFUL PROCESS</div>
+</div>
+<div class="approach-copy">
+<div class="section-index reveal">۰۲ / فرایند همکاری</div>
+<h2 class="reveal">یک مسیر روشن،<br>از ایده تا اجرا</h2>
+<p class="reveal">هر پروژه مسیر مخصوص خودش را دارد. فرایند همکاری با شناخت دقیق نیازها آغاز می‌شود و با طراحی، توسعه و بررسی جزئیات ادامه پیدا می‌کند.</p>
+<div class="steps">
+<div class="step reveal"><span class="step-number">۱</span><p>گفت‌وگو و شناخت اهداف پروژه</p><span class="step-arrow">↙</span></div>
+<div class="step reveal"><span class="step-number">۲</span><p>برنامه‌ریزی و طراحی ساختار بصری</p><span class="step-arrow">↙</span></div>
+<div class="step reveal"><span class="step-number">۳</span><p>توسعه و پیاده‌سازی فنی</p><span class="step-arrow">↙</span></div>
+<div class="step reveal"><span class="step-number">۴</span><p>بررسی، اصلاح و آماده‌سازی نهایی</p><span class="step-arrow">↙</span></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section portfolio" id="portfolio">
+<div class="container">
+<div class="portfolio-intro reveal">
+<div><div class="section-index">۰۳ / پروژه‌ها</div><h2>کیفیت در جزئیات<br>خودش را نشان می‌دهد.</h2></div>
+<p>برای انتخاب یک طراح، دیدن نتیجه کار اهمیت زیادی دارد. به همین دلیل نمایش پروژه‌های واقعی و جزئیات فرایند طراحی، بخش مهمی از هویت حرفه‌ای ما خواهد بود.</p>
+</div>
+<div class="portfolio-honest reveal">
+<div class="portfolio-art">
+<div class="portfolio-art-label">TORKAN / CREATIVE DIRECTION</div>
+</div>
+<div class="portfolio-content">
+<div class="portfolio-tag">PROJECT SHOWCASE</div>
+<h3>پروژه‌های منتخب</h3>
+<p>نمونه‌کارها باید نمایانگر تجربه واقعی، کیفیت اجرا و توانایی‌های هر استودیو باشند. این بخش برای نمایش پروژه‌های تأییدشده و واقعی در نظر گرفته شده است.</p>
+<div class="portfolio-note">برای دریافت اطلاعات درباره پروژه‌های قابل ارائه و نمونه‌های مرتبط با نیازتان، مستقیماً با استودیو در ارتباط باشید.</div>
+</div>
+</div>
+<div class="portfolio-footnote">از نمایش پروژه، آمار یا رضایت‌نامه تأییدنشده خودداری می‌کنیم.</div>
+</div>
+</section>
+<section class="section container" id="about">
+<div class="about-layout">
+<div class="about-visual reveal">
+<div class="about-shape"></div>
+<div class="about-caption">THOUGHTFUL DESIGN / PERSONAL APPROACH</div>
+</div>
+<div class="about-copy">
+<div class="section-index reveal">۰۴ / درباره من</div>
+<h2 class="reveal">طراحی با نگاه انسانی،<br>توسعه با دقت فنی</h2>
+<p class="reveal">من محمد حسین ترکان هستم. در استودیو ترکان تلاش می‌کنم میان خلاقیت بصری و منطق فنی تعادل برقرار کنم و برای هر پروژه راهکاری متناسب با هویت و هدف آن ارائه دهم.</p>
+<p class="reveal">نگاه من به طراحی فقط ساخت یک ظاهر زیبا نیست؛ بلکه خلق تجربه‌ای است که در استفاده روزمره نیز ارزش خودش را نشان دهد.</p>
+<a href="#contact" class="text-link reveal">درباره پروژه‌تان صحبت کنیم <span>↖</span></a>
+</div>
+</div>
+<div class="values">
+<div class="value reveal"><strong>طراحی هدفمند</strong><p>هر تصمیم بصری باید در خدمت هویت برند و نیاز کاربران باشد.</p></div>
+<div class="value reveal"><strong>توجه به جزئیات</strong><p>کیفیت نهایی از کنار هم قرار گرفتن جزئیات کوچک شکل می‌گیرد.</p></div>
+<div class="value reveal"><strong>توسعه اصولی</strong><p>زیبایی و عملکرد باید در کنار یکدیگر تجربه‌ای یکپارچه بسازند.</p></div>
+</div>
+</section>
+<section class="contact container" id="contact">
+<div class="contact-panel reveal">
+<div class="section-index">۰۵ / شروع یک همکاری</div>
+<h2>ایده‌ای در ذهن دارید؟<br>بیایید به آن شکل بدهیم.</h2>
+<p>از یک گفت‌وگوی ساده شروع کنیم. درباره نیازها، اهداف و تصویری که برای وب‌سایت خود در ذهن دارید صحبت کنیم.</p>
+<div class="contact-actions">
+<a class="primary-btn magnetic" href="tel:+989134476554">تماس برای شروع پروژه <span class="btn-arrow">↖</span></a>
+<a class="contact-secondary" href="sms:+989134476554">ارسال پیام</a>
+</div>
+<a class="phone-link" href="tel:+989134476554">+98 913 447 6554</a>
+</div>
+</section>
+</main>
+<div class="container">
+<footer>
+<a href="#home" class="footer-brand">استودیو ترکان<span>.</span></a>
+<p>طراحی و توسعه تجربه‌های دیجیتال با محمد حسین ترکان</p>
+<div class="footer-links">
+<a href="#services">خدمات</a>
+<a href="#about">درباره من</a>
+<a href="#contact">تماس</a>
+</div>
+</footer>
+</div>
+</div>
+<script type="module">
+import * as THREE from "three";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mobile=window.matchMedia("(max-width:760px)").matches;
+const finePointer=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+const canvas=document.querySelector("#scene");
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,.1,100);
+camera.position.set(0,0,9);
+const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:!mobile,powerPreference:"high-performance"});
+const initialPixelRatio=Math.min(window.devicePixelRatio||1,mobile?1.5:1.8);
+renderer.setPixelRatio(initialPixelRatio);
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.1;
+
+const pmrem=new THREE.PMREMGenerator(renderer);
+const environment=new RoomEnvironment();
+scene.environment=pmrem.fromScene(environment,.04).texture;
+environment.dispose();
+pmrem.dispose();
+
+scene.add(new THREE.AmbientLight(0xffffff,.8));
+const key=new THREE.DirectionalLight(0xfff3e7,3.2);
+key.position.set(4,5,7);
+scene.add(key);
+const fill=new THREE.PointLight(0x9bc7a5,35,15);
+fill.position.set(-4,2,3);
+scene.add(fill);
+const purple=new THREE.PointLight(0xc9a6e9,32,14);
+purple.position.set(4,-3,2);
+scene.add(purple);
+const rim=new THREE.PointLight(0x9edbc0,65,16);
+rim.position.set(0,2,-4);
+scene.add(rim);
+
+const sculpture=new THREE.Group();
+scene.add(sculpture);
+
+const material=(color,roughness,metalness,transmission=0)=>{
+const m=new THREE.MeshPhysicalMaterial({color,roughness,metalness,transmission,thickness:.8,ior:1.42,clearcoat:1,clearcoatRoughness:.14,iridescence:.25,iridescenceIOR:1.32,envMapIntensity:1.25});
+m.userData.breath={value:0};
+m.onBeforeCompile=shader=>{
+shader.uniforms.uTime=m.userData.breath;
+shader.vertexShader=shader.vertexShader.replace("#include <common>","#include <common>\nuniform float uTime;");
+shader.vertexShader=shader.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nfloat wave=sin(position.x*2.4+uTime*.65)*cos(position.y*2.2-uTime*.4)+sin(position.z*2.1+uTime*.5);\ntransformed+=objectNormal*wave*.025;");
+};
+m.customProgramCacheKey=()=>"torkan-sculpture";
+return m;
+};
+
+const green=material("#A7C8AD",.2,.15);
+const glass=material("#D9C3E8",.12,0,.72);
+const peach=material("#E8C3AC",.28,.08);
+const dark=material("#526D59",.19,.25);
+const pearl=material("#F2EDE3",.16,.12);
+
+const organicGeometry=new THREE.TorusKnotGeometry(1.05,.29,220,36,2,5);
+const organic=new THREE.Mesh(organicGeometry,green);
+organic.rotation.set(.5,.2,.3);
+organic.scale.set(1,1.08,.82);
+sculpture.add(organic);
+
+const glassRing=new THREE.Mesh(new THREE.TorusGeometry(1.45,.055,20,180),glass);
+glassRing.rotation.set(1.05,.35,.2);
+sculpture.add(glassRing);
+
+const core=new THREE.Mesh(new THREE.SphereGeometry(.55,64,64),glass);
+core.position.set(.1,.05,.4);
+sculpture.add(core);
+
+const satellite=new THREE.Group();
+sculpture.add(satellite);
+
+const sphere=new THREE.Mesh(new THREE.SphereGeometry(.3,48,48),peach);
+sphere.position.set(-1.5,-.6,.2);
+satellite.add(sphere);
+
+const crystal=new THREE.Mesh(new THREE.IcosahedronGeometry(.36,2),pearl);
+crystal.position.set(1.4,.85,-.2);
+crystal.rotation.set(.3,.4,.2);
+satellite.add(crystal);
+
+const small=new THREE.Mesh(new THREE.SphereGeometry(.18,32,32),dark);
+small.position.set(-.15,1.5,-.35);
+satellite.add(small);
+
+const particleCount=mobile?750:1500;
+const particlePositions=new Float32Array(particleCount*3);
+const particleColors=new Float32Array(particleCount*3);
+
+for(let i=0;i<particleCount;i++){
+const r=2+Math.random()*2.2;
+const theta=Math.random()*Math.PI*2;
+const y=Math.random()*2-1;
+const planar=Math.sqrt(1-y*y);
+particlePositions[i*3]=Math.cos(theta)*planar*r;
+particlePositions[i*3+1]=y*r*.8;
+particlePositions[i*3+2]=Math.sin(theta)*planar*r;
+particleColors[i*3]=.7+Math.random()*.2;
+particleColors[i*3+1]=.8+Math.random()*.17;
+particleColors[i*3+2]=.75+Math.random()*.2;
+}
+
+const particleGeometry=new THREE.BufferGeometry();
+particleGeometry.setAttribute("position",new THREE.BufferAttribute(particlePositions,3));
+particleGeometry.setAttribute("color",new THREE.BufferAttribute(particleColors,3));
+
+const particleMaterial=new THREE.PointsMaterial({
+size:mobile?.025:.03,
+vertexColors:true,
+transparent:true,
+opacity:mobile?.58:.8,
+depthWrite:false,
+blending:THREE.AdditiveBlending
+});
+
+const particles=new THREE.Points(particleGeometry,particleMaterial);
+const particleGroup=new THREE.Group();
+particleGroup.add(particles);
+scene.add(particleGroup);
+
+const floaters=[];
+for(let i=0;i<(mobile?4:12);i++){
+const geometry=i%2?new THREE.IcosahedronGeometry(.11,1):new THREE.SphereGeometry(.12,24,24);
+const mesh=new THREE.Mesh(geometry,[green,glass,peach][i%3]);
+mesh.position.set((Math.random()-.5)*8,(Math.random()-.5)*6,-1-Math.random()*3);
+mesh.userData={y:mesh.position.y,phase:Math.random()*6.28,speed:.3+Math.random()*.5};
+scene.add(mesh);
+floaters.push(mesh);
+}
+
+const cameraScenes=[
+{p:[0,0,0],r:[.2,.5,.1],z:7.1},
+{p:[-1.6,.1,0],r:[.7,1.9,-.15],z:10},
+{p:[1.5,0,-.2],r:[.2,3.2,.2],z:9.3},
+{p:[-1.1,0,0],r:[1,4.7,-.2],z:9.6},
+{p:[0,0,0],r:[.1,6.1,0],z:8}
+];
+
+let scrollProgress=0;
+
+function updateScene(value){
+scrollProgress=THREE.MathUtils.clamp(value,0,1);
+const scaled=scrollProgress*(cameraScenes.length-1);
+const i=Math.min(Math.floor(scaled),cameraScenes.length-2);
+const t=scaled-i;
+const a=cameraScenes[i],b=cameraScenes[i+1];
+
+sculpture.position.set(
+THREE.MathUtils.lerp(a.p[0],b.p[0],t)*(mobile?.35:1),
+THREE.MathUtils.lerp(a.p[1],b.p[1],t),
+THREE.MathUtils.lerp(a.p[2],b.p[2],t)
+);
+
+sculpture.rotation.set(
+THREE.MathUtils.lerp(a.r[0],b.r[0],t),
+THREE.MathUtils.lerp(a.r[1],b.r[1],t),
+THREE.MathUtils.lerp(a.r[2],b.r[2],t)
+);
+
+camera.position.z=THREE.MathUtils.lerp(a.z,b.z,t)+(mobile?1.4:0);
+fill.intensity=THREE.MathUtils.lerp(35,20,t);
+purple.intensity=THREE.MathUtils.lerp(32,42,t);
+rim.intensity=THREE.MathUtils.lerp(65,48,t);
+particles.scale.setScalar(THREE.MathUtils.lerp(1,1.6,t));
+
+document.querySelector("#progress-fill").style.transform=`scaleX(${scrollProgress})`;
+}
+
+let pointerX=0,pointerY=0,targetX=0,targetY=0;
+
+if(!mobile&&!reduced){
+window.addEventListener("pointermove",e=>{
+targetX=(e.clientX/innerWidth-.5)*2;
+targetY=(e.clientY/innerHeight-.5)*2;
+},{passive:true});
+}
+
+const cursor=document.querySelector("#cursor");
+
+if(!mobile&&!reduced&&finePointer){
+let mx=0,my=0,cx=0,cy=0;
+
+window.addEventListener("pointermove",e=>{
+mx=e.clientX;
+my=e.clientY;
+cursor.style.opacity="1";
+},{passive:true});
+
+window.addEventListener("pointerout",e=>{
+if(!e.relatedTarget)cursor.style.opacity="0";
+});
+
+document.querySelectorAll("a,button,.service-card").forEach(el=>{
+el.addEventListener("pointerenter",()=>cursor.classList.add("active"));
+el.addEventListener("pointerleave",()=>cursor.classList.remove("active"));
+});
+
+const cursorFrame=()=>{
+cx+=(mx-cx)*.2;
+cy+=(my-cy)*.2;
+cursor.style.left=cx+"px";
+cursor.style.top=cy+"px";
+requestAnimationFrame(cursorFrame);
+};
+
+cursorFrame();
+
+document.querySelectorAll(".magnetic").forEach(el=>{
+let frame;
+
+el.addEventListener("pointermove",e=>{
+const rect=el.getBoundingClientRect();
+const x=e.clientX-rect.left-rect.width/2;
+const y=e.clientY-rect.top-rect.height/2;
+cancelAnimationFrame(frame);
+frame=requestAnimationFrame(()=>{
+el.style.transform=`translate3d(${x*.13}px,${y*.17}px,0)`;
+});
+});
+
+el.addEventListener("pointerleave",()=>{
+cancelAnimationFrame(frame);
+el.style.transition="transform .55s cubic-bezier(.2,.8,.2,1)";
+el.style.transform="translate3d(0,0,0)";
+setTimeout(()=>el.style.transition="",560);
+});
+});
+}
+
+let last=0;
+let frameId;
+let frameCounter=0;
+let fpsStart=0;
+let currentQuality=0;
+let fpsSamples=0;
+let fpsTotal=0;
+
+function applyQuality(level){
+if(level===currentQuality)return;
+currentQuality=level;
+
+if(level===0){
+renderer.setPixelRatio(initialPixelRatio);
+particleMaterial.opacity=mobile?.58:.8;
+particleGeometry.setDrawRange(0,particleCount);
+floaters.forEach(mesh=>mesh.visible=true);
+fill.visible=true;
+purple.visible=true;
+rim.visible=true;
+}else if(level===1){
+renderer.setPixelRatio(Math.min(initialPixelRatio,mobile?1.15:1.4));
+particleMaterial.opacity=.35;
+particleGeometry.setDrawRange(0,Math.floor(particleCount*.7));
+floaters.forEach(mesh=>mesh.visible=false);
+fill.visible=true;
+purple.visible=true;
+rim.visible=true;
+}else{
+renderer.setPixelRatio(Math.min(initialPixelRatio,.85));
+particleMaterial.opacity=.16;
+particleGeometry.setDrawRange(0,Math.floor(particleCount*.4));
+floaters.forEach(mesh=>mesh.visible=false);
+fill.visible=false;
+purple.visible=false;
+rim.visible=true;
+}
+renderer.setSize(innerWidth,innerHeight,false);
+}
+
+function monitorPerformance(time){
+if(!fpsStart)fpsStart=time;
+frameCounter++;
+
+const elapsed=time-fpsStart;
+
+if(elapsed>=2500){
+const fps=frameCounter/(elapsed/1000);
+fpsSamples++;
+fpsTotal+=fps;
+const average=fpsTotal/fpsSamples;
+
+if(fps<27){
+applyQuality(2);
+}else if(fps<43){
+applyQuality(1);
+}else if(fps>53){
+applyQuality(0);
+}
+
+frameCounter=0;
+fpsStart=time;
+}
+}
+
+function animate(time){
+frameId=requestAnimationFrame(animate);
+
+const t=time*.001;
+const dt=last?Math.min((time-last)*.001,.05):0;
+last=time;
+
+if(!reduced){
+pointerX=THREE.MathUtils.lerp(pointerX,targetX,.035);
+pointerY=THREE.MathUtils.lerp(pointerY,targetY,.035);
+
+sculpture.rotation.x+=Math.sin(t*.3)*.0004+pointerY*.0003;
+sculpture.rotation.y+=Math.sin(t*.25)*.0007;
+sculpture.rotation.z=pointerX*.018;
+sculpture.position.y+=Math.sin(t*.65)*.0005;
+
+particleGroup.rotation.y+=dt*(mobile?.025:.045);
+particleGroup.rotation.x=Math.sin(t*.12)*.05;
+}else{
+particleGroup.rotation.y=0;
+particleGroup.rotation.x=0;
+}
+
+[green,glass,peach,dark,pearl].forEach(m=>{
+m.userData.breath.value=reduced?0:t;
+});
+
+floaters.forEach(mesh=>{
+if(mesh.visible){
+mesh.position.y=mesh.userData.y+(reduced?0:Math.sin(t*mesh.userData.speed+mesh.userData.phase)*.15);
+mesh.rotation.y+=reduced?0:dt*.12;
+}
+});
+
+renderer.render(scene,camera);
+
+if(!reduced)monitorPerformance(time);
+}
+
+frameId=requestAnimationFrame(animate);
+
+const revealElements=document.querySelectorAll(".reveal");
+
+if(window.gsap&&window.ScrollTrigger&&!reduced){
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.utils.toArray(".reveal").forEach(el=>{
+gsap.fromTo(el,
+{autoAlpha:0,y:35},
+{
+autoAlpha:1,
+y:0,
+duration:1,
+ease:"power3.out",
+scrollTrigger:{
+trigger:el,
+start:"top 88%",
+once:true
+}
+});
+});
+
+const progress={value:0};
+
+gsap.to(progress,{
+value:1,
+ease:"none",
+scrollTrigger:{
+trigger:"main",
+start:"top top",
+end:"bottom bottom",
+scrub:1,
+onUpdate:()=>updateScene(progress.value)
+}
+});
+
+gsap.fromTo(".manifesto-art",
+{rotation:0},
+{
+rotation:360,
+ease:"none",
+scrollTrigger:{
+trigger:".manifesto",
+start:"top bottom",
+end:"bottom top",
+scrub:1
+}
+});
+
+gsap.fromTo(".approach-orbit.two",
+{rotation:0},
+{
+rotation:80,
+ease:"none",
+scrollTrigger:{
+trigger:".approach-visual",
+start:"top bottom",
+end:"bottom top",
+scrub:1
+}
+});
+
+gsap.fromTo(".about-shape",
+{rotation:-15},
+{
+rotation:35,
+ease:"none",
+scrollTrigger:{
+trigger:"#about",
+start:"top bottom",
+end:"bottom top",
+scrub:1
+}
+});
+
+}else{
+revealElements.forEach(el=>{
+el.style.opacity="1";
+el.style.transform="none";
+});
+updateScene(0);
+}
+
+const menuToggle=document.querySelector("#menu-toggle");
+const mobileMenu=document.querySelector("#mobile-menu");
+
+function closeMenu(){
+menuToggle.classList.remove("open");
+mobileMenu.classList.remove("open");
+document.body.classList.remove("menu-open");
+menuToggle.setAttribute("aria-expanded","false");
+menuToggle.setAttribute("aria-label","باز کردن منو");
+}
+
+menuToggle.addEventListener("click",()=>{
+const open=!mobileMenu.classList.contains("open");
+
+menuToggle.classList.toggle("open",open);
+mobileMenu.classList.toggle("open",open);
+document.body.classList.toggle("menu-open",open);
+
+menuToggle.setAttribute("aria-expanded",String(open));
+menuToggle.setAttribute("aria-label",open?"بستن منو":"باز کردن منو");
+});
+
+mobileMenu.querySelectorAll("a").forEach(a=>{
+a.addEventListener("click",closeMenu);
+});
+
+window.addEventListener("keydown",e=>{
+if(e.key==="Escape")closeMenu();
+});
+
+let resizeTimeout;
+
+window.addEventListener("resize",()=>{
+clearTimeout(resizeTimeout);
+
+resizeTimeout=setTimeout(()=>{
+camera.aspect=innerWidth/innerHeight;
+camera.updateProjectionMatrix();
+
+const nextPixelRatio=Math.min(
+window.devicePixelRatio||1,
+mobile?1.5:1.8
+);
+
+if(currentQuality===0){
+renderer.setPixelRatio(nextPixelRatio);
+}else{
+renderer.setPixelRatio(Math.min(nextPixelRatio,currentQuality===1?(mobile?1.15:1.4):.85));
+}
+
+renderer.setSize(innerWidth,innerHeight,false);
+
+if(window.ScrollTrigger)ScrollTrigger.refresh();
+},150);
+},{passive:true});
+
+async function startLoader(){
+const loader=document.querySelector("#loader");
+const number=document.querySelector("#loader-number");
+const bar=document.querySelector("#loader-progress");
+const progress={value:0};
+
+const update=()=>{
+number.textContent=new Intl.NumberFormat("fa-IR").format(Math.round(progress.value))+"٪";
+bar.style.width=progress.value+"%";
+};
+
+try{
+if(renderer.compileAsync)await renderer.compileAsync(scene,camera);
+else renderer.compile(scene,camera);
+}catch(e){}
+
+await new Promise(resolve=>{
+requestAnimationFrame(()=>requestAnimationFrame(resolve));
+});
+
+if(window.gsap&&!reduced){
+await gsap.to(progress,{
+value:100,
+duration:.65,
+ease:"power2.out",
+onUpdate:update
+});
+
+const timeline=gsap.timeline({
+onComplete:()=>{
+loader.style.display="none";
+}
+});
+
+timeline.to(loader,{
+yPercent:-105,
+duration:1.05,
+ease:"power4.inOut"
+});
+
+timeline.fromTo(
+".hero .eyebrow,.hero h1,.hero-description,.hero-actions,.hero-note",
+{autoAlpha:0,y:30},
+{autoAlpha:1,y:0,duration:.75,stagger:.13,ease:"power3.out"},
+"-=.65"
+);
+
+}else{
+number.textContent="۱۰۰٪";
+bar.style.width="100%";
+loader.style.display="none";
+}
+}
+
+startLoader();
+
+document.addEventListener("visibilitychange",()=>{
+if(document.hidden){
+cancelAnimationFrame(frameId);
+}else{
+last=performance.now();
+fpsStart=0;
+frameCounter=0;
+frameId=requestAnimationFrame(animate);
+}
+});
+
+window.addEventListener("beforeunload",()=>{
+cancelAnimationFrame(frameId);
+renderer.dispose();
+
+scene.traverse(object=>{
+if(object.geometry)object.geometry.dispose();
+
+if(object.material){
+const materials=Array.isArray(object.material)?object.material:[object.material];
+materials.forEach(m=>m.dispose());
+}
+});
+});
+</script>
+</body>
+</html>

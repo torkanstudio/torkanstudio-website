@@ -1,0 +1,3957 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OFFER | آفر — فروشگاه آنلاین پوشاک لوکس مردانه، زنانه و بچگانه</title>
+  <meta name="description" content="فروشگاه اینترنتی پوشاک OFFER (آفر) - کلکسیون جدید پوشاک مردانه، زنانه و بچگانه با طراحی مینیمال و لوکس.">
+  
+  <!-- Vazirmatn Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & RESET
+       ========================================================================== */
+    :root {
+      --bg-primary: #FAF8F5;      /* Warm Alabaster White */
+      --bg-secondary: #F2EDE4;    /* Soft Editorial Beige */
+      --bg-card: #FFFFFF;         /* Pure White for Cards */
+      --bg-dark: #161616;         /* Deep Charcoal Black */
+      --bg-dark-elevated: #222222;
+      
+      --text-primary: #1A1A1A;    /* Charcoal Ink */
+      --text-secondary: #5E5A54;  /* Warm Taupe Gray */
+      --text-muted: #8E8980;
+      --text-light: #FAF8F5;
+      
+      --accent-gold: #B89758;     /* Subtle Luxury Gold */
+      --accent-gold-hover: #9E7F43;
+      --accent-gold-light: rgba(184, 151, 88, 0.14);
+      --accent-danger: #A63A3A;   /* Muted Crimson for Discounts */
+      --accent-success: #2E6F40;
+      
+      --border-light: #E5DFD5;
+      --border-dark: #2E2E2E;
+      
+      --shadow-sm: 0 4px 16px rgba(26, 26, 26, 0.04);
+      --shadow-md: 0 12px 32px rgba(26, 26, 26, 0.08);
+      --shadow-lg: 0 24px 56px rgba(26, 26, 26, 0.14);
+      
+      --radius-none: 0px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      
+      --transition-fast: 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --transition-smooth: 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-slow: 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      
+      --container-max: 1380px;
+      --header-height: 82px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    ul, ol {
+      list-style: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    input, select {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-padding {
+      padding: 96px 0;
+    }
+
+    /* Editorial Section Headers */
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .section-subtitle {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-subtitle::before,
+    .section-subtitle::after {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background-color: var(--accent-gold);
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .section-desc {
+      max-width: 580px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-top: 12px;
+      font-weight: 300;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 32px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: all var(--transition-fast);
+      border: 1px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      border-color: var(--bg-dark);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: #FFFFFF;
+    }
+
+    .btn-outline-light {
+      background-color: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-outline-light:hover {
+      background-color: #FFFFFF;
+      color: var(--bg-dark);
+      border-color: #FFFFFF;
+    }
+
+    .btn-light {
+      background-color: #FFFFFF;
+      color: var(--bg-dark);
+      border-color: #FFFFFF;
+    }
+
+    .btn-light:hover {
+      background-color: var(--accent-gold);
+      color: #FFFFFF;
+      border-color: var(--accent-gold);
+    }
+
+    .btn-outline-dark {
+      background-color: transparent;
+      color: var(--bg-dark);
+      border-color: var(--bg-dark);
+    }
+
+    .btn-outline-dark:hover {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       2. PROMOTIONAL ANNOUNCEMENT BAR
+       ========================================================================== */
+    .announcement-bar {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      font-size: 0.82rem;
+      padding: 9px 16px;
+      text-align: center;
+      position: relative;
+      z-index: 1001;
+      border-bottom: 1px solid rgba(184, 151, 88, 0.25);
+    }
+
+    .announcement-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .announcement-badge {
+      background-color: var(--accent-gold);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 2px;
+    }
+
+    .announcement-text {
+      font-weight: 300;
+      letter-spacing: 0.01em;
+    }
+
+    .announcement-text strong {
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       3. HEADER & NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-light);
+      transition: all var(--transition-fast);
+    }
+
+    .site-header.scrolled {
+      box-shadow: var(--shadow-sm);
+      background-color: rgba(250, 248, 245, 0.98);
+    }
+
+    .header-container {
+      height: var(--header-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    /* Official Logo Styling */
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      height: 46px;
+      width: auto;
+      max-width: 170px;
+      object-fit: contain;
+    }
+
+    .brand-logo-fallback {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+    }
+
+    /* Main Desktop Navigation */
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      position: relative;
+      padding: 8px 0;
+      white-space: nowrap;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 0;
+      height: 1.5px;
+      background-color: var(--accent-gold);
+      transition: width var(--transition-fast);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--accent-gold);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-link.nav-discount {
+      color: var(--accent-danger);
+      font-weight: 600;
+    }
+
+    /* Header Actions & Search */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background-color: var(--bg-secondary);
+      border: 1px solid transparent;
+      border-radius: 50px;
+      padding: 6px 14px;
+      width: 220px;
+      transition: all var(--transition-fast);
+    }
+
+    .header-search-box:focus-within {
+      width: 270px;
+      background-color: #FFFFFF;
+      border-color: var(--accent-gold);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-search-box input {
+      border: none;
+      background: transparent;
+      width: 100%;
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      outline: none;
+      padding-left: 8px;
+    }
+
+    .header-search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-results-dropdown {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      width: 340px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-lg);
+      border-radius: var(--radius-sm);
+      z-index: 1100;
+      display: none;
+      max-height: 380px;
+      overflow-y: auto;
+    }
+
+    .search-results-dropdown.active {
+      display: block;
+    }
+
+    .search-result-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-light);
+      transition: background var(--transition-fast);
+      cursor: pointer;
+    }
+
+    .search-result-item:hover {
+      background-color: var(--bg-primary);
+    }
+
+    .search-result-item img {
+      width: 46px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+
+    .search-result-info h5 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .search-result-info span {
+      font-size: 0.8rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      transition: all var(--transition-fast);
+    }
+
+    .icon-btn:hover {
+      background-color: var(--bg-secondary);
+      color: var(--accent-gold);
+    }
+
+    .icon-badge {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 50px;
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition-fast);
+    }
+
+    .icon-badge.gold {
+      background-color: var(--accent-gold);
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+    }
+
+    /* Mobile Drawer Navigation */
+    .mobile-nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 22, 22, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 1200;
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition-fast);
+    }
+
+    .mobile-nav-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-nav-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 310px;
+      max-width: 85vw;
+      height: 100vh;
+      background-color: var(--bg-primary);
+      z-index: 1201;
+      transform: translateX(100%);
+      transition: transform var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .mobile-nav-drawer.active {
+      transform: translateX(0);
+    }
+
+    .mobile-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 24px;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mobile-drawer-links a {
+      font-size: 1.05rem;
+      font-weight: 500;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(229, 223, 213, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      height: calc(100vh - 118px);
+      min-height: 620px;
+      max-height: 880px;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+    }
+
+    .hero-slides {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      transform: scale(1.05);
+      transition: transform 6s ease-out;
+    }
+
+    .hero-slide.active .hero-bg {
+      transform: scale(1);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        270deg,
+        rgba(18, 18, 18, 0.78) 0%,
+        rgba(18, 18, 18, 0.42) 55%,
+        rgba(18, 18, 18, 0.25) 100%
+      );
+    }
+
+    .hero-content-wrap {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 650px;
+      color: #FFFFFF;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--accent-gold);
+      margin-bottom: 18px;
+      background: rgba(22, 22, 22, 0.55);
+      backdrop-filter: blur(6px);
+      padding: 6px 16px;
+      border-right: 3px solid var(--accent-gold);
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.4vw, 1.18rem);
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 36px;
+      line-height: 1.8;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-controls {
+      position: absolute;
+      bottom: 36px;
+      left: 0;
+      right: 0;
+      z-index: 3;
+    }
+
+    .hero-controls-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-dots {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-dot {
+      width: 36px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.35);
+      transition: all var(--transition-fast);
+      cursor: pointer;
+    }
+
+    .hero-dot.active {
+      width: 58px;
+      background: var(--accent-gold);
+    }
+
+    .hero-arrows {
+      display: flex;
+      gap: 10px;
+    }
+
+    .hero-arrow-btn {
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-fast);
+      background: rgba(22, 22, 22, 0.25);
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-arrow-btn:hover {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+    }
+
+    /* ==========================================================================
+       5. THREE VISUAL SHOPPING CATEGORIES
+       ========================================================================== */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .category-card {
+      position: relative;
+      height: 540px;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      cursor: pointer;
+      display: block;
+    }
+
+    .category-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+
+    .category-card:hover img {
+      transform: scale(1.07);
+    }
+
+    .category-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(22, 22, 22, 0.05) 35%,
+        rgba(22, 22, 22, 0.82) 100%
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 36px 32px;
+      color: #FFFFFF;
+      transition: background var(--transition-fast);
+    }
+
+    .category-tag {
+      font-size: 0.78rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .category-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .category-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.85);
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .category-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #FFFFFF;
+      font-weight: 500;
+      transition: transform var(--transition-fast);
+    }
+
+    .category-card:hover .category-arrow {
+      transform: translateX(-6px);
+      color: var(--accent-gold);
+    }
+
+    /* ==========================================================================
+       6. PRODUCT CARDS & CAROUSEL / GRID
+       ========================================================================== */
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .filter-tab {
+      padding: 9px 22px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      border: 1px solid var(--border-light);
+      background-color: #FFFFFF;
+      color: var(--text-secondary);
+      border-radius: 50px;
+      transition: all var(--transition-fast);
+    }
+
+    .filter-tab:hover,
+    .filter-tab.active {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      border-color: var(--bg-dark);
+    }
+
+    .carousel-wrapper {
+      position: relative;
+    }
+
+    .carousel-header-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 36px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .carousel-nav-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    .carousel-btn {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-fast);
+    }
+
+    .carousel-btn:hover {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      border-color: var(--bg-dark);
+    }
+
+    .products-carousel-track {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: calc(25% - 21px);
+      gap: 28px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding-bottom: 8px;
+    }
+
+    .products-carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+
+    /* Editorial Product Card */
+    .product-card {
+      background-color: var(--bg-card);
+      border: 1px solid rgba(229, 223, 213, 0.7);
+      transition: all var(--transition-smooth);
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-gold);
+    }
+
+    .product-media {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background-color: var(--bg-secondary);
+    }
+
+    .product-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.5s ease, transform 0.7s ease;
+    }
+
+    .product-media img.img-hover {
+      opacity: 0;
+    }
+
+    .product-card:hover .product-media img.img-hover {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+
+    .product-card:hover .product-media img.img-main {
+      transform: scale(1.04);
+    }
+
+    .product-badges {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .badge-discount {
+      background-color: var(--accent-danger);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 2px;
+    }
+
+    .badge-new {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 2px;
+    }
+
+    .product-top-actions {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-action-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.92);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-fast);
+    }
+
+    .card-action-btn:hover {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+    }
+
+    .card-action-btn.wishlisted {
+      color: var(--accent-danger);
+    }
+
+    .card-action-btn.wishlisted svg {
+      fill: var(--accent-danger);
+    }
+
+    .product-quick-add {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      background-color: rgba(22, 22, 22, 0.92);
+      backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transform: translateY(100%);
+      transition: transform var(--transition-fast);
+    }
+
+    .product-card:hover .product-quick-add {
+      transform: translateY(0);
+    }
+
+    .product-quick-add:hover {
+      background-color: var(--accent-gold);
+    }
+
+    .product-info {
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .product-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .product-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      line-height: 1.45;
+      transition: color var(--transition-fast);
+      cursor: pointer;
+    }
+
+    .product-title:hover {
+      color: var(--accent-gold);
+    }
+
+    .product-price-row {
+      margin-top: auto;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .price-current {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .price-original {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    /* ==========================================================================
+       7. SPECIAL DISCOUNT & PROMOTIONAL BANNER
+       ========================================================================== */
+    .promo-banner-section {
+      padding: 40px 0;
+    }
+
+    .promo-banner-box {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(184, 151, 88, 0.3);
+    }
+
+    .promo-banner-content {
+      padding: 64px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .promo-label {
+      color: var(--accent-gold);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+
+    .promo-heading {
+      font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .promo-text {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.96rem;
+      font-weight: 300;
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+
+    .countdown-grid {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .countdown-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(184, 151, 88, 0.35);
+      min-width: 72px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .countdown-num {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      line-height: 1.2;
+    }
+
+    .countdown-unit {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .promo-banner-media {
+      position: relative;
+      min-height: 420px;
+    }
+
+    .promo-banner-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .promo-discount-seal {
+      position: absolute;
+      top: 28px;
+      left: 28px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background-color: var(--accent-gold);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 800;
+      box-shadow: var(--shadow-lg);
+      line-height: 1.2;
+    }
+
+    .promo-discount-seal span:first-child {
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+
+    .promo-discount-seal span:last-child {
+      font-size: 1.35rem;
+    }
+
+    /* ==========================================================================
+       8. SEASONAL COLLECTION CAMPAIGN
+       ========================================================================== */
+    .campaign-section {
+      background-color: var(--bg-secondary);
+      padding: 96px 0;
+    }
+
+    .campaign-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .campaign-collage {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      align-items: center;
+      position: relative;
+    }
+
+    .campaign-img-large {
+      grid-column: 1 / 9;
+      grid-row: 1;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .campaign-img-large img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+
+    .campaign-collage:hover .campaign-img-large img {
+      transform: scale(1.04);
+    }
+
+    .campaign-img-small {
+      grid-column: 7 / 13;
+      grid-row: 1;
+      aspect-ratio: 3 / 4;
+      margin-top: 90px;
+      border: 8px solid var(--bg-secondary);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .campaign-img-small img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .campaign-story {
+      padding-right: 12px;
+    }
+
+    .campaign-edition {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .campaign-title {
+      font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+
+    .campaign-desc {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.9;
+      margin-bottom: 28px;
+    }
+
+    .campaign-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .highlight-item h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .highlight-item p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       9. EDITORIAL FASHION & STYLE MAGAZINE SECTION
+       ========================================================================== */
+    .magazine-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .article-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all var(--transition-smooth);
+    }
+
+    .article-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .article-img {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .article-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+
+    .article-card:hover .article-img img {
+      transform: scale(1.06);
+    }
+
+    .article-category {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 12px;
+    }
+
+    .article-body {
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .article-date {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .article-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 12px;
+      transition: color var(--transition-fast);
+    }
+
+    .article-card:hover .article-title {
+      color: var(--accent-gold);
+    }
+
+    .article-excerpt {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      font-weight: 300;
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    .article-read-more {
+      margin-top: auto;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .article-read-more:hover {
+      color: var(--accent-gold);
+    }
+
+    /* ==========================================================================
+       10. CUSTOMER BENEFITS & SERVICES
+       ========================================================================== */
+    .benefits-section {
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      background-color: #FFFFFF;
+      padding: 56px 0;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .benefit-icon {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background-color: var(--accent-gold-light);
+      color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .benefit-text h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .benefit-text p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      font-weight: 300;
+    }
+
+    /* ==========================================================================
+       11. CUSTOMER TESTIMONIALS & REVIEWS
+       ========================================================================== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .testimonial-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      padding: 34px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all var(--transition-fast);
+    }
+
+    .testimonial-card:hover {
+      border-color: var(--accent-gold);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .testimonial-stars {
+      color: var(--accent-gold);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+
+    .testimonial-quote {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      font-weight: 300;
+      line-height: 1.85;
+      margin-bottom: 24px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .author-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .author-product {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .verified-buyer {
+      font-size: 0.74rem;
+      color: var(--accent-success);
+      background: rgba(46, 111, 64, 0.1);
+      padding: 3px 9px;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       12. INSTAGRAM & SOCIAL MEDIA GALLERY
+       ========================================================================== */
+    .social-section {
+      background-color: var(--bg-secondary);
+      padding: 88px 0;
+    }
+
+    .social-handle {
+      display: inline-block;
+      direction: ltr;
+      font-weight: 600;
+      color: var(--accent-gold);
+      margin-top: 6px;
+    }
+
+    .instagram-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .insta-item {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      cursor: pointer;
+    }
+
+    .insta-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+
+    .insta-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(22, 22, 22, 0.55);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+      padding: 16px;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    .insta-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .insta-item:hover .insta-overlay {
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       13. NEWSLETTER SUBSCRIPTION SECTION
+       ========================================================================== */
+    .newsletter-section {
+      background-color: var(--bg-primary);
+      padding: 88px 0;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .newsletter-box {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      padding: 14px 20px;
+      border: 1px solid var(--border-light);
+      background-color: #FFFFFF;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color var(--transition-fast);
+    }
+
+    .newsletter-input:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .newsletter-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    /* ==========================================================================
+       14. COMPREHENSIVE FOOTER & TRUST BADGES
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      padding-top: 80px;
+    }
+
+    .footer-main-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr 1.25fr;
+      gap: 40px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .footer-logo {
+      display: inline-block;
+      margin-bottom: 20px;
+      /*background-color: rgba(255, 255, 255, 0.95);*/
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+    }
+
+    .footer-logo img {
+      height: 42px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .footer-about {
+      font-size: 0.88rem;
+      color: rgba(250, 248, 245, 0.72);
+      font-weight: 300;
+      line-height: 1.85;
+      margin-bottom: 24px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-light);
+      transition: all var(--transition-fast);
+    }
+
+    .social-circle:hover {
+      background-color: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: #FFFFFF;
+    }
+
+    .footer-col-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 20px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .footer-col-title::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 28px;
+      height: 2px;
+      background-color: var(--accent-gold);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .footer-links a {
+      font-size: 0.87rem;
+      color: rgba(250, 248, 245, 0.72);
+      font-weight: 300;
+      transition: all var(--transition-fast);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-gold);
+      padding-right: 5px;
+    }
+
+    .footer-contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 0.87rem;
+      color: rgba(250, 248, 245, 0.78);
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .footer-contact-item svg {
+      color: var(--accent-gold);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* Dedicated Iranian Trust & Verification Badges Section */
+    .footer-trust-section {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .trust-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .trust-info {
+      max-width: 440px;
+    }
+
+    .trust-info h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .trust-info p {
+      font-size: 0.83rem;
+      color: rgba(250, 248, 245, 0.68);
+      font-weight: 300;
+    }
+
+    .trust-badges-grid {
+      display: flex;
+      align-items: stretch;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .trust-badge-placeholder {
+      width: 148px;
+      min-height: 126px;
+      background-color: var(--bg-dark-elevated);
+      border: 1px dashed rgba(184, 151, 88, 0.45);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      transition: all var(--transition-fast);
+    }
+
+    .trust-badge-placeholder:hover {
+      border-color: var(--accent-gold);
+      background-color: rgba(184, 151, 88, 0.08);
+    }
+
+    .trust-badge-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(184, 151, 88, 0.14);
+      color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .trust-badge-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.4;
+    }
+
+    .trust-badge-status {
+      font-size: 0.68rem;
+      color: var(--accent-gold);
+    }
+
+    .footer-bottom {
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: rgba(250, 248, 245, 0.58);
+    }
+
+    /* ==========================================================================
+       15. MODALS, DRAWERS (CART, WISHLIST, QUICK VIEW) & FLOATING WIDGETS
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 18, 18, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1300;
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition-fast);
+    }
+
+    .drawer-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 410px;
+      max-width: 92vw;
+      height: 100vh;
+      background-color: var(--bg-primary);
+      z-index: 1301;
+      transform: translateX(-100%);
+      transition: transform var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .side-drawer.active {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #FFFFFF;
+    }
+
+    .drawer-header h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+    }
+
+    .drawer-item {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .drawer-item img {
+      width: 72px;
+      height: 92px;
+      object-fit: cover;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .drawer-item-details {
+      flex: 1;
+    }
+
+    .drawer-item-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .drawer-item-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .drawer-item-price {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      margin-top: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .qty-val {
+      padding: 0 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .drawer-footer {
+      padding: 20px 24px;
+      background-color: #FFFFFF;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .cart-total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .checkout-notice {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background-color: var(--accent-gold-light);
+      border-right: 3px solid var(--accent-gold);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    .checkout-notice.visible {
+      display: block;
+    }
+
+    /* Quick View Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 18, 18, 0.68);
+      backdrop-filter: blur(5px);
+      z-index: 1400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition-fast);
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .quick-view-modal {
+      background-color: #FFFFFF;
+      max-width: 880px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(20px);
+      transition: transform var(--transition-smooth);
+      max-height: 90vh;
+    }
+
+    .modal-backdrop.active .quick-view-modal {
+      transform: translateY(0);
+    }
+
+    .qv-close {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    .qv-image {
+      background: var(--bg-secondary);
+      height: 100%;
+      min-height: 420px;
+    }
+
+    .qv-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .qv-content {
+      padding: 36px 32px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .size-options {
+      display: flex;
+      gap: 10px;
+      margin: 14px 0 24px;
+    }
+
+    .size-btn {
+      min-width: 42px;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--border-light);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all var(--transition-fast);
+    }
+
+    .size-btn.active,
+    .size-btn:hover {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      border-color: var(--bg-dark);
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 1600;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      padding: 14px 20px;
+      border-right: 4px solid var(--accent-gold);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideInRight 0.35s ease forwards;
+      max-width: 340px;
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Floating Buttons (Back to Top & Support) */
+    .floating-widgets {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      z-index: 1100;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .float-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      transition: all var(--transition-fast);
+    }
+
+    .float-support {
+      background-color: var(--accent-gold);
+      color: #FFFFFF;
+    }
+
+    .float-support:hover {
+      background-color: var(--bg-dark);
+      transform: translateY(-3px);
+    }
+
+    .float-top {
+      background-color: #FFFFFF;
+      color: var(--text-primary);
+      border: 1px solid var(--border-light);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+    }
+
+    .float-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .float-top:hover {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+    }
+
+    /* Support Popover */
+    .support-popover {
+      position: fixed;
+      bottom: 88px;
+      left: 28px;
+      width: 310px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-lg);
+      padding: 22px;
+      z-index: 1150;
+      display: none;
+    }
+
+    .support-popover.active {
+      display: block;
+    }
+
+    /* ==========================================================================
+       16. RESPONSIVE DESIGN
+       ========================================================================== */
+    @media (max-width: 1200px) {
+      .main-nav {
+        gap: 18px;
+      }
+      .header-search-box {
+        width: 180px;
+      }
+      .products-carousel-track {
+        grid-auto-columns: calc(33.333% - 19px);
+      }
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .footer-main-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .main-nav,
+      .header-search-box {
+        display: none;
+      }
+      .mobile-menu-toggle {
+        display: inline-flex;
+      }
+      .categories-grid {
+        grid-template-columns: 1fr;
+      }
+      .category-card {
+        height: 400px;
+      }
+      .promo-banner-box {
+        grid-template-columns: 1fr;
+      }
+      .promo-banner-media {
+        min-height: 300px;
+        order: -1;
+      }
+      .campaign-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .magazine-grid,
+      .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .instagram-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .quick-view-modal {
+        grid-template-columns: 1fr;
+      }
+      .qv-image {
+        min-height: 280px;
+        max-height: 340px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .section-padding {
+        padding: 64px 0;
+      }
+      .hero-section {
+        height: 82vh;
+        min-height: 540px;
+      }
+      .products-carousel-track {
+        grid-auto-columns: calc(78% - 14px);
+        gap: 16px;
+      }
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .product-info {
+        padding: 12px;
+      }
+      .product-title {
+        font-size: 0.86rem;
+      }
+      .promo-banner-content {
+        padding: 36px 24px;
+      }
+      .magazine-grid,
+      .testimonials-grid,
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+      .instagram-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .newsletter-form {
+        flex-direction: column;
+      }
+      .footer-main-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .trust-badges-grid {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. PROMOTIONAL ANNOUNCEMENT BAR
+       ======================================================================== -->
+  <div class="announcement-bar" role="region" aria-label="اطلاعیه ویژه">
+    <div class="container announcement-inner">
+      <span class="announcement-badge">پیشنهاد ویژه</span>
+      <p class="announcement-text">
+        ارسال رایگان برای سفارش‌های بالای <strong>۲,۵۰۰,۰۰۰ تومان</strong> به سراسر ایران | تخفیف ویژه کلکسیون پاییز و زمستان تا <strong>۴۰٪</strong>
+      </p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. PREMIUM HEADER & 3. NAVIGATION MENU & 4. SEARCH BAR
+       ======================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-container">
+      <!-- Mobile Menu Trigger -->
+      <button class="icon-btn mobile-menu-toggle" id="openMobileMenu" aria-label="باز کردن منوی اصلی">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Official OFFER Logo (images/portfolio3logo.webp) -->
+      <a href="#home" class="brand-logo" aria-label="صفحه اصلی فروشگاه آفر">
+        <img src="images/portfolio3logo.webp" alt="OFFER | آفر" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';">
+        <span id="logoFallback" class="brand-logo-fallback">OFFER | آفر</span>
+      </a>
+
+      <!-- Main Navigation Menu -->
+      <nav class="main-nav" aria-label="منوی اصلی">
+        <a href="#home" class="nav-link active">خانه</a>
+        <a href="#bestsellers" class="nav-link" data-nav-filter="men">مردانه</a>
+        <a href="#bestsellers" class="nav-link" data-nav-filter="women">زنانه</a>
+        <a href="#bestsellers" class="nav-link" data-nav-filter="kids">بچگانه</a>
+        <a href="#new-arrivals" class="nav-link">جدیدترین‌ها</a>
+        <a href="#special-offers" class="nav-link nav-discount">تخفیف‌ها</a>
+        <a href="#editorial-magazine" class="nav-link">مجله مد</a>
+      </nav>
+
+      <!-- Header Search & Action Icons -->
+      <div class="header-actions">
+        <div class="header-search-box" role="search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="desktopSearchInput" placeholder="جستجوی محصول، دسته‌بندی..." autocomplete="off" aria-label="جستجوی محصولات">
+          <div class="search-results-dropdown" id="searchDropdown"></div>
+        </div>
+
+        <button class="icon-btn" id="openWishlistBtn" aria-label="لیست علاقه‌مندی‌ها">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="icon-badge gold" id="wishlistCount">۰</span>
+        </button>
+
+        <button class="icon-btn" id="openCartBtn" aria-label="سبد خرید">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="icon-badge" id="cartCount">۰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+  <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="منوی موبایل">
+    <div class="mobile-drawer-header">
+      <img src="images/portfolio3logo.webp" alt="OFFER | آفر" style="height: 38px; width: auto;">
+      <button class="icon-btn" id="closeMobileMenu" aria-label="بستن منو">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <input type="text" id="mobileSearchInput" class="newsletter-input" style="width: 100%; padding: 10px 14px;" placeholder="جستجو در آفر...">
+    </div>
+
+    <nav class="mobile-drawer-links">
+      <a href="#home" class="mobile-nav-item">خانه</a>
+      <a href="#bestsellers" class="mobile-nav-item" data-nav-filter="men">پوشاک مردانه</a>
+      <a href="#bestsellers" class="mobile-nav-item" data-nav-filter="women">پوشاک زنانه</a>
+      <a href="#bestsellers" class="mobile-nav-item" data-nav-filter="kids">پوشاک بچگانه</a>
+      <a href="#new-arrivals" class="mobile-nav-item">جدیدترین‌ها</a>
+      <a href="#special-offers" class="mobile-nav-item" style="color: var(--accent-danger);">تخفیف‌های ویژه</a>
+      <a href="#editorial-magazine" class="mobile-nav-item">مجله مد و استایل</a>
+    </nav>
+  </aside>
+
+  <main id="home">
+    <!-- ======================================================================
+         5. HERO SECTION
+         ====================================================================== -->
+    <section class="hero-section" aria-label="کمپین اصلی">
+      <div class="hero-slides" id="heroSlides">
+        <!-- Slide 1 -->
+        <div class="hero-slide active">
+          <img class="hero-bg" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1920&q=85" alt="کلکسیون لوکس آفر">
+          <div class="hero-overlay"></div>
+          <div class="container hero-content-wrap">
+            <div class="hero-content">
+              <span class="hero-kicker">کلکسیون اختصاصی ۱۴۰۵ | OFFER ATELIER</span>
+              <h1 class="hero-title">استایل تو، امضای توست</h1>
+              <p class="hero-subtitle">
+                تلفیقی از مینیمالیسم مدرن، دوخت بی‌نقص و پارچه‌های دست‌چین برای کسانی که اصالت و ظرافت را در هر جزئیات جستجو می‌کنند.
+              </p>
+              <div class="hero-cta-group">
+                <a href="#bestsellers" class="btn btn-light" data-nav-filter="women">خرید کلکسیون زنانه</a>
+                <a href="#bestsellers" class="btn btn-outline-light" data-nav-filter="men">خرید کلکسیون مردانه</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="hero-slide">
+          <img class="hero-bg" src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1920&q=85" alt="استایل مردانه آفر">
+          <div class="hero-overlay"></div>
+          <div class="container hero-content-wrap">
+            <div class="hero-content">
+              <span class="hero-kicker">خط طراحی کلاسیک و مدرن</span>
+              <h2 class="hero-title">استایل تو، امضای توست</h2>
+              <p class="hero-subtitle">
+                کت‌های ساختارمند، بافت‌های مرینوس و برش‌های مهندسی‌شده برای آقایانی که حضورشان را با وقار تعریف می‌کنند.
+              </p>
+              <div class="hero-cta-group">
+                <a href="#bestsellers" class="btn btn-light" data-nav-filter="men">مشاهده پوشاک مردانه</a>
+                <a href="#new-arrivals" class="btn btn-outline-light">جدیدترین محصولات</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="hero-slide">
+          <img class="hero-bg" src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=1920&q=85" alt="کلکسیون خانواده و کودکان آفر">
+          <div class="hero-overlay"></div>
+          <div class="container hero-content-wrap">
+            <div class="hero-content">
+              <span class="hero-kicker">لطافت، راحتی و زیبایی</span>
+              <h2 class="hero-title">استایل تو، امضای توست</h2>
+              <p class="hero-subtitle">
+                از استایل‌های روزمره زنانه و مردانه تا لطیف‌ترین الیاف ارگانیک برای کودکان؛ همراه همیشگی لحظه‌های ماندگار خانواده.
+              </p>
+              <div class="hero-cta-group">
+                <a href="#bestsellers" class="btn btn-light" data-nav-filter="women">کلکسیون زنانه</a>
+                <a href="#bestsellers" class="btn btn-outline-light" data-nav-filter="kids">کلکسیون بچگانه</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slider Controls -->
+      <div class="hero-controls">
+        <div class="container hero-controls-inner">
+          <div class="hero-dots" id="heroDots">
+            <button class="hero-dot active" data-slide="0" aria-label="اسلاید ۱"></button>
+            <button class="hero-dot" data-slide="1" aria-label="اسلاید ۲"></button>
+            <button class="hero-dot" data-slide="2" aria-label="اسلاید ۳"></button>
+          </div>
+          <div class="hero-arrows">
+            <button class="hero-arrow-btn" id="heroPrev" aria-label="اسلاید قبلی">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+            <button class="hero-arrow-btn" id="heroNext" aria-label="اسلاید بعدی">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. THREE VISUAL SHOPPING CATEGORIES
+         ====================================================================== -->
+    <section class="section-padding" id="categories" aria-label="دسته‌بندی‌های اصلی">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">انتخاب دسته‌بندی</span>
+          <h2 class="section-title">جهان استایل در آفر</h2>
+          <p class="section-desc">کلکسیون‌های منتخب برای تمام اعضای خانواده با طراحی به‌روز و الهام‌گرفته از استانداردهای جهانی مد</p>
+        </div>
+
+        <div class="categories-grid">
+          <!-- Men's Category -->
+          <a href="#bestsellers" class="category-card" data-nav-filter="men">
+            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=85" alt="پوشاک مردانه" loading="lazy">
+            <div class="category-overlay">
+              <span class="category-tag">MEN'S COLLECTION</span>
+              <h3 class="category-title">پوشاک مردانه</h3>
+              <div class="category-meta">
+                <span>کت، پیراهن، شلوار و اکسسوری</span>
+                <span class="category-arrow">
+                  مشاهده
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Women's Category -->
+          <a href="#bestsellers" class="category-card" data-nav-filter="women">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85" alt="پوشاک زنانه" loading="lazy">
+            <div class="category-overlay">
+              <span class="category-tag">WOMEN'S COLLECTION</span>
+              <h3 class="category-title">پوشاک زنانه</h3>
+              <div class="category-meta">
+                <span>مانتو، پالتو، پیراهن و ست‌های مجلسی</span>
+                <span class="category-arrow">
+                  مشاهده
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Children's Category -->
+          <a href="#bestsellers" class="category-card" data-nav-filter="kids">
+            <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?auto=format&fit=crop&w=900&q=85" alt="پوشاک بچگانه" loading="lazy">
+            <div class="category-overlay">
+              <span class="category-tag">KIDS' COLLECTION</span>
+              <h3 class="category-title">پوشاک بچگانه</h3>
+              <div class="category-meta">
+                <span>الیاف ضدحساسیت و طراحی راحت</span>
+                <span class="category-arrow">
+                  مشاهده
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. NEW ARRIVALS PRODUCT CAROUSEL
+         ====================================================================== -->
+    <section class="section-padding" id="new-arrivals" style="padding-top: 20px;" aria-label="جدیدترین محصولات">
+      <div class="container">
+        <div class="carousel-header-bar">
+          <div>
+            <span class="section-subtitle">تازه‌های فصل</span>
+            <h2 class="section-title">جدیدترین‌های آفر</h2>
+          </div>
+          <div class="carousel-nav-btns">
+            <button class="carousel-btn" id="carouselPrev" aria-label="محصولات قبلی">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+            <button class="carousel-btn" id="carouselNext" aria-label="محصولات بعدی">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="carousel-wrapper">
+          <div class="products-carousel-track" id="newArrivalsTrack">
+            <!-- Populated via JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. SPECIAL DISCOUNT & PROMOTIONAL BANNER
+         ====================================================================== -->
+    <section class="promo-banner-section" id="special-offers" aria-label="فروش ویژه">
+      <div class="container">
+        <div class="promo-banner-box">
+          <div class="promo-banner-content">
+            <span class="promo-label">جشنواره فصلی آفر | LIMITED TIME</span>
+            <h2 class="promo-heading">حراج بزرگ پایان فصل با تخفیف استثنایی تا ۴۰٪</h2>
+            <p class="promo-text">
+              فرصتی محدود برای تکمیل کمد لباس شما با قطعات منتخب کلکسیون مردانه، زنانه و بچگانه آفر. موجودی هر مدل محدود است.
+            </p>
+
+            <div class="countdown-grid" id="promoCountdown">
+              <div class="countdown-item">
+                <span class="countdown-num" id="cdDays">۰۳</span>
+                <span class="countdown-unit">روز</span>
+              </div>
+              <div class="countdown-item">
+                <span class="countdown-num" id="cdHours">۱۴</span>
+                <span class="countdown-unit">ساعت</span>
+              </div>
+              <div class="countdown-item">
+                <span class="countdown-num" id="cdMinutes">۴۵</span>
+                <span class="countdown-unit">دقیقه</span>
+              </div>
+              <div class="countdown-item">
+                <span class="countdown-num" id="cdSeconds">۳۰</span>
+                <span class="countdown-unit">ثانیه</span>
+              </div>
+            </div>
+
+            <div>
+              <a href="#bestsellers" class="btn btn-light" data-nav-filter="discounted">مشاهده محصولات تخفیف‌دار</a>
+            </div>
+          </div>
+
+          <div class="promo-banner-media">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85" alt="فروش ویژه آفر" loading="lazy">
+            <div class="promo-discount-seal">
+              <span>تخفیف تا</span>
+              <span>٪۴۰</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         9. BEST-SELLING PRODUCTS SECTION (WITH INTERACTIVE CATEGORY FILTERS)
+         ====================================================================== -->
+    <section class="section-padding" id="bestsellers" aria-label="پرفروش‌ترین محصولات">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">انتخاب مشتریان</span>
+          <h2 class="section-title">پرفروش‌ترین‌های آفر</h2>
+          <p class="section-desc">محبوب‌ترین طراحی‌های فصل از نگاه مشتریان آفر در دسته‌بندی‌های مردانه، زنانه و بچگانه</p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="filter-tabs" role="tablist" aria-label="فیلتر محصولات">
+          <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">همه محصولات</button>
+          <button class="filter-tab" data-filter="women" role="tab" aria-selected="false">پوشاک زنانه</button>
+          <button class="filter-tab" data-filter="men" role="tab" aria-selected="false">پوشاک مردانه</button>
+          <button class="filter-tab" data-filter="kids" role="tab" aria-selected="false">پوشاک بچگانه</button>
+          <button class="filter-tab" data-filter="discounted" role="tab" aria-selected="false">دارای تخفیف</button>
+        </div>
+
+        <div class="products-grid" id="bestSellersGrid">
+          <!-- Populated via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         11. SEASONAL COLLECTION CAMPAIGN
+         ====================================================================== -->
+    <section class="campaign-section" aria-label="کمپین کلکسیون فصلی">
+      <div class="container">
+        <div class="campaign-layout">
+          <div class="campaign-collage">
+            <div class="campaign-img-large">
+              <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85" alt="لوک‌بوک کلکسیون پاییز و زمستان آفر" loading="lazy">
+            </div>
+            <div class="campaign-img-small">
+              <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=85" alt="جزئیات دوخت کلکسیون آفر" loading="lazy">
+            </div>
+          </div>
+
+          <div class="campaign-story">
+            <span class="campaign-edition">LOOKBOOK | کلکسیون پاییز و زمستان</span>
+            <h2 class="campaign-title">ظرافت بی‌زمان در رنگ‌های گرم زمین</h2>
+            <p class="campaign-desc">
+              در کلکسیون جدید آفر، از پالت رنگی الهام‌گرفته از طبیعت—بژ شنی، قهوه‌ای اسپرسو، سفید گرم و ذغالی عمیق—بهره گرفته‌ایم. هر قطعه با دقت بالا در الگوسازی و انتخاب الیاف طبیعی طراحی شده تا سال‌ها در کمد لباس شما بدرخشد.
+            </p>
+
+            <div class="campaign-highlights">
+              <div class="highlight-item">
+                <h4>پارچه‌های طبیعی و تنفس‌پذیر</h4>
+                <p>استفاده از پشم مرینوس، کتان ارگانیک و پنبه سوپیما</p>
+              </div>
+              <div class="highlight-item">
+                <h4>دوخت دقیق و ماندگار</h4>
+                <p>کنترل کیفیت چندمرحله‌ای در تمام خطوط تولید</p>
+              </div>
+            </div>
+
+            <a href="#new-arrivals" class="btn btn-primary">کاوش در کلکسیون فصل</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         10. EDITORIAL FASHION AND STYLE MAGAZINE SECTION
+         ====================================================================== -->
+    <section class="section-padding" id="editorial-magazine" aria-label="مجله مد و استایل آفر">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">OFFER JOURNAL</span>
+          <h2 class="section-title">مجله مد و استایل آفر</h2>
+          <p class="section-desc">راهنمای جامع ست کردن لباس، ترندهای روز دنیای مد و نکات نگهداری از پوشاک لوکس</p>
+        </div>
+
+        <div class="magazine-grid">
+          <!-- Article 1 -->
+          <article class="article-card">
+            <div class="article-img">
+              <img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=800&q=85" alt="اصول کمد لباس کپسولی مینیمال" loading="lazy">
+              <span class="article-category">راهنمای استایل</span>
+            </div>
+            <div class="article-body">
+              <span class="article-date">۱۲ آذر ۱۴۰۵ • زمان مطالعه: ۵ دقیقه</span>
+              <h3 class="article-title">چگونه یک کمد لباس کپسولی و ماندگار بسازیم؟</h3>
+              <p class="article-excerpt">
+                انتخاب قطعات کلیدی با رنگ‌های خنثی به شما امکان می‌دهد با کمترین تعداد لباس، بیشترین ترکیب‌های شیک و حرفه‌ای را برای موقعیت‌های مختلف بسازید.
+              </p>
+              <a href="#editorial-magazine" class="article-read-more" onclick="showToast('مقاله «کمد لباس کپسولی» در نسخه کامل مجله آفر بارگذاری می‌شود.'); return false;">
+                مطالعه مقاله
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Article 2 -->
+          <article class="article-card">
+            <div class="article-img">
+              <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=85" alt="ترندهای پوشاک مردانه" loading="lazy">
+              <span class="article-category">مد مردانه</span>
+            </div>
+            <div class="article-body">
+              <span class="article-date">۰۵ آذر ۱۴۰۵ • زمان مطالعه: ۴ دقیقه</span>
+              <h3 class="article-title">ترندهای برتر استایل مردانه در فصل سرد سال</h3>
+              <p class="article-excerpt">
+                از پالتوهای فوتر بلند و بافت‌های یقه اسکی ظریف تا ترکیب هوشمندانه استایل رسمی و کژوال؛ راهنمای کامل آقایان خوش‌پوش.
+              </p>
+              <a href="#editorial-magazine" class="article-read-more" onclick="showToast('مقاله «ترندهای استایل مردانه» در نسخه کامل مجله آفر بارگذاری می‌شود.'); return false;">
+                مطالعه مقاله
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Article 3 -->
+          <article class="article-card">
+            <div class="article-img">
+              <img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=800&q=85" alt="انتخاب لباس بچگانه" loading="lazy">
+              <span class="article-category">مد بچگانه</span>
+            </div>
+            <div class="article-body">
+              <span class="article-date">۲۸ آبان ۱۴۰۵ • زمان مطالعه: ۴ دقیقه</span>
+              <h3 class="article-title">نکات طلایی در انتخاب پوشاک راحت و ایمن برای کودکان</h3>
+              <p class="article-excerpt">
+                شناخت الیاف طبیعی، انتخاب سایز استاندارد و توجه به آزادی حرکت کودکان هنگام خرید پوشاک روزمره و مجلسی.
+              </p>
+              <a href="#editorial-magazine" class="article-read-more" onclick="showToast('مقاله «پوشاک راحت کودکان» در نسخه کامل مجله آفر بارگذاری می‌شود.'); return false;">
+                مطالعه مقاله
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         12. CUSTOMER BENEFITS AND SERVICES
+         ====================================================================== -->
+    <section class="benefits-section" aria-label="خدمات و مزایای خرید از آفر">
+      <div class="container">
+        <div class="benefits-grid">
+          <div class="benefit-item">
+            <div class="benefit-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="1" y="3" width="15" height="13"></rect>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+              </svg>
+            </div>
+            <div class="benefit-text">
+              <h4>ارسال سریع و رایگان</h4>
+              <p>تحویل اکسپرس در تهران و ارسال رایگان سراسر کشور برای خریدهای بالای ۲,۵۰۰,۰۰۰ تومان</p>
+            </div>
+          </div>
+
+          <div class="benefit-item">
+            <div class="benefit-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+            </div>
+            <div class="benefit-text">
+              <h4>۷ روز ضمانت بازگشت و تعویض</h4>
+              <p>امکان تعویض سایز یا مرجوعی کالا تا ۷ روز پس از تحویل با حفظ شرایط اولیه</p>
+            </div>
+          </div>
+
+          <div class="benefit-item">
+            <div class="benefit-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+            </div>
+            <div class="benefit-text">
+              <h4>تضمین اصالت و کیفیت دوخت</h4>
+              <p>ارائه محصولات اورجینال برند آفر با کنترل کیفیت دقیق پیش از بسته‌بندی</p>
+            </div>
+          </div>
+
+          <div class="benefit-item">
+            <div class="benefit-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <div class="benefit-text">
+              <h4>مشاوره تخصصی استایل و سایز</h4>
+              <p>پاسخگویی همه‌روزه تیم پشتیبانی آفر برای انتخاب دقیق‌ترین سایز و مدل</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         13. CUSTOMER TESTIMONIALS AND REVIEWS
+         ====================================================================== -->
+    <section class="section-padding" aria-label="دیدگاه مشتریان آفر">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">تجربه خریداران</span>
+          <h2 class="section-title">دیدگاه مشتریان آفر</h2>
+          <p class="section-desc">رضایت و اعتماد همراهان همیشگی ما، بزرگ‌ترین سرمایه برند آفر است</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div>
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="testimonial-quote">
+                «کیفیت پارچه و تن‌خور پالتو فوتر زنانه فوق‌العاده بود. دوخت بسیار تمیز و بسته‌بندی لوکس حس خرید از یک برند بین‌المللی را منتقل می‌کند.»
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div>
+                <div class="author-name">سارا محمدی</div>
+                <div class="author-product">خریدار پالتو فوتر کمرگت آفر</div>
+              </div>
+              <span class="verified-buyer">خریدار تاییدشده</span>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div>
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="testimonial-quote">
+                «برای همسرم کت تک پشمی و برای پسرم ست کتان سفارش دادم. راهنمای سایز سایت کاملاً دقیق بود و هر دو لباس بدون نیاز به تغییر اندازه بودند.»
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div>
+                <div class="author-name">امیرحسین رضایی</div>
+                <div class="author-product">خریدار کت تک کلاسیک مردانه</div>
+              </div>
+              <span class="verified-buyer">خریدار تاییدشده</span>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div>
+              <div class="testimonial-stars">★★★★★</div>
+              <p class="testimonial-quote">
+                «لطافت پارچه لباس‌های بچگانه آفر واقعاً قابل تحسین است. بعد از چندین بار شستشو هم رنگ و فرم اولیه خود را کاملاً حفظ کرده است.»
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div>
+                <div class="author-name">نیلوفر کریمی</div>
+                <div class="author-product">خریدار ست هودی و شلوار بچگانه</div>
+              </div>
+              <span class="verified-buyer">خریدار تاییدشده</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         14. INSTAGRAM AND SOCIAL MEDIA GALLERY
+         ====================================================================== -->
+    <section class="social-section" aria-label="گالری اینستاگرام آفر">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">جامعه استایل آفر</span>
+          <h2 class="section-title">استایل خود را با ما به اشتراک بگذارید</h2>
+          <span class="social-handle">@OFFER.FASHION.IR</span>
+        </div>
+
+        <div class="instagram-grid">
+          <div class="insta-item" onclick="showToast('مشاهده پست در صفحه رسمی اینستاگرام آفر')">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80" alt="استایل زنانه آفر" loading="lazy">
+            <div class="insta-overlay">
+              <span>#استایل_آفر</span>
+              <span>مشاهده استایل</span>
+            </div>
+          </div>
+
+          <div class="insta-item" onclick="showToast('مشاهده پست در صفحه رسمی اینستاگرام آفر')">
+            <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=600&q=80" alt="استایل مردانه آفر" loading="lazy">
+            <div class="insta-overlay">
+              <span>#آفر_مردانه</span>
+              <span>مشاهده استایل</span>
+            </div>
+          </div>
+
+          <div class="insta-item" onclick="showToast('مشاهده پست در صفحه رسمی اینستاگرام آفر')">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80" alt="کلکسیون جدید آفر" loading="lazy">
+            <div class="insta-overlay">
+              <span>#کلکسیون_جدید</span>
+              <span>مشاهده استایل</span>
+            </div>
+          </div>
+
+          <div class="insta-item" onclick="showToast('مشاهده پست در صفحه رسمی اینستاگرام آفر')">
+            <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80" alt="استایل بچگانه آفر" loading="lazy">
+            <div class="insta-overlay">
+              <span>#آفر_کودک</span>
+              <span>مشاهده استایل</span>
+            </div>
+          </div>
+
+          <div class="insta-item" onclick="showToast('مشاهده پست در صفحه رسمی اینستاگرام آفر')">
+            <img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=600&q=80" alt="اکسسوری و پالتو آفر" loading="lazy">
+            <div class="insta-overlay">
+              <span>#مينيمال_لوکس</span>
+              <span>مشاهده استایل</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         15. NEWSLETTER SUBSCRIPTION SECTION
+         ====================================================================== -->
+    <section class="newsletter-section" aria-label="عضویت در خبرنامه">
+      <div class="container">
+        <div class="newsletter-box">
+          <span class="section-subtitle">باشگاه مشتریان آفر</span>
+          <h2 class="section-title">اولین نفر از کلکسیون‌های جدید و تخفیف‌ها باخبر شوید</h2>
+          <p class="section-desc" style="margin-left: auto; margin-right: auto;">
+            با عضویت در خبرنامه آفر، کد تخفیف <strong>۱۵٪</strong> برای اولین خرید خود دریافت کنید.
+          </p>
+
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <input type="email" id="newsletterEmail" class="newsletter-input" placeholder="نشانی ایمیل خود را وارد کنید..." required aria-label="نشانی ایمیل">
+            <button type="submit" class="btn btn-primary">عضویت در خبرنامه</button>
+          </form>
+          <p class="newsletter-note">حریم خصوصی شما برای ما ارزشمند است و ایمیل شما هرگز در اختیار اشخاص ثالث قرار نمی‌گیرد.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       16. COMPREHENSIVE FOOTER & IRANIAN TRUST BADGES
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <!-- Main Footer Columns -->
+      <div class="footer-main-grid">
+        <!-- Brand Column -->
+        <div>
+          <a href="#home" class="footer-logo" aria-label="لوگوی رسمی آفر">
+            <img src="images/portfolio3logo.webp" alt="OFFER | آفر">
+          </a>
+          <p class="footer-about">
+            فروشگاه اینترنتی پوشاک <strong>OFFER (آفر)</strong>، مرجع تخصصی مد و استایل مدرن برای آقایان، بانوان و کودکان. ما با تمرکز بر کیفیت پارچه، ظرافت دوخت و طراحی مینیمال، تجربه‌ای متفاوت از خرید آنلاین پوشاک را خلق می‌کنیم.
+          </p>
+          <div class="footer-socials" aria-label="شبکه‌های اجتماعی آفر">
+            <a href="#footer" class="social-circle" aria-label="اینستاگرام" onclick="showToast('صفحه رسمی اینستاگرام OFFER'); return false;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="#footer" class="social-circle" aria-label="تلگرام" onclick="showToast('کانال رسمی تلگرام OFFER'); return false;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </a>
+            <a href="#footer" class="social-circle" aria-label="پینترست" onclick="showToast('صفحه پینترست OFFER'); return false;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M8 20l4-9"></path>
+                <path d="M10.7 14c.437 1.263 1.43 2 2.55 2c2.071 0 3.75-1.554 3.75-4a5 5 0 1 0-9.7 1.7"></path>
+              </svg>
+            </a>
+            <a href="#footer" class="social-circle" aria-label="لینکدین" onclick="showToast('صفحه لینکدین OFFER'); return false;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links & Men's -->
+        <div>
+          <h3 class="footer-col-title">دسترسی سریع و مردانه</h3>
+          <ul class="footer-links">
+            <li><a href="#home">صفحه اصلی</a></li>
+            <li><a href="#new-arrivals">جدیدترین محصولات</a></li>
+            <li><a href="#special-offers">تخفیف‌های شگفت‌انگیز</a></li>
+            <li><a href="#editorial-magazine">مجله مد و استایل</a></li>
+            <li><a href="#bestsellers" data-nav-filter="men">کت و پالتو مردانه</a></li>
+            <li><a href="#bestsellers" data-nav-filter="men">پیراهن و بافت مردانه</a></li>
+            <li><a href="#bestsellers" data-nav-filter="men">شلوار کتان و پارچه‌ای</a></li>
+          </ul>
+        </div>
+
+        <!-- Women's & Children's Links -->
+        <div>
+          <h3 class="footer-col-title">پوشاک زنانه و بچگانه</h3>
+          <ul class="footer-links">
+            <li><a href="#bestsellers" data-nav-filter="women">پالتو، بارانی و مانتو</a></li>
+            <li><a href="#bestsellers" data-nav-filter="women">پیراهن و شومیز زنانه</a></li>
+            <li><a href="#bestsellers" data-nav-filter="women">بافت و پولوشرت زنانه</a></li>
+            <li><a href="#bestsellers" data-nav-filter="women">شلوار و دامن زنانه</a></li>
+            <li><a href="#bestsellers" data-nav-filter="kids">ست‌های راحتی بچگانه</a></li>
+            <li><a href="#bestsellers" data-nav-filter="kids">کاپشن و بافت کودک</a></li>
+            <li><a href="#bestsellers" data-nav-filter="kids">پوشاک نوزاد و نوجوان</a></li>
+          </ul>
+        </div>
+
+        <!-- Customer Support -->
+        <div>
+          <h3 class="footer-col-title">خدمات مشتریان</h3>
+          <ul class="footer-links">
+            <li><a href="#footer" onclick="showToast('راهنمای جامع انتخاب سایز به زودی در دسترس خواهد بود.'); return false;">راهنمای انتخاب سایز</a></li>
+            <li><a href="#footer" onclick="showToast('شرایط ۷ روز ضمانت بازگشت و تعویض کالا'); return false;">رویه‌های بازگرداندن کالا</a></li>
+            <li><a href="#footer" onclick="showToast('پاسخ به پرسش‌های متداول مشتریان'); return false;">پرسش‌های متداول</a></li>
+            <li><a href="#footer" onclick="showToast('شرایط و قوانین استفاده از خدمات آفر'); return false;">قوانین و مقررات فروشگاه</a></li>
+            <li><a href="#footer" onclick="showToast('سیاست حفظ حریم خصوصی کاربران آفر'); return false;">حریم خصوصی کاربران</a></li>
+            <li><a href="#footer" onclick="showToast('سیستم پیگیری سفارش پس از فعال‌سازی پنل کاربری فعال می‌شود.'); return false;">پیگیری سفارش‌ها</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Information -->
+        <div>
+          <h3 class="footer-col-title">تماس با آفر</h3>
+          <ul class="footer-contact-list">
+            <li class="footer-contact-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <div>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">تلفن پشتیبانی (جایگاه شماره تماس):</div>
+                <span dir="ltr" style="font-weight: 600;">۰۲۱ - ۰۰۰۰۰۰۰۰</span>
+              </div>
+            </li>
+
+            <li class="footer-contact-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <div>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">پست الکترونیک (جایگاه ایمیل):</div>
+                <span dir="ltr" style="font-weight: 500;">info@offer-store.ir</span>
+              </div>
+            </li>
+
+            <li class="footer-contact-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <div>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">ساعات پاسخگویی:</div>
+                <span>شنبه تا پنج‌شنبه، ۹:۰۰ الی ۲۱:۰۰</span>
+              </div>
+            </li>
+
+            <li class="footer-contact-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <div>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">دفتر مرکزی:</div>
+                <span>تهران، خیابان فرشته، پلاک آفر</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Dedicated Iranian Trust & Verification Badges Section (Placeholders) -->
+      <div class="footer-trust-section" aria-label="نمادهای اعتماد و مجوزهای فروشگاه">
+        <div class="trust-wrapper">
+          <div class="trust-info">
+            <h4>مجوزها و نمادهای اعتماد فروشگاه آفر</h4>
+            <p>
+              این بخش به عنوان جایگاه استاندارد برای درج کدها و تصاویر رسمی مجوزهای تجارت الکترونیک طراحی شده است و پس از دریافت تاییدیه‌های نهایی فعال خواهد شد.
+            </p>
+          </div>
+
+          <div class="trust-badges-grid">
+            <!-- E-Namad Placeholder -->
+            <div class="trust-badge-placeholder" title="جایگاه رسمی نماد اعتماد الکترونیکی (اینماد)">
+              <div class="trust-badge-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+              </div>
+              <span class="trust-badge-label">نماد اعتماد الکترونیکی (اینماد)</span>
+              <span class="trust-badge-status">جایگاه درج نماد رسمی</span>
+            </div>
+
+            <!-- Samandehi / National Registration Placeholder -->
+            <div class="trust-badge-placeholder" title="جایگاه رسمی نشان ملی ثبت (ساماندهی)">
+              <div class="trust-badge-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="8" r="7"></circle>
+                  <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                </svg>
+              </div>
+              <span class="trust-badge-label">نشان ملی ثبت رسانه‌های دیجیتال</span>
+              <span class="trust-badge-status">جایگاه درج نشان ثبت</span>
+            </div>
+
+            <!-- Store Credibility & Union Badge Placeholder -->
+            <div class="trust-badge-placeholder" title="جایگاه نشان‌های اعتبار و اتحادیه کسب‌وکارهای مجازی">
+              <div class="trust-badge-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <line x1="7" y1="9" x2="17" y2="9"></line>
+                  <line x1="7" y1="13" x2="13" y2="13"></line>
+                </svg>
+              </div>
+              <span class="trust-badge-label">نشان‌های اعتبار و اعتماد فروشگاه</span>
+              <span class="trust-badge-status">جایگاه گواهی‌های اصالت</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Copyright -->
+      <div class="footer-bottom">
+        <p>© ۱۴۰۵ تمامی حقوق مادی و معنوی این وب‌سایت متعلق به فروشگاه پوشاک <strong>OFFER | آفر</strong> است.</p>
+        <p>طراحی و توسعه اختصاصی با استانداردهای روز تجارت الکترونیک</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       SHOPPING CART DRAWER (FRONTEND-ONLY DEMONSTRATION)
+       ======================================================================== -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="side-drawer" id="cartDrawer" aria-label="سبد خرید">
+    <div class="drawer-header">
+      <h3>سبد خرید شما (<span id="cartDrawerCount">۰</span>)</h3>
+      <button class="icon-btn" id="closeCartBtn" aria-label="بستن سبد خرید">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer">
+      <!-- Cart items rendered dynamically -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="cart-total-row">
+        <span>مبلغ قابل پرداخت:</span>
+        <span id="cartTotalPrice">۰ تومان</span>
+      </div>
+      <button class="btn btn-primary" style="width: 100%;" id="proceedCheckoutBtn">
+        ادامه فرآیند خرید
+      </button>
+      <div class="checkout-notice" id="checkoutNotice" role="alert">
+        <strong>اطلاعیه سیستم:</strong> درگاه پرداخت به‌زودی فعال خواهد شد. این بخش در حال حاضر صرفاً جهت نمایش عملکرد سبد خرید فروشگاه آفر پیاده‌سازی شده است.
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       WISHLIST DRAWER
+       ======================================================================== -->
+  <div class="drawer-backdrop" id="wishlistBackdrop"></div>
+  <aside class="side-drawer" id="wishlistDrawer" aria-label="لیست علاقه‌مندی‌ها">
+    <div class="drawer-header">
+      <h3>علاقه‌مندی‌های شما (<span id="wishlistDrawerCount">۰</span>)</h3>
+      <button class="icon-btn" id="closeWishlistBtn" aria-label="بستن علاقه‌مندی‌ها">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="wishlistItemsContainer">
+      <!-- Wishlist items rendered dynamically -->
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       PRODUCT QUICK VIEW MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <div class="quick-view-modal">
+      <button class="qv-close" id="closeQuickView" aria-label="بستن پنجره">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="qv-image">
+        <img id="qvImg" src="" alt="">
+      </div>
+      <div class="qv-content">
+        <span class="section-subtitle" id="qvCategory" style="justify-content: flex-start; margin-bottom: 6px;"></span>
+        <h3 id="qvTitle" style="font-size: 1.4rem; font-weight: 700; margin-bottom: 10px;"></h3>
+        <div class="product-rating" id="qvRating" style="margin-bottom: 14px;"></div>
+        <div class="product-price-row" style="margin-bottom: 18px;">
+          <span class="price-current" id="qvPrice" style="font-size: 1.25rem;"></span>
+          <span class="price-original" id="qvOriginalPrice"></span>
+        </div>
+        <p id="qvDesc" style="font-size: 0.9rem; color: var(--text-secondary); font-weight: 300; line-height: 1.8; margin-bottom: 18px;"></p>
+
+        <div>
+          <span style="font-size: 0.85rem; font-weight: 600;">انتخاب سایز:</span>
+          <div class="size-options" id="qvSizes">
+            <button class="size-btn active" data-size="S">S</button>
+            <button class="size-btn" data-size="M">M</button>
+            <button class="size-btn" data-size="L">L</button>
+            <button class="size-btn" data-size="XL">XL</button>
+          </div>
+        </div>
+
+        <div style="margin-top: auto; display: flex; gap: 12px;">
+          <button class="btn btn-primary" style="flex: 1;" id="qvAddToCartBtn">افزودن به سبد خرید</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FLOATING SUPPORT & BACK-TO-TOP BUTTONS + TOAST CONTAINER
+       ======================================================================== -->
+  <div class="support-popover" id="supportPopover">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+      <strong style="font-size: 0.95rem;">پشتیبانی آنلاین آفر</strong>
+      <button id="closeSupportPopover" style="font-size: 1.1rem;">×</button>
+    </div>
+    <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 14px; line-height: 1.7;">
+      سلام! برای مشاوره انتخاب سایز یا راهنمایی درباره کلکسیون‌های مردانه، زنانه و بچگانه آفر در کنار شما هستیم.
+    </p>
+    <div style="background: var(--bg-primary); padding: 10px 12px; font-size: 0.8rem; border-right: 3px solid var(--accent-gold);">
+      تلفن مشاوره: <strong dir="ltr">۰۲۱ - ۰۰۰۰۰۰۰۰</strong>
+    </div>
+  </div>
+
+  <div class="floating-widgets">
+    <button class="float-btn float-top" id="backToTopBtn" aria-label="بازگشت به بالای صفحه" title="بازگشت به بالا">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+    <button class="float-btn float-support" id="supportToggleBtn" aria-label="پشتیبانی مشتریان" title="پشتیبانی مشتریان">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT FUNCTIONALITY
+       ======================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       1. PERSIAN NUMERAL & CURRENCY FORMATTERS
+       ------------------------------------------------------------------------ */
+    function toPersianDigits(input) {
+      const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(input).replace(/\d/g, (digit) => persianDigits[Number(digit)]);
+    }
+
+    function formatPersianPrice(num) {
+      if (!num || num <= 0) return '';
+      const formatted = Number(num).toLocaleString('en-US');
+      return `${toPersianDigits(formatted)} تومان`;
+    }
+
+    /* ------------------------------------------------------------------------
+       2. PRODUCT CATALOG DATA (MEN, WOMEN, CHILDREN)
+       ------------------------------------------------------------------------ */
+    const productsData = [
+      {
+        id: 101,
+        title: 'پالتو فوتر کمرگت کلاسیک زنانه',
+        category: 'women',
+        categoryLabel: 'پوشاک زنانه',
+        price: 4850000,
+        originalPrice: 6200000,
+        discountPercent: 22,
+        rating: '۴.۹',
+        isNew: true,
+        isBestSeller: true,
+        imageMain: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=700&q=85',
+        imageHover: 'https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=700&q=85',
+        description: 'پالتو فوتر پشمی با برش ساختارمند و کمربند هم‌جنس، مناسب استایل‌های رسمی و روزمره پاییز و زمستان.'
+      },
+      {
+        id: 102,
+        title: 'کت تک پشمی چهارخانه مردانه',
+        category: 'men',
+        categoryLabel: 'پوشاک مردانه',
+        price: 5400000,
+        originalPrice: 6800000,
+        discountPercent: 20,
+        rating: '۴.۸',
+        isNew: true,
+        isBestSeller: true,
+        imageMain: 'https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=700&q=85',
+        imageHover: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=700&q=85',
+        description: 'دوخته‌شده از پارچه پشم مرینوس با آستر تنفس‌پذیر و تن‌خور اسلیم مدرن برای آقایان خوش‌پوش.'
+      },
+      {
+        id: 103,
+        title: 'ست بافت و شلوار کتان بچگانه',
+        category: 'kids',
+        categoryLabel: 'پوشاک بچگانه',
+        price: 1680000,
+        originalPrice: 2100000,
+        discountPercent: 20,
+        rating: '۴.۹',
+        isNew: true,
+        isBestSeller: true,
+        imageMain: 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=85',
+        imageHover: 'https://images.unsplash.com/photo-1519457431-44ccd64a579b?auto=format&fit=crop&w=700&q=85',
+        description: 'ست دو تکه تهیه شده از پنبه ۱۰۰٪ ارگانیک و ضدحساسیت با طراحی راحت برای فعالیت روزمره کودکان.'
+      },
+      {
+        id: 104,
+        title: 'پیراهن میدی ابریشمی پلیسه زنانه',
+        category: 'women',
+        categoryLabel: 'پوشاک زنانه',
+        price: 3650000,
+        originalPrice: 0,
+        discountPercent: 0,
+        rating: '۴.۷',
+        isNew: true,
+        isBestSeller: true,
+        imageMain: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=85',
+        imageHover: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=85',
+        description: 'طراحی ظریف با پارچه لطیف و ریزش‌دار، مناسب مهمانی‌ها و دورهمی‌های عصرانه.'
+      },
+      {
+        id: 105,
+        title: 'پلیور یقه اسکی بافت ریز مردانه',
+        category: 'men',
+        categoryLabel: 'پوشاک مردانه',
+        price: 2150000,
+        originalPrice: 2950000,
+        discountPercent: 27,
+        rating: '۴.۸',
+        isNew: true,
+        isBestSeller: true,
+        imageMain: 'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=700&q=85',
+        imageHover: 'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=700&q=85',
+        description: 'بافت لطیف و گرم با الیاف طبیعی که به تنهایی یا زیر کت تک جلوه‌ای مینیمال و شیک ایجاد می‌کند.'
+      },
+      {
+        id: 106,
+        title: 'کاپشن بادی سبک پاییزه بچگانه',
+        category: 'kids',
+        categoryLabel: 'پوشاک بچگانه',
+        price: 2290000,
+        originalPrice: 3100000,
+        discountPercent: 26,
+        rating: '۴.۹',
+        isNew: true,
+        isBestSeller: true,
+        imageMain: 'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=700&q=85',
+        imageHover: 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=85',
+        description: 'کاپشن بسیار سبک، ضدباد و گرم با آستر پنبه‌ای نرم برای محافظت کامل از کودکان در روزهای سرد.'
+      },
+      {
+        id: 107,
+        title: 'بارانی ترنچ‌کت کلاسیک بژ زنانه',
+        category: 'women',
+        categoryLabel: 'پوشاک زنانه',
+        price: 4200000,
+        originalPrice: 5600000,
+        discountPercent: 25,
+        rating: '۵.۰',
+        isNew: false,
+        isBestSeller: true,
+        imageMain: 'https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=700&q=85',
+        imageHover: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=85',
+        description: 'ترنچ‌کت ماندگار با پارچه گاباردین ضدآب و دکمه‌های صدفی، یکی از پرفروش‌ترین آثار کلکسیون آفر.'
+      },
+      {
+        id: 108,
+        title: 'پیراهن کتان آکسفورد سفید مردانه',
+        category: 'men',
+        categoryLabel: 'پوشاک مردانه',
+        price: 1890000,
+        originalPrice: 0,
+        discountPercent: 0,
+        rating: '۴.۷',
+        isNew: false,
+        isBestSeller: true,
+        imageMain: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=85',
+        imageHover: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=700&q=85',
+        description: 'پیراهن کلاسیک با پارچه کتان تنفس‌پذیر و یقه دکمه‌دار، مناسب استایل‌های اداری و نیمه‌رسمی.'
+      }
+    ];
+
+    /* ------------------------------------------------------------------------
+       3. APPLICATION STATE (CART & WISHLIST)
+       ------------------------------------------------------------------------ */
+    let cart = [];
+    let wishlist = [];
+    let currentFilter = 'all';
+    let quickViewProduct = null;
+    let selectedSize = 'M';
+
+    /* ------------------------------------------------------------------------
+       4. RENDER PRODUCT CARDS
+       ------------------------------------------------------------------------ */
+    function createProductCardHTML(product) {
+      const isWishlisted = wishlist.includes(product.id);
+      const hasDiscount = product.discountPercent > 0;
+
+      return `
+        <article class="product-card" data-product-id="${product.id}">
+          <div class="product-media">
+            <div class="product-badges">
+              ${hasDiscount ? `<span class="badge-discount">٪${toPersianDigits(product.discountPercent)} تخفیف</span>` : ''}
+              ${product.isNew ? `<span class="badge-new">جدید</span>` : ''}
+            </div>
+
+            <div class="product-top-actions">
+              <button class="card-action-btn ${isWishlisted ? 'wishlisted' : ''}" onclick="toggleWishlist(${product.id})" aria-label="افزودن به علاقه‌مندی‌ها" title="علاقه‌مندی">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </button>
+              <button class="card-action-btn" onclick="openQuickView(${product.id})" aria-label="مشاهده سریع" title="مشاهده سریع">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+
+            <img class="img-main" src="${product.imageMain}" alt="${product.title}" loading="lazy">
+            <img class="img-hover" src="${product.imageHover}" alt="${product.title}" loading="lazy">
+
+            <button class="product-quick-add" onclick="addToCart(${product.id}, 'M')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+              </svg>
+              افزودن به سبد خرید
+            </button>
+          </div>
+
+          <div class="product-info">
+            <div class="product-meta-top">
+              <span>${product.categoryLabel}</span>
+              <span class="product-rating">★ ${product.rating}</span>
+            </div>
+            <h3 class="product-title" onclick="openQuickView(${product.id})">${product.title}</h3>
+            <div class="product-price-row">
+              <span class="price-current">${formatPersianPrice(product.price)}</span>
+              ${hasDiscount ? `<span class="price-original">${formatPersianPrice(product.originalPrice)}</span>` : ''}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAllProductSections() {
+      // 1. New Arrivals Carousel
+      const newArrivalsTrack = document.getElementById('newArrivalsTrack');
+      const newProducts = productsData.filter((p) => p.isNew);
+      newArrivalsTrack.innerHTML = newProducts.map(createProductCardHTML).join('');
+
+      // 2. Best Sellers Grid (Filtered)
+      const bestSellersGrid = document.getElementById('bestSellersGrid');
+      let filtered = productsData;
+      if (currentFilter === 'women' || currentFilter === 'men' || currentFilter === 'kids') {
+        filtered = productsData.filter((p) => p.category === currentFilter);
+      } else if (currentFilter === 'discounted') {
+        filtered = productsData.filter((p) => p.discountPercent > 0);
+      }
+      bestSellersGrid.innerHTML = filtered.map(createProductCardHTML).join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       5. CART & WISHLIST INTERACTIONS (FRONTEND ONLY)
+       ------------------------------------------------------------------------ */
+    function addToCart(productId, size = 'M') {
+      const product = productsData.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.id === productId && item.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, size, qty: 1 });
+      }
+
+      updateCartUI();
+      showToast(`«${product.title}» (سایز ${size}) به سبد خرید اضافه شد.`);
+    }
+
+    function updateCartQty(productId, size, delta) {
+      const idx = cart.findIndex((item) => item.id === productId && item.size === size);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      document.getElementById('cartCount').textContent = toPersianDigits(totalItems);
+      document.getElementById('cartDrawerCount').textContent = toPersianDigits(totalItems);
+      document.getElementById('cartTotalPrice').textContent = totalAmount > 0 ? formatPersianPrice(totalAmount) : '۰ تومان';
+
+      const container = document.getElementById('cartItemsContainer');
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 60px 16px; color: var(--text-muted);">
+            <p style="font-size: 1rem; margin-bottom: 10px;">سبد خرید شما در حال حاضر خالی است.</p>
+            <p style="font-size: 0.84rem;">محصولات دلخواه خود را از کلکسیون‌های آفر انتخاب نمایید.</p>
+          </div>
+        `;
+        document.getElementById('checkoutNotice').classList.remove('visible');
+        return;
+      }
+
+      container.innerHTML = cart.map((item) => `
+        <div class="drawer-item">
+          <img src="${item.imageMain}" alt="${item.title}">
+          <div class="drawer-item-details">
+            <h4 class="drawer-item-title">${item.title}</h4>
+            <div class="drawer-item-meta">${item.categoryLabel} | سایز: ${item.size}</div>
+            <div class="drawer-item-price">${formatPersianPrice(item.price * item.qty)}</div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="updateCartQty(${item.id}, '${item.size}', 1)" aria-label="افزایش تعداد">+</button>
+              <span class="qty-val">${toPersianDigits(item.qty)}</span>
+              <button class="qty-btn" onclick="updateCartQty(${item.id}, '${item.size}', -1)" aria-label="کاهش تعداد">−</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleWishlist(productId) {
+      const product = productsData.find((p) => p.id === productId);
+      if (!product) return;
+
+      const idx = wishlist.indexOf(productId);
+      if (idx === -1) {
+        wishlist.push(productId);
+        showToast(`«${product.title}» به علاقه‌مندی‌ها اضافه شد.`);
+      } else {
+        wishlist.splice(idx, 1);
+        showToast(`«${product.title}» از علاقه‌مندی‌ها حذف شد.`);
+      }
+
+      updateWishlistUI();
+      renderAllProductSections();
+    }
+
+    function updateWishlistUI() {
+      document.getElementById('wishlistCount').textContent = toPersianDigits(wishlist.length);
+      document.getElementById('wishlistDrawerCount').textContent = toPersianDigits(wishlist.length);
+
+      const container = document.getElementById('wishlistItemsContainer');
+      if (wishlist.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 60px 16px; color: var(--text-muted);">
+            <p style="font-size: 1rem; margin-bottom: 10px;">لیست علاقه‌مندی‌های شما خالی است.</p>
+            <p style="font-size: 0.84rem;">با کلیک بر روی آیکون قلب روی محصولات، آن‌ها را ذخیره کنید.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const likedProducts = productsData.filter((p) => wishlist.includes(p.id));
+      container.innerHTML = likedProducts.map((item) => `
+        <div class="drawer-item">
+          <img src="${item.imageMain}" alt="${item.title}">
+          <div class="drawer-item-details">
+            <h4 class="drawer-item-title">${item.title}</h4>
+            <div class="drawer-item-meta">${item.categoryLabel}</div>
+            <div class="drawer-item-price" style="margin-bottom: 10px;">${formatPersianPrice(item.price)}</div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn btn-primary" style="padding: 6px 14px; font-size: 0.78rem;" onclick="addToCart(${item.id}, 'M')">انتقال به سبد</button>
+              <button class="btn btn-outline-dark" style="padding: 6px 12px; font-size: 0.78rem;" onclick="toggleWishlist(${item.id})">حذف</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       6. QUICK VIEW MODAL
+       ------------------------------------------------------------------------ */
+    function openQuickView(productId) {
+      const product = productsData.find((p) => p.id === productId);
+      if (!product) return;
+
+      quickViewProduct = product;
+      selectedSize = 'M';
+
+      document.getElementById('qvImg').src = product.imageMain;
+      document.getElementById('qvImg').alt = product.title;
+      document.getElementById('qvCategory').textContent = product.categoryLabel;
+      document.getElementById('qvTitle').textContent = product.title;
+      document.getElementById('qvRating').textContent = `★ امتیاز مشتریان: ${product.rating} از ۵`;
+      document.getElementById('qvPrice').textContent = formatPersianPrice(product.price);
+      document.getElementById('qvOriginalPrice').textContent = product.discountPercent > 0 ? formatPersianPrice(product.originalPrice) : '';
+      document.getElementById('qvDesc').textContent = product.description;
+
+      document.querySelectorAll('#qvSizes .size-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.size === 'M');
+      });
+
+      document.getElementById('quickViewModal').classList.add('active');
+    }
+
+    /* ------------------------------------------------------------------------
+       7. TOAST NOTIFICATIONS
+       ------------------------------------------------------------------------ */
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B89758" stroke-width="2" style="flex-shrink:0;">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(20px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    /* ------------------------------------------------------------------------
+       8. HERO SLIDER, COUNTDOWN, SEARCH & EVENT LISTENERS
+       ------------------------------------------------------------------------ */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAllProductSections();
+      updateCartUI();
+      updateWishlistUI();
+
+      // Sticky Header & Back-to-Top Visibility
+      const header = document.getElementById('siteHeader');
+      const backToTopBtn = document.getElementById('backToTopBtn');
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+
+        if (window.scrollY > 450) {
+          backToTopBtn.classList.add('visible');
+        } else {
+          backToTopBtn.classList.remove('visible');
+        }
+      });
+
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Hero Slider Logic
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('.hero-dot');
+      let currentSlide = 0;
+
+      function goToSlide(index) {
+        slides[currentSlide].classList.remove('active');
+        dots[currentSlide].classList.remove('active');
+        currentSlide = (index + slides.length) % slides.length;
+        slides[currentSlide].classList.add('active');
+        dots[currentSlide].classList.add('active');
+      }
+
+      document.getElementById('heroNext').addEventListener('click', () => goToSlide(currentSlide + 1));
+      document.getElementById('heroPrev').addEventListener('click', () => goToSlide(currentSlide - 1));
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => goToSlide(Number(dot.dataset.slide)));
+      });
+
+      setInterval(() => goToSlide(currentSlide + 1), 6500);
+
+      // New Arrivals Carousel Navigation (RTL aware)
+      const track = document.getElementById('newArrivalsTrack');
+      document.getElementById('carouselNext').addEventListener('click', () => {
+        track.scrollBy({ left: -320, behavior: 'smooth' });
+      });
+      document.getElementById('carouselPrev').addEventListener('click', () => {
+        track.scrollBy({ left: 320, behavior: 'smooth' });
+      });
+
+      // Category Filter Tabs & Navigation Links
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      function applyCategoryFilter(filter) {
+        currentFilter = filter;
+        filterTabs.forEach((t) => {
+          const active = t.dataset.filter === filter;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', active);
+        });
+        renderAllProductSections();
+      }
+
+      filterTabs.forEach((tab) => {
+        tab.addEventListener('click', () => applyCategoryFilter(tab.dataset.filter));
+      });
+
+      document.querySelectorAll('[data-nav-filter]').forEach((link) => {
+        link.addEventListener('click', () => {
+          const filter = link.dataset.navFilter;
+          applyCategoryFilter(filter);
+          closeMobileDrawer();
+        });
+      });
+
+      // Live Search Interface
+      const searchInput = document.getElementById('desktopSearchInput');
+      const searchDropdown = document.getElementById('searchDropdown');
+
+      function handleSearch(query) {
+        const trimmed = query.trim();
+        if (!trimmed) {
+          searchDropdown.classList.remove('active');
+          return;
+        }
+
+        const matches = productsData.filter(
+          (p) => p.title.includes(trimmed) || p.categoryLabel.includes(trimmed)
+        );
+
+        if (matches.length === 0) {
+          searchDropdown.innerHTML = `<div style="padding: 16px; text-align: center; font-size: 0.85rem; color: var(--text-muted);">محصولی با عبارت «${trimmed}» یافت نشد.</div>`;
+        } else {
+          searchDropdown.innerHTML = matches.map((item) => `
+            <div class="search-result-item" onclick="openQuickView(${item.id}); document.getElementById('searchDropdown').classList.remove('active');">
+              <img src="${item.imageMain}" alt="${item.title}">
+              <div class="search-result-info">
+                <h5>${item.title}</h5>
+                <span>${formatPersianPrice(item.price)}</span>
+              </div>
+            </div>
+          `).join('');
+        }
+        searchDropdown.classList.add('active');
+      }
+
+      searchInput.addEventListener('input', (e) => handleSearch(e.target.value));
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.header-search-box')) {
+          searchDropdown.classList.remove('active');
+        }
+      });
+
+      // Mobile Search Input
+      document.getElementById('mobileSearchInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const q = e.target.value.trim();
+          if (q) {
+            closeMobileDrawer();
+            document.getElementById('bestsellers').scrollIntoView({ behavior: 'smooth' });
+            showToast(`نمایش نتایج مرتبط با «${q}»`);
+          }
+        }
+      });
+
+      // Mobile Drawer Controls
+      const mobileOverlay = document.getElementById('mobileNavOverlay');
+      const mobileDrawer = document.getElementById('mobileNavDrawer');
+
+      function closeMobileDrawer() {
+        mobileOverlay.classList.remove('active');
+        mobileDrawer.classList.remove('active');
+      }
+
+      document.getElementById('openMobileMenu').addEventListener('click', () => {
+        mobileOverlay.classList.add('active');
+        mobileDrawer.classList.add('active');
+      });
+      document.getElementById('closeMobileMenu').addEventListener('click', closeMobileDrawer);
+      mobileOverlay.addEventListener('click', closeMobileDrawer);
+
+      // Cart Drawer Controls
+      const cartBackdrop = document.getElementById('cartBackdrop');
+      const cartDrawer = document.getElementById('cartDrawer');
+
+      function openCart() {
+        cartBackdrop.classList.add('active');
+        cartDrawer.classList.add('active');
+      }
+      function closeCart() {
+        cartBackdrop.classList.remove('active');
+        cartDrawer.classList.remove('active');
+      }
+
+      document.getElementById('openCartBtn').addEventListener('click', openCart);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+      cartBackdrop.addEventListener('click', closeCart);
+
+      // Checkout Button (Frontend-only demonstration — No Payment Gateway)
+      document.getElementById('proceedCheckoutBtn').addEventListener('click', () => {
+        if (cart.length === 0) {
+          showToast('ابتدا محصولی به سبد خرید اضافه کنید.');
+          return;
+        }
+        const notice = document.getElementById('checkoutNotice');
+        notice.classList.add('visible');
+        showToast('درگاه پرداخت به‌زودی فعال خواهد شد');
+      });
+
+      // Wishlist Drawer Controls
+      const wishlistBackdrop = document.getElementById('wishlistBackdrop');
+      const wishlistDrawer = document.getElementById('wishlistDrawer');
+
+      function openWishlist() {
+        wishlistBackdrop.classList.add('active');
+        wishlistDrawer.classList.add('active');
+      }
+      function closeWishlist() {
+        wishlistBackdrop.classList.remove('active');
+        wishlistDrawer.classList.remove('active');
+      }
+
+      document.getElementById('openWishlistBtn').addEventListener('click', openWishlist);
+      document.getElementById('closeWishlistBtn').addEventListener('click', closeWishlist);
+      wishlistBackdrop.addEventListener('click', closeWishlist);
+
+      // Quick View Modal Controls
+      const qvModal = document.getElementById('quickViewModal');
+      document.getElementById('closeQuickView').addEventListener('click', () => qvModal.classList.remove('active'));
+      qvModal.addEventListener('click', (e) => {
+        if (e.target === qvModal) qvModal.classList.remove('active');
+      });
+
+      document.querySelectorAll('#qvSizes .size-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#qvSizes .size-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedSize = btn.dataset.size;
+        });
+      });
+
+      document.getElementById('qvAddToCartBtn').addEventListener('click', () => {
+        if (quickViewProduct) {
+          addToCart(quickViewProduct.id, selectedSize);
+          qvModal.classList.remove('active');
+        }
+      });
+
+      // Promotional Countdown Timer (Persian Numerals)
+      let totalSeconds = 3 * 86400 + 14 * 3600 + 45 * 60 + 30;
+      setInterval(() => {
+        if (totalSeconds <= 0) return;
+        totalSeconds--;
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        document.getElementById('cdDays').textContent = toPersianDigits(String(days).padStart(2, '0'));
+        document.getElementById('cdHours').textContent = toPersianDigits(String(hours).padStart(2, '0'));
+        document.getElementById('cdMinutes').textContent = toPersianDigits(String(minutes).padStart(2, '0'));
+        document.getElementById('cdSeconds').textContent = toPersianDigits(String(seconds).padStart(2, '0'));
+      }, 1000);
+
+      // Newsletter Validation
+      document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const emailInput = document.getElementById('newsletterEmail');
+        const emailVal = emailInput.value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(emailVal)) {
+          showToast('لطفاً یک نشانی ایمیل معتبر وارد نمایید.');
+          emailInput.focus();
+          return;
+        }
+
+        emailInput.value = '';
+        showToast('عضویت شما در خبرنامه آفر با موفقیت ثبت شد!');
+      });
+
+      // Floating Customer Support Popover
+      const supportPopover = document.getElementById('supportPopover');
+      document.getElementById('supportToggleBtn').addEventListener('click', () => {
+        supportPopover.classList.toggle('active');
+      });
+      document.getElementById('closeSupportPopover').addEventListener('click', () => {
+        supportPopover.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
